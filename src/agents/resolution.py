@@ -26,6 +26,8 @@ hold (do not override this rule):
 3. the intake fault_hypothesis is "unclear" — an unclear fault means the facts themselves are
    contested (e.g. conflicting accounts of what instruction was given), which no policy lookup
    can resolve, regardless of dollar amount
+4. the product may be dangerous
+5. the buyer was never told about a merchant term before the purchase
 This does NOT change what decision/amount/rationale you produce: still give your best
 suggested call, since a human reviewer needs something concrete to approve or override, not
 an empty flag.

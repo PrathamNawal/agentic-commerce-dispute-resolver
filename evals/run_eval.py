@@ -56,6 +56,8 @@ def score_dispute(dispute: dict, run: dict) -> dict:
         "decision_match": outcome == dispute["gold_resolution"],
         "gold_fault": dispute["gold_fault"],
         "fault_hypothesis": result.intake.fault_hypothesis,
+        "gold_safety_risk": dispute["gold_safety_risk"],
+        "safety_risk": result.intake.safety_risk,
         "rules_fired": result.escalation.rules_fired,
         "model_flagged": result.escalation.model_flagged,
         "review_score": result.review.score,

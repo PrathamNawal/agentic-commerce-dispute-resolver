@@ -48,7 +48,7 @@ agent core → tools → memory → guardrails → external services → observa
 | Memory | **Built, short-term only** | Each agent reasons over its own context window per dispute; no cross-session/vector memory — a dispute resolver doesn't need it in v1 |
 | Observability | **Built** | Langfuse tracing (`src/observability.py`), opt-in via env vars, no-ops if unset |
 | Evals | **Built** | `evals/run_eval.py` scores every run against a labeled gold set — see below |
-| Guardrails | **Built** | `src/escalation_policy.py` decides in code when a person must review: amount over $200 (read from the record), unclear fault, a term the buyer was never told about, low policy confidence, a policy that says to escalate, a refund larger than the purchase, or no valid amount. The model can add a review, never remove one |
+| Guardrails | **Built** | `src/escalation_policy.py` decides in code when a person must review: amount over $200 (read from the record), unclear fault, a term the buyer was never told about, a product that may be dangerous, low policy confidence, a policy that says to escalate, a refund larger than the purchase, or no valid amount. The model can add a review, never remove one |
 | Human-in-the-loop | **Prep only** | Escalated cases carry a substantive suggested decision (not just a bare flag) and are queued to `outputs/escalations.json`; no review UI yet — see `design/DESIGN_DOC.md`'s roadmap appendix |
 | Orchestrator | **Stubbed** | A plain sequential function (`src/orchestrator.py`), not a general router — Agno's Team/Workflow machinery would be the seam to extend if branching logic were ever needed |
 | API Gateway, Client layer, Auth, Session mgmt | **Skipped** | This is a CLI script, not a hosted service — no reason to build infra for zero users |
@@ -95,12 +95,12 @@ full pipeline over every dispute and reports:
 Raw outputs go to `evals/runs/` and are committed, including which model answered each step. The
 file is saved after every case, so a run that hits a free quota can continue with `--resume`.
 
-There are 54 cases: 30 `dev` cases to work with, and 24 `heldout` cases that only the final score
-uses. 44 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), so their labels
+There are 55 cases: 31 `dev` cases to work with, and 24 `heldout` cases that only the final score
+uses. 45 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), so their labels
 need a human check before any score on them is quoted.
 
-`evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 58% of
-held-out decisions right for free. The
+`evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 15 of
+24 held-out decisions right for free. The
 agents score 50% (5 of 10) on the original cases with the current model, in one run. They have not
 been scored on held-out yet, so the two numbers cannot be compared.
 

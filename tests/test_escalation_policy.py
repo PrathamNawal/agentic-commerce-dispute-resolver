@@ -4,10 +4,10 @@ from src.escalation_policy import check_escalation
 from src.schemas import IntakeSummary, PolicyFinding, Resolution
 
 
-def check(amount=50.0, fault="merchant_error", confidence="high", supports="replace", flag=False, record=None, refund=None):
+def check(amount=50.0, fault="merchant_error", confidence="high", supports="replace", flag=False, record=None, refund=None, safety=False):
     return check_escalation(
         {"transaction": {"amount_usd": amount}} if record is None else record,
-        IntakeSummary(dispute_id="X", fault_hypothesis=fault, summary="s", key_facts=[]),
+        IntakeSummary(dispute_id="X", fault_hypothesis=fault, safety_risk=safety, summary="s", key_facts=[]),
         PolicyFinding(applicable_policy="p", policy_source="s", supports_resolution=supports, confidence=confidence),
         Resolution(decision="refund", requires_human_review=flag, amount_usd=refund, rationale="r", buyer_response_draft="b"),
     )
@@ -24,6 +24,7 @@ def test_amount_rule_is_strictly_over_200(amount, expected):
 
 @pytest.mark.parametrize("kwargs,rule", [
     ({"fault": "unclear"}, "unclear_fault"),
+    ({"safety": True}, "safety"),
     ({"fault": "disclosure_failure"}, "undisclosed_term"),
     ({"confidence": "low"}, "low_confidence"),
     ({"supports": "escalate"}, "policy_escalates"),
