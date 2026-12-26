@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "c_01",
+      "external_id": "D-030",
+      "source": "demo",
+      "state": "awaiting_review",
+      "merchant": "Summit Cycle Supply",
+      "item": "Bike rack",
+      "amount_usd": 200.0,
+      "suggested_decision": "replace",
+      "rules_fired": [
+        "safety"
+      ],
+      "reason": "The product may be dangerous",
+      "created_at": "2026-12-26T09:00:00Z",
+      "updated_at": "2026-12-26T09:00:07Z",
+      "version": 3
+    }
+  ],
+  "next_cursor": null
+}

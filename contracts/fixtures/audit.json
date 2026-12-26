@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "seq": 1,
+      "at": "2026-12-26T09:05:00Z",
+      "actor": "dana",
+      "action": "decision",
+      "case_id": "c_01",
+      "data": {
+        "action": "approve",
+        "decision": "replace"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "chain_ok": true
+}
