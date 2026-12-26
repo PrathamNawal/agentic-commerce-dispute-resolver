@@ -4,3 +4,6 @@ dist
 test-results
 playwright-report
 .env*
+tests
+mock
+playwright.config.ts

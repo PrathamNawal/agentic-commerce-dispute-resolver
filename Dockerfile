@@ -6,12 +6,12 @@
 FROM python:3.13-slim AS build
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-# The Streamlit demo's packages (about 250 MB) are left out: no role in this image imports them.
+# The Streamlit demo's packages (about 270 MB) are left out: no role in this image imports them.
 RUN --mount=type=secret,id=ca \
     if [ -s /run/secrets/ca ]; then export SSL_CERT_FILE=/run/secrets/ca PIP_CERT=/run/secrets/ca; fi \
     && pip install --no-cache-dir uv==0.11.32 \
     && uv sync --locked --no-dev --extra platform --no-install-project --no-cache \
-       $(printf -- ' --no-install-package %s' streamlit pyarrow pydeck pandas altair)
+       $(printf -- ' --no-install-package %s' streamlit pyarrow pydeck pandas altair pillow)
 
 FROM python:3.13-slim
 RUN useradd --system --uid 10001 app
