@@ -1,3 +1,4 @@
+import os
 import csv
 import importlib.util
 import io
@@ -12,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from service.routers import shadow
 
-DB = "postgresql://app:app@localhost:5433/s5"
+DB = os.environ.get("DATABASE_URL", "")
 SCHEMA = "rehearsal_shadow_test"
 
 

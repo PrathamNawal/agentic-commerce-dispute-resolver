@@ -107,18 +107,26 @@ def _live(case_id: str, step: str, build, prompt: str, schema):
         agent = build(provider)
         run = agent.run
 
-        def timed(text: str):
-            start = time.monotonic()
-            result = run(text)
+        def record(start: float, result=None, error: str | None = None) -> None:
             try:
-                m = result.metrics
+                m = getattr(result, "metrics", None)
                 telemetry.record_llm_call(
-                    case_id=case_id, step=step, model=f"{provider}/{result.model}",
+                    case_id=case_id, step=step, model=f"{provider}/{getattr(result, 'model', None) or 'unknown'}",
                     input_tokens=getattr(m, "input_tokens", 0) or 0, output_tokens=getattr(m, "output_tokens", 0) or 0,
-                    duration_ms=(time.monotonic() - start) * 1000,
+                    duration_ms=(time.monotonic() - start) * 1000, error=error,
                 )
             except Exception:
                 log.warning("telemetry record failed", exc_info=True)
+
+        def timed(text: str):
+            start = time.monotonic()
+            try:
+                result = run(text)
+            except Exception as e:
+                record(start, error=type(e).__name__)
+                raise
+            # A provider failure can come back as text instead of raising, so check the shape too.
+            record(start, result, None if isinstance(result.content, schema) else "UnexpectedAnswer")
             return result
 
         agent.run = timed

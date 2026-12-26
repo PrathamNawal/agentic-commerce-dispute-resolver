@@ -8,7 +8,7 @@ import pytest
 from service import audit
 
 SCHEMA = "s2tools_test"
-BASE = os.environ.get("TEST_DATABASE_URL", "postgresql://app:app@localhost:5433/s2b")
+BASE = os.environ.get("TEST_DATABASE_URL") or os.environ.get("DATABASE_URL")
 URL = f"{BASE}?options=-csearch_path%3D{SCHEMA}%2Cpublic"
 MIGRATIONS = Path(__file__).resolve().parents[2] / "migrations"
 
@@ -20,6 +20,8 @@ def connect():
 @pytest.fixture
 def conn():
     """A private schema holding the tables the tools use."""
+    if not BASE:
+        pytest.skip("DATABASE_URL is not set")
     with connect() as c:
         c.execute("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public")
         c.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE")

@@ -52,6 +52,15 @@ jobs:
     needs: detect
     if: needs.detect.outputs.console == 'true'
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 2s --health-retries 30
     defaults:
       run:
         working-directory: console
@@ -66,3 +75,12 @@ jobs:
       - run: npm run test:build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      # The same console against the real API, worker and database.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra platform
+        working-directory: .
+      - run: npm run test:real
+        env:
+          DATABASE_URL: postgresql://app:app@localhost:5432/app

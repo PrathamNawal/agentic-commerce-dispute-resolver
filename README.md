@@ -82,6 +82,27 @@ uv run --extra dev evals/baseline_classifier.py
 uv run streamlit run app.py
 ```
 
+## The platform version
+
+The Streamlit demo above is the public one. This repository also holds a fuller version, built like a
+production system but run as a personal project: free tools, made-up data, no real money.
+
+| Part | Where |
+|---|---|
+| API, approval flow, job worker, refunds and audit log | `service/`, `migrations/` |
+| Reviewer console (Next.js) | `console/` |
+| Read-only MCP tools, plus one that asks a person for a refund | `mcp_server/` |
+| Image, releases with rollback, attack set, load test, drift check | `Dockerfile`, `ops/` |
+| Shopify connector, shadow-mode report, restart drill | `connectors/`, `rehearsal/` |
+| Interfaces, pilot scope, runbook, demo script | `contracts/`, `docs/` |
+
+```bash
+export AUTH_JWT_SECRET=$(openssl rand -hex 32) DEV_LOGIN=1
+docker compose up -d --build   # console on http://localhost:3000
+```
+
+Agents run in `scripted` mode by default: fixed, labelled answers and no model calls.
+
 ## Eval harness
 
 [`data/disputes.json`](data/disputes.json) doubles as the input dataset and the gold set —
