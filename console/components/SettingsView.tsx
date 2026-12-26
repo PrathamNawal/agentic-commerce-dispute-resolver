@@ -9,6 +9,8 @@ import { useSession } from './Shell';
 export function SettingsView() {
   const { me, settings, setSettings, refreshSettings } = useSession();
   const [error, setError] = useState('');
+  const [picked, setPicked] = useState<Level | null>(null); // nothing changes until Save, so arrow keys are safe
+  const level = picked ?? settings.automation_level;
   const busy = useRef(false); // not `disabled`: disabling a focused control drops keyboard focus
   const confirm = useRef<HTMLDialogElement>(null);
   const admin = me.role === 'admin';
@@ -33,13 +35,19 @@ export function SettingsView() {
       {error && <p role="alert" className="notice bad">{error}</p>}
       <fieldset disabled={!admin} className="levels">
         <legend>Automation level</legend>
-        {(Object.keys(LEVELS) as Level[]).map((level) => (
-          <label key={level}>
-            <input type="radio" name="level" checked={settings.automation_level === level} onChange={() => void save({ automation_level: level })} />
-            <span><strong>{LEVELS[level][0]}</strong><span className="muted">{LEVELS[level][1]}</span></span>
+        {(Object.keys(LEVELS) as Level[]).map((l) => (
+          <label key={l}>
+            <input type="radio" name="level" checked={level === l} onChange={() => setPicked(l)} />
+            <span><strong>{LEVELS[l][0]}</strong><span className="muted">{LEVELS[l][1]}</span></span>
           </label>
         ))}
       </fieldset>
+      {admin && level !== settings.automation_level && (
+        <p className="buttons">
+          <button className="primary" onClick={() => void save({ automation_level: level }).then(() => setPicked(null))}>Save level: {LEVELS[level][0]}</button>
+          <button onClick={() => setPicked(null)}>Cancel</button>
+        </p>
+      )}
       <section aria-labelledby="kill">
         <h2 id="kill">Kill switch</h2>
         <p>{settings.kill_switch ? 'On. Every case waits for a person and no refund is sent.' : 'Off. Turning it on stops all refunds, whatever the level.'}</p>

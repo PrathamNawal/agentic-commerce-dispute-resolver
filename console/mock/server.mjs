@@ -96,7 +96,7 @@ function decide(c, body, who) {
   audit(who, 'decision', c.id, { action, decision, amount_usd: amount });
   const { kill_switch, automation_level } = db.settings;
   if (amount !== null && !kill_switch && automation_level !== 'shadow') {
-    c.refund = { status: 'sent', amount_usd: amount, provider: 'sandbox' };
+    c.refund = { status: 'succeeded', amount_usd: amount, provider: 'sandbox' };
     c.state = 'closed';
     addEvent(c, 'refund_sent', { amount_usd: amount });
   }

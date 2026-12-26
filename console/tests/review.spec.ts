@@ -27,6 +27,8 @@ const patchCase = (page: Page, id: string, patch: (body: any) => void) =>
 test('shadow level: neither the policy name nor an unredacted step gives the suggestion away', async ({ page }) => {
   await signIn(page, 'admin', '/settings');
   await page.getByRole('radio', { name: /Shadow/ }).click();
+  await page.getByRole('button', { name: /Save level/ }).click();
+  await expect(page.getByRole('button', { name: /Save level/ })).toHaveCount(0);
   await expect(page.getByRole('radio', { name: /Shadow/ })).toBeChecked();
   await page.goto('/cases/c_004');
   await expect(page.getByText('Hidden until you decide')).toBeVisible();
@@ -88,6 +90,8 @@ test('kill switch dialog opens on Cancel; settings keep keyboard focus after a s
   await page.getByRole('radio', { name: /Suggest/ }).press('ArrowDown');
   await expect(page.getByRole('radio', { name: /Assist/ })).toBeChecked();
   await expect(page.getByRole('radio', { name: /Assist/ })).toBeFocused();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: /Suggest/ })).toBeChecked(); // moving through the levels saves nothing
 });
 
 test('a note is not lost from view when the live stream shows someone else decided', async ({ page }) => {

@@ -113,7 +113,7 @@ export function CaseView({ id }: { id: string }) {
             <ol>{record.agent_action_log.map((line, i) => <li key={i}>{line}</li>)}</ol>
           </section>
           <section aria-labelledby="steps" className="log">
-            <h2 id="steps">Steps <span className="muted small">{live ? '● live' : 'reconnecting…'}</span></h2>
+            <h2 id="steps">Steps <span className="muted small">{data.state === 'closed' ? 'finished' : live ? '● live' : data.state === 'failed' ? 'stopped' : 'reconnecting…'}</span></h2>
             <ol className="steps" aria-live="polite">
               {events.map((e) => {
                 const [title, text] = stepText(e, hidden);
@@ -162,7 +162,7 @@ export function CaseView({ id }: { id: string }) {
                 {typeof human.by === 'string' && ` by ${human.by}`}
               </p>
               {typeof human.note === 'string' && human.note && <p>&ldquo;{human.note}&rdquo;</p>}
-              <p className="muted">{data.refund ? 'Refund sent.' : 'No refund has been sent.'}</p>
+              <p className="muted">{!data.refund ? 'No refund has been sent.' : data.refund.status === 'succeeded' ? 'Refund sent.' : 'Refund started, not confirmed yet.'}</p>
             </section>
           )}
 

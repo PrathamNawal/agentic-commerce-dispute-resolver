@@ -138,7 +138,9 @@ test('kill switch: confirmed by an admin, shown everywhere, no refund sent', asy
 
 test('shadow level hides the suggestion until the person has decided', async ({ page }) => {
   await signIn(page, 'admin', '/settings');
-  await page.getByRole('radio', { name: /Shadow/ }).click(); // ticks once the service has saved it
+  await page.getByRole('radio', { name: /Shadow/ }).click();
+  await page.getByRole('button', { name: /Save level/ }).click();
+  await expect(page.getByRole('button', { name: /Save level/ })).toHaveCount(0);
   await expect(page.getByRole('radio', { name: /Shadow/ })).toBeChecked();
   await page.goto('/cases/c_004');
   await expect(page.getByText('Hidden until you decide')).toBeVisible();

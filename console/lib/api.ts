@@ -31,6 +31,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
 export function watchEvents(caseId: string, onEvent: (e: CaseEvent) => void, onLive: (live: boolean) => void): () => void {
   const abort = new AbortController();
   let after = 0;
+  let closed = false;
   void (async () => {
     let wait = 500;
     while (!abort.signal.aborted) {
@@ -52,6 +53,7 @@ export function watchEvents(caseId: string, onEvent: (e: CaseEvent) => void, onL
             const event = JSON.parse(data) as CaseEvent;
             after = Math.max(after, event.seq);
             onEvent(event);
+            closed ||= event.type === 'closed';
           }
         }
       } catch (error) {
@@ -59,6 +61,7 @@ export function watchEvents(caseId: string, onEvent: (e: CaseEvent) => void, onL
       }
       if (abort.signal.aborted) return;
       onLive(false);
+      if (closed) return;
       await new Promise((r) => setTimeout(r, wait));
       wait = Math.min(wait * 2, 8000);
     }
