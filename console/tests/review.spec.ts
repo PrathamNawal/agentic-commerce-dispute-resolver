@@ -60,7 +60,7 @@ test('amounts: fractions of a cent are refused, a missing amount does not crash'
 test('a suggested refund larger than the purchase cannot be approved', async ({ page }) => {
   await patchCase(page, 'c_004', (b) => { b.suggestion.amount_usd = 999; });
   await signIn(page, 'reviewer', '/cases/c_004');
-  await expect(page.getByText('more than the purchase')).toBeVisible();
+  await expect(page.getByText('more than can still be refunded')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Approve' })).toBeDisabled();
   await expect(page.getByText('Sends a $999.00 refund.')).toHaveCount(0);
 });
