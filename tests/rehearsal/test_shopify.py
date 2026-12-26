@@ -9,6 +9,7 @@ import pytest
 
 from connectors.shopify import sync
 from connectors.shopify.client import ShopifyClient, ShopifyError, verify_webhook
+from connectors.shopify.mapper import scrub
 
 FIXTURES = Path(__file__).parent / "fixtures"
 PAGES = json.loads((FIXTURES / "shopify_orders.json").read_text())
@@ -63,7 +64,7 @@ def test_gives_up_and_does_not_retry_auth_errors():
     assert len(responses) == 1
 
 
-@pytest.mark.parametrize("shop", ["evil.com", "a.myshopify.com.evil.com", "a.myshopify.com/x",
+@pytest.mark.parametrize("shop", ["evil.com", "evil.com/.myshopify.com", "a.myshopify.com.evil.com", "a.myshopify.com/x",
                                   "evil.com#.myshopify.com", "", "a.myshopify.com\n"])
 def test_only_myshopify_hosts(shop):
     with pytest.raises(ShopifyError):
@@ -120,3 +121,32 @@ def test_dry_run_by_default_and_posting_twice_is_safe(capsys, monkeypatch):
     assert sync.post_cases(http, cases) == {"created": 0, "existing": 3, "failed": 0}
     down = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(422)), base_url="http://fake")
     assert sync.post_cases(down, cases)["failed"] == 3
+
+
+def test_a_cursor_cycle_stops():
+    def page(cursor):
+        return {"data": {"orders": {"nodes": [], "pageInfo": {"hasNextPage": True, "endCursor": cursor}}}}
+
+    with pytest.raises(ShopifyError, match="cursor"):
+        list(client([page("a"), page("b"), page("a")], [])[0].orders())
+
+
+@pytest.mark.parametrize("response", [httpx.Response(200, text="<html>maintenance</html>"),
+                                      httpx.Response(200, json={})])
+def test_an_unreadable_reply_is_a_plain_error(response):
+    with pytest.raises(ShopifyError, match="unexpected reply"):
+        list(client([response], [])[0].orders())
+
+
+@pytest.mark.parametrize("number", ["(415) 555-0132", "+1 (415) 555-0132", "(020) 7946 0958"])
+def test_bracketed_phone_numbers_are_removed_whole(number):
+    cleaned = scrub(f"call {number} now")
+    assert not any(c.isdigit() for c in cleaned), cleaned
+
+
+def test_a_complaint_row_without_an_id_is_a_plain_error(tmp_path, capsys):
+    path = tmp_path / "c.json"
+    path.write_text('[{"order": "#1001", "text": "broken"}]')
+    assert sync.main(["--shop", "demo.myshopify.com", "--from-file", str(FIXTURES / "shopify_orders.json"),
+                      "--complaints", str(path)]) == 2
+    assert "complaint 1" in capsys.readouterr().err

@@ -21,10 +21,12 @@ MIN_CASES = 30
 CASES_SQL = """
 SELECT id, rules_fired,
        suggestion->>'decision'       AS agent,
-       suggestion->>'amount_usd'     AS agent_amount,
+       -- A refund with no suggested amount means the whole purchase, as the refund step reads it.
+       COALESCE(suggestion->>'amount_usd',
+                CASE suggestion->>'decision' WHEN 'refund' THEN amount_usd::text END) AS agent_amount,
        COALESCE(human_decision->>'decision',
-                CASE human_decision->>'action' WHEN 'approve' THEN suggestion->>'decision'
-                                               WHEN 'reject' THEN 'reject' END) AS person,
+                CASE human_decision->>'action' WHEN 'approve' THEN suggestion->>'decision' END) AS person,
+       human_decision->>'action'     AS action,
        human_decision->>'amount_usd' AS person_amount,
        human_decision->>'note'       AS note,
        human_decision->>'by'         AS reviewer,
@@ -76,6 +78,8 @@ def build_report(rows: list[dict]) -> dict:
         "cases": len(rows),
         **share(sum(map(agrees, compared)), len(compared)),
         "excluded_not_blind": len(decided) - len(compared),
+        # A reject names no refund, replace or deny, so there is nothing to compare.
+        "excluded_no_decision": sum(bool(r["agent"]) and r["action"] == "reject" for r in rows),
         "disagreements": [{"case_id": r["id"], "agent": r["agent"], "person": r["person"], "note": r["note"]}
                           for r in compared if not agrees(r)],
         **{name: {key: share(sum(values), len(values)) for key, values in sorted(group.items())}

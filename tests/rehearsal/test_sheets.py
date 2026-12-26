@@ -44,9 +44,9 @@ def test_read_sheet_and_reject_bad_rows():
     assert errors == []
     assert decisions == [{"case_ref": "D-001", "reviewer": "asha", "action": "edit", "decision": "refund",
                           "note": "half back", "amount_usd": 10.0}]
-    bad = SHEET + "D-003,50,refund,60,x\nD-004,50,maybe,,x\nD-005,50,deny,,\nD-001,89.99,deny,,x\nD-006,50,refund,nan,x\n"
+    bad = SHEET + "D-003,50,refund,60,x\nD-004,50,maybe,,x\nD-005,50,deny,,\nD-001,89.99,deny,,x\nD-006,50,refund,nan,x\nD-007,50,refund,0,x\n"
     _, errors = import_sheet.read_sheet(io.StringIO(bad), "asha")
-    assert [e.split()[1] for e in errors] == ["4", "5", "6", "7", "8"]
+    assert [e.split()[1] for e in errors] == ["4", "5", "6", "7", "8", "9"]
 
 
 def test_post_uses_current_version_and_reports_conflicts():

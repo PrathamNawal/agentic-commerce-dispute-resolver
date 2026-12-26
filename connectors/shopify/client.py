@@ -101,12 +101,16 @@ class ShopifyClient:
                 elif response.status_code != 200:
                     raise ShopifyError(f"HTTP {response.status_code} from Shopify")
                 else:
-                    body = response.json()
-                    errors = body.get("errors")
-                    cost = (body.get("extensions") or {}).get("cost") or {}
+                    try:
+                        body = response.json()
+                        errors = body.get("errors")
+                        data = None if errors else body["data"]
+                        cost = (body.get("extensions") or {}).get("cost") or {}
+                    except (ValueError, KeyError, AttributeError):
+                        raise ShopifyError("unexpected reply from Shopify: not a GraphQL response") from None
                     if not errors:
                         self.sleep_for_budget(cost)
-                        return body["data"]
+                        return data
                     if not any((e.get("extensions") or {}).get("code") == "THROTTLED" for e in errors):
                         raise ShopifyError("; ".join(e.get("message", "unknown error") for e in errors))
                     problem = "throttled"
@@ -131,13 +135,14 @@ class ShopifyClient:
             self.sleep(wait)
 
     def orders(self, filter: str | None = None) -> Iterator[dict]:
-        cursor = None
+        cursor, seen = None, set()
         while True:
             page = self.query(ORDERS_QUERY, {"cursor": cursor, "filter": filter})["orders"]
             yield from page["nodes"]
             if not page["pageInfo"]["hasNextPage"]:
                 return
             next_cursor = page["pageInfo"]["endCursor"]
-            if not next_cursor or next_cursor == cursor:
+            if not next_cursor or next_cursor in seen:
                 raise ShopifyError("Shopify reported another page but no new cursor")
+            seen.add(next_cursor)
             cursor = next_cursor

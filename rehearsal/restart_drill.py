@@ -3,7 +3,8 @@
     python -m rehearsal.restart_drill --stop-cmd "docker compose kill api worker" \\
         --start-cmd "docker compose up -d api worker" --database-url "$DATABASE_URL"
 
-Both commands must return once run. Needs a running stack with DEV_LOGIN=1, or API_TOKEN set to an
+Both commands must return once run. The drill can only see the API go down, not the worker: check that
+--stop-cmd really stops both, or a pass says nothing about losing the worker. Needs a running stack with DEV_LOGIN=1, or API_TOKEN set to an
 admin token. Needs automation level `suggest` and the kill switch off; it does not change settings.
 It opens one made-up $12 case and approves a refund on it, so never point it at real money.
 --database-url, or --psql for a database with no published port, lets it count rows in `refunds`, which
@@ -133,6 +134,7 @@ class Drill:
             result, reason = "FAIL", f"{type(error).__name__}: {error}"
             self.log("failed")
         return {"result": result, "reason": reason, "refund_rows_checked": bool(self.count_refunds),
+                "worker_stop_checked": False,
                 "steps": self.steps}
 
 

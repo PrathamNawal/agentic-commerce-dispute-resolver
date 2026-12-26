@@ -60,6 +60,9 @@ def main(argv=None) -> int:
         if args.complaints:
             with open(args.complaints) as handle:
                 complaints = json.load(handle)
+            for number, row in enumerate(complaints, start=1):
+                if not (isinstance(row, dict) and row.get("order") and row.get("id")):
+                    raise ShopifyError(f'complaint {number} needs "order", "id" and "text"')
         if args.from_file:
             with open(args.from_file) as handle:
                 pages = json.load(handle)

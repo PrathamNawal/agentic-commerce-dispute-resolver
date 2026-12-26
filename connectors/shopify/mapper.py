@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 # Seven or more digits with optional separators: phone and card numbers.
-NUMBER_RE = re.compile(r"\+?\d(?:[\s().-]?\d){6,}")
+NUMBER_RE = re.compile(r"(?:\+?\d{1,3}[\s.-]?)?\(?\+?\d(?:[\s().-]{0,2}\d){6,}")
 
 
 def scrub(text: str) -> str:

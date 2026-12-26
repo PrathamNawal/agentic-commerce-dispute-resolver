@@ -61,6 +61,7 @@ def run(fault=None):
 def test_passes_on_a_sound_stack():
     record = run()
     assert record["result"] == "PASS", record["reason"]
+    assert record["worker_stop_checked"] is False  # only the API can be seen to go down
     assert [s.get("case_state_before") for s in record["steps"] if s["step"] == "stopped"] == ["queued", "refunding"]
 
 

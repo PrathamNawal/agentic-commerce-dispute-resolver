@@ -2,6 +2,7 @@ import csv
 import importlib.util
 import io
 import json
+import secrets
 
 import psycopg
 import pytest
@@ -26,13 +27,13 @@ def cases(monkeypatch):
         connection.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE")
         connection.execute(f"CREATE SCHEMA {SCHEMA}")
         connection.execute(f"CREATE TABLE {SCHEMA}.cases (id text, state text, record jsonb, "
-                           "suggestion jsonb, human_decision jsonb, rules_fired jsonb, level text)")
+                           "suggestion jsonb, human_decision jsonb, rules_fired jsonb, level text, amount_usd double precision)")
         monkeypatch.setenv("DATABASE_URL", f"{DB}?options=-csearch_path%3D{SCHEMA}")
 
-        def add(n, person, rules=(), blind=True, agent="refund", **decision):
+        def add(n, person, rules=(), blind=True, agent="refund", agent_amount=50, **decision):
             human = None if person is None else {"action": "edit", "decision": person, "by": "dana", **decision}
-            connection.execute(f"INSERT INTO {SCHEMA}.cases VALUES (%s,'closed','{{}}',%s,%s,%s,%s)",
-                               (f"c_{n:03}", json.dumps({"decision": agent, "amount_usd": 50}),
+            connection.execute(f"INSERT INTO {SCHEMA}.cases VALUES (%s,'closed','{{}}',%s,%s,%s,%s,50)",
+                               (f"c_{n:03}", json.dumps({"decision": agent, "amount_usd": agent_amount}),
                                 human and json.dumps(human), json.dumps(list(rules)),
                                 "shadow" if blind else "suggest"))
 
@@ -85,11 +86,31 @@ def test_approve_and_reject_without_a_decision(cases, api):
     cases(1, "x", decision=None, action="approve")
     cases(2, "x", decision=None, action="reject")
     body = api.get("/v1/shadow/report").json()
-    assert body["agreed"] == 1
-    assert body["disagreements"][0]["person"] == "reject"
+    # A blind reject names no decision, so there is nothing to compare it with.
+    assert (body["compared"], body["agreed"], body["excluded_no_decision"]) == (1, 1, 1)
+    assert body["disagreements"] == []
+    assert "c_002" not in api.get("/v1/shadow/report.csv").text
 
 
-def test_needs_a_token():
+def test_no_suggested_amount_means_the_whole_purchase(cases, api):
+    cases(1, "refund", agent_amount=None, amount_usd=20)  # suggestion: all of $50; person: $20
+    cases(2, "refund", agent_amount=None, amount_usd=50)
+    body = api.get("/v1/shadow/report").json()
+    assert [d["case_id"] for d in body["disagreements"]] == ["c_001"]
+    rows = list(csv.DictReader(io.StringIO(api.get("/v1/shadow/report.csv").text)))
+    assert [(float(r["agent_amount"]), r["agreed"]) for r in rows] == [(50, "no"), (50, "yes")]
+
+
+def test_undecided_suggestions_appear_nowhere(cases, api):
+    cases(1, None, rules=["safety"], agent="replace")
+    body = api.get("/v1/shadow/report").json()
+    assert (body["disagreements"], body["by_rule"], body["by_reviewer"]) == ([], {}, {})
+    assert "c_001" not in api.get("/v1/shadow/report.csv").text
+
+
+def test_needs_a_token(monkeypatch):
+    # The real dependency refuses to run without a strong secret.
+    monkeypatch.setenv("AUTH_JWT_SECRET", secrets.token_hex(32))
     app = FastAPI()
     app.include_router(shadow.router)
     if importlib.util.find_spec("service.models"):  # the real auth raises Stage 2's own error type

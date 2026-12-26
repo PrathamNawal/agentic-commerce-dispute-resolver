@@ -34,8 +34,8 @@ def read_sheet(lines, reviewer: str) -> tuple[list[dict], list[str]]:
             try:
                 amount = float(amount_text)
                 purchase = float(row.get("amount_usd") or "nan")
-                if not (math.isfinite(amount) and amount >= 0) or amount > purchase:
-                    problem = "amount is negative or more than the purchase"
+                if not (math.isfinite(amount) and amount > 0) or amount > purchase:
+                    problem = "amount is not above zero, or is more than the purchase"
             except ValueError:
                 problem = f"amount is not a number: {amount_text!r}"
         if not case_ref or case_ref in seen:
