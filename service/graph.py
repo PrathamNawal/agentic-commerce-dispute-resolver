@@ -12,7 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from psycopg.types.json import Jsonb
 
-from service import db, telemetry
+from service import db, models, telemetry
 from src.escalation_policy import check_escalation
 from src.schemas import IntakeSummary, PolicyFinding, Resolution
 
@@ -209,9 +209,10 @@ def build_graph(conn, lock_conn, checkpointer):
             fired = list(check.rules_fired)
             amount = suggestion["amount_usd"]
             amount = record["transaction"].get("amount_usd") if amount is None else amount
-            if suggestion["decision"] == "refund" and not (amount or 0) > 0 and not fired:
+            payable = (amount or 0) > 0 and models.whole_cents(amount)
+            if suggestion["decision"] == "refund" and not payable and not fired:
                 fired.append("bad_refund_amount")
-            reason = check.reason or ("There is no positive amount to refund" if fired else None)
+            reason = check.reason or ("There is no payable amount to refund" if fired else None)
             try:
                 from service import risk
 
@@ -245,25 +246,29 @@ def build_graph(conn, lock_conn, checkpointer):
         case = db.get_case(conn, case_id)
         human = case["human_decision"]
         chosen = human or case["suggestion"]
-        if (human and human["action"] == "reject") or chosen["decision"] != "refund":
-            return {}
+        if (human and human["action"] == "reject") or chosen["decision"] != "refund" or case["refund"]:
+            return {}  # nothing to send, or already sent and recorded by an earlier run of this step
         # A refund sent just before a crash is only recorded: the money has moved, whatever the settings say now.
         started = refunds.get_refund(conn, case_id)
         sent = started if started and started["status"] != "pending" else None
         if not sent:
-            if case["level"] == "shadow" or db.get_settings(conn)["automation_level"] == "shadow":
-                db.add_event(conn, case_id, "refund_skipped", {"reason": "shadow mode sends no refunds"})
+            if case["level"] == "shadow":
+                with conn.transaction():
+                    db.add_event(conn, case_id, "refund_skipped", {"reason": "shadow mode sends no refunds"})
+                    audit.append(conn, actor="worker", action="refund_skipped", case_id=case_id, data={})
                 return {}
             amount = chosen["amount_usd"] if chosen["amount_usd"] is not None else case["amount_usd"]
             with span("refund", case_id=case_id):
                 with lock_conn.transaction():
                     # Re-checked here, and locked so it cannot change while the refund is being sent.
                     settings = db.get_settings(lock_conn, lock=True)
-                    off = settings["kill_switch"] or (not human and settings["automation_level"] != "auto")
+                    level = settings["automation_level"]
+                    off = settings["kill_switch"] or level == "shadow" or (not human and level != "auto")
                     if off and not human and not started:
                         return {"needs_person": True}
                     if off:
-                        raise Held("The kill switch is on, so no refund request was made.")
+                        why = "The kill switch is on" if settings["kill_switch"] else f"The automation level is {level}"
+                        raise Held(f"{why}, so no refund request was made.")
                     db.set_state(conn, case_id, "refunding", ("running", "approved"))
                     sent = refunds.send_refund(conn, case_id=case_id, amount_usd=float(amount))
         db.set_state(conn, case_id, "refunding", ("running", "approved"))

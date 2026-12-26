@@ -3,6 +3,9 @@
 A killed worker leaves its job `running`; when the lease expires another worker takes it over and the
 graph resumes from its last checkpoint. An advisory lock per case (freed when a process dies) stops
 two workers running one case even if a lease expires under a slow one.
+
+Limit: there is no heartbeat or job timeout. A worker that hangs while alive keeps its lock, so its
+case waits until someone kills that process. That is chosen over the risk of paying twice.
 """
 
 import logging
@@ -14,7 +17,7 @@ import time
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.types import Command
 
-from service import config, db, graph
+from service import audit, config, db, graph
 
 log = logging.getLogger("service.worker")
 
@@ -74,7 +77,7 @@ class Worker:
                 flow.invoke(graph.initial_state(case), cfg, durability="sync")
             elif waiting and case["human_decision"]:
                 flow.invoke(Command(resume=True), cfg, durability="sync")
-            elif not waiting and snapshot.next:
+            elif not waiting:  # also when get_state shows no next step: its writes may not be checkpointed yet
                 flow.invoke(None, cfg, durability="sync")
             self._finish(job, any(t.interrupts for t in flow.get_state(cfg).tasks))
         except graph.Held as e:
@@ -104,6 +107,8 @@ class Worker:
             db.set_state(self.conn, job["case_id"], "failed", ("queued", "running", "approved", "rejected", "refunding"))
             if blocked:
                 db.add_event(self.conn, job["case_id"], "refund_blocked", {"reason": error})
+                audit.append(self.conn, actor="worker", action="refund_blocked", case_id=job["case_id"],
+                             data={"reason": error})
             db.add_event(self.conn, job["case_id"], "failed", {"reason": error})
 
 
