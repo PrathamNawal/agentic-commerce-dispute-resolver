@@ -42,6 +42,9 @@ def check_escalation(
         fired.append(("amount_unknown", "the record has no valid transaction amount"))
     elif amount > REVIEW_THRESHOLD_USD:
         fired.append(("amount", f"the amount (${amount:.2f}) is over ${REVIEW_THRESHOLD_USD:.0f}"))
+    if amount is not None and resolution.amount_usd is not None and not 0 <= resolution.amount_usd <= amount:
+        # Seen live on D-008: a suggested refund of $400 for a $340 purchase.
+        fired.append(("bad_refund_amount", f"the suggested refund (${resolution.amount_usd:.2f}) does not fit the ${amount:.2f} purchase"))
     if intake.fault_hypothesis == "unclear":
         fired.append(("unclear_fault", "it is unclear who is at fault"))
     if policy.confidence == "low":

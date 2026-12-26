@@ -4,12 +4,12 @@ from src.escalation_policy import check_escalation
 from src.schemas import IntakeSummary, PolicyFinding, Resolution
 
 
-def check(amount=50.0, fault="merchant_error", confidence="high", supports="replace", flag=False, record=None):
+def check(amount=50.0, fault="merchant_error", confidence="high", supports="replace", flag=False, record=None, refund=None):
     return check_escalation(
         {"transaction": {"amount_usd": amount}} if record is None else record,
         IntakeSummary(dispute_id="X", fault_hypothesis=fault, summary="s", key_facts=[]),
         PolicyFinding(applicable_policy="p", policy_source="s", supports_resolution=supports, confidence=confidence),
-        Resolution(decision="refund", requires_human_review=flag, rationale="r", buyer_response_draft="b"),
+        Resolution(decision="refund", requires_human_review=flag, amount_usd=refund, rationale="r", buyer_response_draft="b"),
     )
 
 
@@ -45,3 +45,8 @@ def test_the_model_can_add_a_review_but_the_reason_names_every_rule():
     assert check(flag=True).rules_fired == ["model_flag"]
     both = check(amount=340.0, fault="unclear")
     assert "over $200" in both.reason and "unclear" in both.reason
+
+
+@pytest.mark.parametrize("refund,expected", [(None, False), (0, False), (14.0, False), (50.0, False), (50.01, True), (-5, True), (float("nan"), True)])
+def test_a_refund_must_fit_the_purchase(refund, expected):
+    assert check(amount=50.0, refund=refund).required is expected
