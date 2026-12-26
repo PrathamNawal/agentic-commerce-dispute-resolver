@@ -16,8 +16,9 @@
   },
   "heldout": {
     "decision_accuracy": 0.625,
-    "must_escalate_recall": 0.7,
+    "must_escalate_recall": 0.6363636363636364,
     "missed_escalations": [
+      "D-031",
       "D-040",
       "D-049",
       "D-054"
@@ -27,8 +28,9 @@
   },
   "heldout_always_most_common_fault": {
     "decision_accuracy": 0.25,
-    "must_escalate_recall": 0.3,
+    "must_escalate_recall": 0.2727272727272727,
     "missed_escalations": [
+      "D-031",
       "D-040",
       "D-048",
       "D-049",
@@ -262,7 +264,7 @@
   "heldout_rows": [
     {
       "dispute_id": "D-031",
-      "gold_resolution": "refund",
+      "gold_resolution": "escalate",
       "gold_fault": "agent_error",
       "fault_hypothesis": "merchant_error",
       "predicted_decision": "replace"

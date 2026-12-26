@@ -57,7 +57,7 @@ def span(name: str, **attrs):
 
 # --- scripted agents: fixed, labelled answers chosen from the record text, never from gold labels ---
 
-_SAFETY = ("snapped", "fire", "smoke", "burn", "spark", "injur", "collapsed", "melted")
+_SAFETY = ("snapped", "fire", "smoke", "burn", "spark", "injur", "collapsed", "melted", "allerg")
 _FAULTS = (
     ("disclosure_failure", ("final-sale", "final sale", "no-returns", "not surfaced")),
     ("agent_error", ("twice", "duplicate", "exceeded", "over the limit")),

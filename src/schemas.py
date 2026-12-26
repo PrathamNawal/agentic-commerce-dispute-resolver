@@ -9,7 +9,8 @@ class IntakeSummary(BaseModel):
     dispute_id: str
     fault_hypothesis: Literal["agent_error", "merchant_error", "disclosure_failure", "buyer_remorse", "unclear"]
     safety_risk: bool = Field(
-        description="True if the product failed, or is faulty, in a way that could injure someone or start a fire"
+        description="True if the product failed, or is faulty, in a way that could injure someone or start a fire, "
+                    "or the buyer was sent something they are allergic to"
     )
     summary: str = Field(description="Neutral one-paragraph summary of what happened and why it's disputed")
     key_facts: list[str] = Field(description="Bullet facts pulled from the transaction and agent action log")

@@ -63,8 +63,11 @@ def test_mixed_runs_are_refused_unless_allowed(make, change):
     assert "Mixed on request" in compare(runs, baseline(make), allow_mixed=True)
 
 
-def test_unreviewed_heldout_labels_are_flagged(make):
+def test_unreviewed_heldout_labels_are_flagged(make, monkeypatch):
     held = load_all_disputes("heldout")[:3]
+    assert "NOT QUOTABLE" not in compare([make("ok.json", rows(held))], baseline(make, disputes=held))
+    unchecked = [{**d, "label_reviewed": False} for d in load_all_disputes()]
+    monkeypatch.setattr("evals.compare.load_all_disputes", lambda split=None: unchecked)
     report = compare([make("a.json", rows(held))], baseline(make, disputes=held))
     assert "NOT QUOTABLE" in report and held[0]["id"] in report.split("## Labels not reviewed")[1]
 

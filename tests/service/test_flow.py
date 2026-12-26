@@ -198,3 +198,14 @@ def test_migrating_seeds_the_policies_and_risk_sees_the_customer_history(api, wo
     case = api.post("/v1/cases", {"external_id": "h", "source": "test", "record": body}).json()
     worker.drain()
     assert api.case(case["id"])["risk"]["note"] == "Trained on made-up data. Advice only."
+
+
+def test_an_allergy_always_goes_to_a_person(api, worker, conn):
+    api.settings("auto")
+    body = {"external_id": "allergy", "source": "test", "record": record("refund")}
+    body["record"]["dispute_reason"] += " and the buyer has an allergy to it"
+    made = api.post("/v1/cases", body).json()
+    worker.drain()
+    seen = api.case(made["id"])
+    assert seen["state"] == "awaiting_review" and seen["rules_fired"] == ["safety"]
+    assert not refunds_for(conn, made["id"])

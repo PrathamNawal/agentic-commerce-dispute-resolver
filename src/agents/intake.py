@@ -38,8 +38,9 @@ carefully:
 
 Safety — separately from fault, set safety_risk=true when the record or the buyer describes a
 product that failed, or is faulty, in a way that could injure someone or start a fire, such as a
-load-bearing part breaking in use. Set it to false for damage that is only cosmetic, a wrong or
-missing item, or a product that simply does not work.
+load-bearing part breaking in use, or when the buyer was sent something they are allergic to.
+Set it to false for damage that is only cosmetic, any other wrong or missing item, or a product that
+simply does not work.
 
 Exit condition: you have called lookup_dispute exactly once and produced a complete IntakeSummary.
 """

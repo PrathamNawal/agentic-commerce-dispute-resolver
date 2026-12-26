@@ -132,6 +132,10 @@ out. It answered `disclosure_failure` for D-003 and D-007 and `unclear` for D-00
 the prompt were reworded after that check. The D-007 relabel does not change the v1.2 score of 5
 of 10, but it lowers its must-escalate result from 2 of 3 to 2 of 4.
 
+**Safety rule widened (26 December 2026):** it now covers a buyer who was sent something they are
+allergic to. The case behind it is D-031, a held-out case, so any held-out score should say that D-031
+is not an independent test of this rule. Not checked live yet.
+
 **v1.0 can no longer be reproduced** because its model was retired and its raw outputs were not
 committed. Treat 60% as history and v1.2 as the baseline.
 
