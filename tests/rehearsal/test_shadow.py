@@ -24,15 +24,15 @@ def cases(monkeypatch):
         connection.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE")
         connection.execute(f"CREATE SCHEMA {SCHEMA}")
         connection.execute(f"CREATE TABLE {SCHEMA}.cases (id text, state text, record jsonb, "
-                           "suggestion jsonb, human_decision jsonb, rules_fired text[])")
+                           "suggestion jsonb, human_decision jsonb, rules_fired jsonb, level text)")
         monkeypatch.setenv("DATABASE_URL", f"{DB}?options=-csearch_path%3D{SCHEMA}")
 
         def add(n, person, rules=(), blind=True, agent="refund", **decision):
-            human = None if person is None else {"action": "edit", "decision": person, "blind": blind,
-                                                 "reviewer": "dana", **decision}
-            connection.execute(f"INSERT INTO {SCHEMA}.cases VALUES (%s,'closed','{{}}',%s,%s,%s)",
+            human = None if person is None else {"action": "edit", "decision": person, "by": "dana", **decision}
+            connection.execute(f"INSERT INTO {SCHEMA}.cases VALUES (%s,'closed','{{}}',%s,%s,%s,%s)",
                                (f"c_{n:03}", json.dumps({"decision": agent, "amount_usd": 50}),
-                                human and json.dumps(human), list(rules)))
+                                human and json.dumps(human), json.dumps(list(rules)),
+                                "shadow" if blind else "suggest"))
 
         yield add
         connection.execute(f"DROP SCHEMA {SCHEMA} CASCADE")

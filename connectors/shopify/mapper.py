@@ -66,7 +66,7 @@ def to_case(shop: str, order: dict, complaint: dict) -> dict:
         missing.append("purchased_at")
 
     transaction = {
-        "item": "; ".join(names) or "unknown item",
+        "item": "; ".join(names)[:500] or "unknown item",
         # What can still be refunded. Null (so a person decides) when unknown or not in USD.
         "amount_usd": float(remaining) if remaining is not None and currency == "USD" else None,
         "purchased_at": order.get("createdAt"),
@@ -79,9 +79,7 @@ def to_case(shop: str, order: dict, complaint: dict) -> dict:
     if transaction["amount_usd"] is None:
         missing.append("amount_usd")
 
-    text = scrub(complaint.get("text") or "")
-    if not text:
-        missing.append("complaint_text")
+    text = scrub(complaint.get("text") or "")[:5000]
     record = {
         "id": f"shopify-{order_id}-{complaint['id']}",
         "label": ", ".join(complaint.get("reasons") or []).replace("_", " ").lower() or "buyer complaint",

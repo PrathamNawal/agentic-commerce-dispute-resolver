@@ -24,7 +24,8 @@ def build_cases(shop: str, orders, complaints: list[dict]) -> tuple[list[dict], 
     for order in orders:
         seen.add(order.get("name"))
         for complaint in return_complaints(order) + by_order.get(order.get("name"), []):
-            cases.append(to_case(shop, order, complaint))
+            if (complaint.get("text") or "").strip():  # the API refuses an empty complaint
+                cases.append(to_case(shop, order, complaint))
     return cases, sorted(set(by_order) - seen)
 
 

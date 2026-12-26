@@ -1,7 +1,7 @@
 """Shadow report: how often the hidden suggestion matched what the person decided.
 
-Only blind decisions count. A decision is blind when `human_decision.blind` (or `suggestion.hidden`)
-is true. A reviewer who saw the suggestion can be swayed by it, so those are counted apart.
+Only blind decisions count: cases the agents worked under `shadow` (`cases.level`, a Stage 2 column),
+where the suggestion was hidden until the person decided. A reviewer who saw the suggestion can be swayed by it, so those are counted apart.
 """
 
 import csv
@@ -13,9 +13,11 @@ import psycopg
 from fastapi import APIRouter, Depends, Response
 from psycopg.rows import dict_row
 
-from service.auth import require_role
+from service import auth
 
 MIN_CASES = 30
+# The contract's name is require_role; Stage 2 currently calls it require.
+require_role = getattr(auth, "require_role", None) or auth.require
 
 # All the SQL, and all assumptions about the columns, are here.
 CASES_SQL = """
@@ -27,8 +29,8 @@ SELECT id, rules_fired,
                                                WHEN 'reject' THEN 'reject' END) AS person,
        human_decision->>'amount_usd' AS person_amount,
        human_decision->>'note'       AS note,
-       COALESCE(human_decision->>'reviewer', human_decision->>'name', human_decision->>'by') AS reviewer,
-       COALESCE((human_decision->>'blind')::boolean, (suggestion->>'hidden')::boolean, false) AS blind
+       human_decision->>'by'         AS reviewer,
+       COALESCE(level = 'shadow', false) AS blind
 FROM cases
 ORDER BY id
 """
