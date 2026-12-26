@@ -62,12 +62,17 @@ def evaluate() -> dict:
     folds = StratifiedKFold(n_splits=3, shuffle=True, random_state=0)
     cross_val = cross_val_predict(build(), x, y, cv=folds)
     majority = Counter(y).most_common(1)[0][0]
+    dev_rows = rows_for(labelled, list(cross_val))
+    heldout_rows = rows_for(heldout, list(build().fit(x, y).predict([text(d) for d in heldout])))
     return {
         "n_train": len(labelled),
         "n_heldout": len(heldout),
-        "dev_cross_validated": summarise(rows_for(labelled, list(cross_val))),
-        "heldout": summarise(rows_for(heldout, list(build().fit(x, y).predict([text(d) for d in heldout])))),
+        "dev_cross_validated": summarise(dev_rows),
+        "heldout": summarise(heldout_rows),
         "heldout_always_most_common_fault": summarise(rows_for(heldout, [majority] * len(heldout))),
+        # per case, so evals/compare.py can pair these with agent runs
+        "dev_rows": dev_rows,
+        "heldout_rows": heldout_rows,
     }
 
 
@@ -76,4 +81,4 @@ if __name__ == "__main__":
     out = ROOT / "evals" / "runs" / "baseline_classifier.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result, indent=2))
+    print(json.dumps({k: v for k, v in result.items() if not k.endswith("_rows")}, indent=2))
