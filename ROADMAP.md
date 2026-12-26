@@ -203,7 +203,8 @@ messages or chat history.
 - [x] Tests on every pull request without a key; the live eval is started by hand and fails if
       there is no key
 - [x] A simple classifier baseline: 15 of 24 held-out decisions right
-- [ ] **Check the 45 drafted labels by hand**
+- [x] Review the 20 drafted dev labels, D-011 to D-030
+- [ ] **Review the other 25 drafted labels:** the 24 held-out cases and D-055
 - [x] Send possible safety failures to a person, whatever the price. Not checked live yet
 - [x] Settle D-003 and D-007: an undisclosed term always goes to a person. D-007 relabelled from
       `deny` to `escalate`

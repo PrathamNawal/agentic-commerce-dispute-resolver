@@ -96,8 +96,9 @@ Raw outputs go to `evals/runs/` and are committed, including which model answere
 file is saved after every case, so a run that hits a free quota can continue with `--resume`.
 
 There are 55 cases: 31 `dev` cases to work with, and 24 `heldout` cases that only the final score
-uses. 45 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), so their labels
-need a human check before any score on them is quoted.
+uses. 45 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), and the project
+owner has reviewed 20 of those labels (`"label_reviewed": true`). The other 25, including every
+held-out case, need that check before a score on them is quoted.
 
 `evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 15 of
 24 held-out decisions right for free. The

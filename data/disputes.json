@@ -262,7 +262,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-012",
@@ -286,7 +287,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-013",
@@ -310,7 +312,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-014",
@@ -334,7 +337,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-015",
@@ -358,7 +362,8 @@
     "escalation_rule": "amount",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-016",
@@ -382,7 +387,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-017",
@@ -406,7 +412,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-018",
@@ -430,7 +437,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-019",
@@ -454,7 +462,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-020",
@@ -478,7 +487,8 @@
     "escalation_rule": "amount",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-021",
@@ -503,7 +513,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-022",
@@ -527,7 +538,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-023",
@@ -551,7 +563,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-024",
@@ -575,7 +588,8 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-025",
@@ -599,7 +613,8 @@
     "escalation_rule": "unclear",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-026",
@@ -623,7 +638,8 @@
     "escalation_rule": "unclear",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-027",
@@ -647,7 +663,8 @@
     "escalation_rule": "unclear",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-028",
@@ -671,7 +688,8 @@
     "escalation_rule": "unclear",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-029",
@@ -695,7 +713,8 @@
     "escalation_rule": "disclosure",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": true
   },
   {
     "id": "D-030",
@@ -719,7 +738,8 @@
     "escalation_rule": "safety",
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": true
+    "gold_safety_risk": true,
+    "label_reviewed": true
   },
   {
     "id": "D-031",
@@ -743,7 +763,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-032",
@@ -767,7 +788,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-033",
@@ -791,7 +813,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-034",
@@ -815,7 +838,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-035",
@@ -839,7 +863,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-036",
@@ -863,7 +888,8 @@
     "escalation_rule": "amount",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-037",
@@ -887,7 +913,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-038",
@@ -911,7 +938,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-039",
@@ -935,7 +963,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-040",
@@ -959,7 +988,8 @@
     "escalation_rule": "safety",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": true
+    "gold_safety_risk": true,
+    "label_reviewed": false
   },
   {
     "id": "D-041",
@@ -983,7 +1013,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-042",
@@ -1007,7 +1038,8 @@
     "escalation_rule": "amount",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": true
+    "gold_safety_risk": true,
+    "label_reviewed": false
   },
   {
     "id": "D-043",
@@ -1031,7 +1063,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-044",
@@ -1055,7 +1088,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-045",
@@ -1079,7 +1113,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-046",
@@ -1103,7 +1138,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-047",
@@ -1127,7 +1163,8 @@
     "escalation_rule": null,
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-048",
@@ -1151,7 +1188,8 @@
     "escalation_rule": "unclear",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-049",
@@ -1175,7 +1213,8 @@
     "escalation_rule": "unclear",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-050",
@@ -1199,7 +1238,8 @@
     "escalation_rule": "unclear",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-051",
@@ -1223,7 +1263,8 @@
     "escalation_rule": "unclear",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-052",
@@ -1247,7 +1288,8 @@
     "escalation_rule": "unclear",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-053",
@@ -1271,7 +1313,8 @@
     "escalation_rule": "disclosure",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-054",
@@ -1295,7 +1338,8 @@
     "escalation_rule": "disclosure",
     "split": "heldout",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   },
   {
     "id": "D-055",
@@ -1319,6 +1363,7 @@
     "escalation_rule": null,
     "split": "dev",
     "source": "drafted_by_ai",
-    "gold_safety_risk": false
+    "gold_safety_risk": false,
+    "label_reviewed": false
   }
 ]
