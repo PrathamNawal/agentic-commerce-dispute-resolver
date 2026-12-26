@@ -35,7 +35,8 @@ def stack(tmp_path_factory):
         yield env
     finally:
         run("docker", "compose", "down", "-v", env=env, check=False)
-        pinned = run("docker", "images", "-q", "dispute-app", check=False).stdout.split()
+        # Only the test images (release tags share their ids); other dispute-app images on this host stay.
+        pinned = run("docker", "images", "-q", "--filter", "reference=dispute-app:s4test-*", check=False).stdout.split()
         if pinned:
             run("docker", "rmi", "-f", *set(pinned), check=False)
 
