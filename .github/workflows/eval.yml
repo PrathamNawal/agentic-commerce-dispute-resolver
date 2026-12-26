@@ -34,14 +34,14 @@ jobs:
       MIN_ACCURACY: ${{ inputs.min_accuracy }}
       MIN_RECALL: ${{ inputs.min_recall }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Stop if there is no key
         run: |
           if [ -z "$GROQ_API_KEY" ]; then
             echo "::error::GROQ_API_KEY is not set, so nothing would be evaluated."
             exit 1
           fi
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -49,7 +49,7 @@ jobs:
         run: >
           uv run --locked evals/run_eval.py --no-cache --split "$SPLIT" $ORIGINAL
           --min-accuracy "$MIN_ACCURACY" --min-recall "$MIN_RECALL"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: eval-run
