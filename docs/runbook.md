@@ -2,7 +2,7 @@
 
 For whoever is on call, including someone who has never seen this project. Everything runs with Docker Compose from the repository folder. Data is made up and no real money moves.
 
-Rehearsed on 26 December 2026 on the full Docker stack with sandbox refunds. **[UNRUN]** marks what has not been run: anything needing a real Shopify store or a live model, and key changes at those providers. Refunds and the restart drill also passed against Stripe test mode, with the API and worker as plain processes, not in Docker. In the upgrade, `git pull` was skipped and a relabelled image stood in for the new build. The stuck-worker and failed-case steps were run with nothing stuck.
+Rehearsed on 26 December 2026 on the full Docker stack with sandbox refunds. **[UNRUN]** marks what has not been run: anything needing a live model, and key changes at outside providers. The Shopify load ran against a real development store with one made-up order and return. Refunds and the restart drill also passed against Stripe test mode, with the API and worker as plain processes, not in Docker. In the upgrade, `git pull` was skipped and a relabelled image stood in for the new build. The stuck-worker and failed-case steps were run with nothing stuck.
 
 ## Before you start
 
@@ -169,13 +169,14 @@ Only with `AGENT_MODE=live`.
 
 ## Load cases from Shopify
 
-- **Do [UNRUN against a store]:** set `SHOPIFY_SHOP=<name>.myshopify.com`, `SHOPIFY_ACCESS_TOKEN` and `API_TOKEN=$TOKEN` in your shell.
+- **Do:** set `SHOPIFY_SHOP=<name>.myshopify.com`, `SHOPIFY_ACCESS_TOKEN` and `API_TOKEN=$TOKEN` in your shell.
   ```
   uv run --extra platform python -m connectors.shopify.sync                  # dry run, sends nothing
   uv run --extra platform python -m connectors.shopify.sync --post
   ```
   Add `--complaints file.json` for complaints that came by email: `[{"order": "#1001", "id": "mail-1", "text": "..."}]`.
 - **Worked:** it prints `created`, `existing` and `failed` counts with `failed` 0. Running it again creates nothing new.
+- **Currency:** refunds are in US dollars only. A case from a shop in another currency still loads and goes to a person, but no refund can be sent from here.
 - **Watch:** a return note and an email about the same order make two cases with one shared refund limit. The second always waits for a person, and its page lists the first.
 
 ## Restart drill

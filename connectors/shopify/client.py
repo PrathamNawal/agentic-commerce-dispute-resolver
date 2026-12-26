@@ -1,20 +1,20 @@
 """Read-only client for the Shopify Admin GraphQL API, plus webhook HMAC checks.
 
-Field names were checked against Shopify's 2025-07 Admin schema (shipped in the npm package
-@shopify/dev-mcp 1.4.0). Not checked against live docs or a real store: the request headers, the
-`extensions.cost` / `THROTTLED` response shape, the webhook header and the access scopes.
+Run on 26 December 2026 against a real development store on version 2026-10, with one order and return.
+Not checked against a real store: more than one page, partial refunds, throttling and the webhook header.
 """
 
 import base64
 import hashlib
 import hmac
 import re
+import sys
 import time
 from collections.abc import Iterator
 
 import httpx
 
-API_VERSION = "2025-07"
+API_VERSION = "2026-10"  # Shopify retires each version after about a year
 SHOP_RE = re.compile(r"[a-z0-9][a-z0-9-]*\.myshopify\.com")
 
 # Deliberately asks for no customer, email, address or order note.
@@ -81,6 +81,7 @@ class ShopifyClient:
         self.http = http or httpx.Client(timeout=30)
         self.sleep = sleep
         self.max_attempts = max_attempts
+        self.warned = False
 
     def query(self, query: str, variables: dict | None = None) -> dict:
         problem = "no attempt made"
@@ -108,6 +109,7 @@ class ShopifyClient:
                         cost = (body.get("extensions") or {}).get("cost") or {}
                     except (ValueError, KeyError, AttributeError):
                         raise ShopifyError("unexpected reply from Shopify: not a GraphQL response") from None
+                    self.check_version(response.headers.get("X-Shopify-API-Version"))
                     if not errors:
                         self.sleep_for_budget(cost)
                         return data
@@ -118,6 +120,13 @@ class ShopifyClient:
             if attempt + 1 < self.max_attempts:
                 self.sleep(delay)
         raise ShopifyError(f"gave up after {self.max_attempts} attempts: {problem}")
+
+    def check_version(self, served: str | None) -> None:
+        """Shopify answers a retired version with a newer one instead of an error, so say it out loud."""
+        if served and served != API_VERSION and not self.warned:
+            self.warned = True
+            print(f"warning: asked Shopify for API version {API_VERSION}, got {served}. "
+                  "Update API_VERSION and check the query.", file=sys.stderr)
 
     @staticmethod
     def wait_seconds(cost: dict) -> float:

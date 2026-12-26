@@ -120,3 +120,8 @@ def test_shopify_complaints_on_one_order_are_linked_and_accepted(api, worker, cu
     worker.drain()
     seen = api.case(ids[1])
     assert seen["state"] == "awaiting_review" and seen["amount_usd"] == expected and seen["order"]["left_usd"] == expected
+    if currency != "USD":
+        for amount in ({}, {"amount_usd": 1}):
+            tried = api.post(f"/v1/cases/{ids[1]}/decision", {"action": "edit", "decision": "refund", "note": "n",
+                                                              "version": seen["version"], **amount})
+            assert tried.status_code == 422 and "no US dollar amount" in tried.text

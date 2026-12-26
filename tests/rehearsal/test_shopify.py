@@ -150,3 +150,11 @@ def test_a_complaint_row_without_an_id_is_a_plain_error(tmp_path, capsys):
     assert sync.main(["--shop", "demo.myshopify.com", "--from-file", str(FIXTURES / "shopify_orders.json"),
                       "--complaints", str(path)]) == 2
     assert "complaint 1" in capsys.readouterr().err
+
+
+def test_a_retired_api_version_is_reported_once(capsys):
+    old = {"X-Shopify-API-Version": "2099-01"}
+    shop, _ = client([httpx.Response(200, headers=old, json={"data": {}}) for _ in range(2)], [])
+    shop.query("{ shop { name } }")
+    shop.query("{ shop { name } }")
+    assert capsys.readouterr().err.count("got 2099-01") == 1

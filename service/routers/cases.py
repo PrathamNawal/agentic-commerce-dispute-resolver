@@ -174,6 +174,9 @@ def _human_decision(case: dict, body: DecisionIn, user: dict) -> dict:
             raise ApiError(422, "invalid", "approve takes the suggestion as it is; use edit to change it.")
     if body.amount_usd is not None and not models.whole_cents(body.amount_usd):
         raise ApiError(422, "bad_amount", "The amount must be a whole number of cents.")
+    if purchase is None and decision == "refund":
+        raise ApiError(422, "bad_amount", "This case has no US dollar amount, so no refund can be sent from here. "
+                                          "Refund it in the shop, then close this case with another decision.")
     if body.amount_usd is not None and (purchase is None or body.amount_usd > purchase):
         raise ApiError(422, "amount_too_high", "The amount cannot exceed the purchase.")
     if decision == "refund":
