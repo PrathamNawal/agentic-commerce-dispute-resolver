@@ -3,8 +3,8 @@
 The model's own `requires_human_review` flag can add an escalation but can never remove one.
 The amount comes from the transaction record, never from anything a model wrote.
 
-What this does not cover: two rules read a judgement a model made (is fault unclear, is policy
-confidence low). If the model is confidently wrong there, those rules cannot fire. That is
+What this does not cover: some rules read a judgement a model made (is fault unclear, was a term
+undisclosed, is policy confidence low). If the model is confidently wrong there, those rules cannot fire. That is
 measured by must-escalate recall in evals/, not guaranteed here. The amount rule has no such gap.
 """
 
@@ -47,6 +47,8 @@ def check_escalation(
         fired.append(("bad_refund_amount", f"the suggested refund (${resolution.amount_usd:.2f}) does not fit the ${amount:.2f} purchase"))
     if intake.fault_hypothesis == "unclear":
         fired.append(("unclear_fault", "it is unclear who is at fault"))
+    if intake.fault_hypothesis == "disclosure_failure":
+        fired.append(("undisclosed_term", "the buyer was not told about a term before the purchase"))
     if policy.confidence == "low":
         fired.append(("low_confidence", "confidence in the policy match is low"))
     if policy.supports_resolution == "escalate":

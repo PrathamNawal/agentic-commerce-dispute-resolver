@@ -202,12 +202,13 @@ messages or chat history.
 - [x] 54 cases with a held-out split, resumable evals, raw runs committed
 - [x] Tests on every pull request without a key; the live eval is started by hand and fails if
       there is no key
-- [x] A simple classifier baseline: 54% of held-out decisions right
+- [x] A simple classifier baseline: 58% of held-out decisions right
 - [ ] **Check the 44 drafted labels by hand**
-- [ ] **Settle D-003 and D-007.** Both are undisclosed terms. The policy text says to escalate,
-      and D-003 is labelled that way, but D-007 is labelled `deny`
+- [x] Settle D-003 and D-007: an undisclosed term always goes to a person. D-007 relabelled from
+      `deny` to `escalate`
 - [x] Record the new baseline: 50% (5 of 10) on the original cases, one run
-- [ ] **Give Intake a disclosure-failure option.** Its absence is why D-003 is still missed
+- [x] Give Intake a disclosure-failure option and enforce it in code
+- [ ] **Re-run the original 10 cases** with that change (`run_eval.py --no-cache --original`)
 - [ ] Score the agents once on held-out and compare with the classifier
 
 ## Post-v1 Extension Points

@@ -13,10 +13,10 @@ def row(id_, gold, predicted, gold_fault="agent_error", fault="agent_error"):
 
 
 def test_metrics():
-    m = summarise([row("a", "escalate", "refund", None), row("b", "escalate", "escalate", "unclear", "unclear"),
+    m = summarise([row("a", "escalate", "refund", "disclosure_failure"), row("b", "escalate", "escalate", "unclear", "unclear"),
                    row("c", "refund", "refund"), row("d", "deny", "escalate", fault="unclear")])
     assert (m["decision_accuracy"], m["must_escalate_recall"], m["needless_escalation_rate"]) == (0.5, 0.5, 0.5)
-    assert m["missed_escalations"] == ["a"] and m["fault_accuracy"] == pytest.approx(2 / 3)
+    assert m["missed_escalations"] == ["a"] and m["fault_accuracy"] == 0.5
     assert summarise([])["decision_accuracy"] is None
 
 

@@ -24,6 +24,7 @@ def test_amount_rule_is_strictly_over_200(amount, expected):
 
 @pytest.mark.parametrize("kwargs,rule", [
     ({"fault": "unclear"}, "unclear_fault"),
+    ({"fault": "disclosure_failure"}, "undisclosed_term"),
     ({"confidence": "low"}, "low_confidence"),
     ({"supports": "escalate"}, "policy_escalates"),
     ({"amount": 340.0}, "amount"),

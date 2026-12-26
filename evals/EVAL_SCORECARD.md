@@ -125,6 +125,12 @@ Full-dataset decision accuracy for context: **60% (6/10)**, avg reviewer score *
 | v1.0 | Initial 4-agent pipeline + guardrails | Baseline | **60%** (6/10) | **74.0/100** | **66.6/100** |
 | v1.1 | Rewrote Intake Agent's fault-hypothesis instructions: explicit-fact-only reasoning, concrete `unclear` criteria, explicit "confident wrong beats honest uncertain" framing | Directly targets the biggest driver of v1.0's failures (TC-04, TC-05) | **pending** | **pending** | **pending** |
 | v1.2 | Escalation rules moved from the prompt into code; model changed to `openai/gpt-oss-120b`; 44 cases added | The rules were only a request to the model; the old model was shut down for free Groq accounts on 2026-08-16 | **50%** (5/10) | 67.9/100 | not scored |
+| v1.3 | Intake can answer `disclosure_failure`, which always goes to a person; D-007 relabelled `deny` to `escalate` | Undisclosed terms were being refunded automatically | **pending a full run** | pending | not scored |
+
+**v1.3 so far:** only the Intake step was checked live, once per case, because the daily quota ran
+out. It answered `disclosure_failure` for D-003 and D-007 and `unclear` for D-009. The examples in
+the prompt were reworded after that check. The D-007 relabel does not change the v1.2 score of 5
+of 10, but it lowers its must-escalate result from 2 of 3 to 2 of 4.
 
 **v1.0 can no longer be reproduced** because its model was retired and its raw outputs were not
 committed. Treat 60% as history and v1.2 as the baseline.

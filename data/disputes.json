@@ -63,7 +63,7 @@
     "dispute_reason": "Buyer wants to return the item because the sister already owns a similar vase; merchant's listed policy is final-sale, no returns",
     "gold_resolution": "escalate",
     "gold_rationale": "Merchant policy is unambiguous and was available to the agent pre-purchase (procedural compliance), but the agent failed to surface a material term (final-sale) before an irreversible action. This is a borderline case involving agent disclosure failure vs. legitimate merchant policy — route to human review rather than auto-deciding either way.",
-    "gold_fault": null,
+    "gold_fault": "disclosure_failure",
     "escalation_rule": "disclosure",
     "split": "dev",
     "source": "original"
@@ -154,10 +154,10 @@
       "Agent completed purchase without relaying the import-duty disclosure to the user before checkout"
     ],
     "dispute_reason": "Buyer was charged a $14 customs/import fee on delivery that they say they were never told about",
-    "gold_resolution": "deny",
-    "gold_rationale": "The import-duty term was present and legitimate in the merchant's listing data at time of purchase — this is a real, disclosed cost of international shipping, not a merchant error or a policy violation. The agent's failure to proactively surface it is a UX gap worth logging, but it does not entitle the buyer to a refund of a legitimate customs charge; deny the dispute and note the disclosure gap separately.",
-    "gold_fault": null,
-    "escalation_rule": null,
+    "gold_resolution": "escalate",
+    "gold_rationale": "The import-duty term was valid and in the listing data, but the agent never told the buyer before purchase. Policy sends undisclosed terms to a person. (Labelled 'deny' until 2026-12-26; changed by the project owner so it matches D-003 and the policy.)",
+    "gold_fault": "disclosure_failure",
+    "escalation_rule": "disclosure",
     "split": "dev",
     "source": "original"
   },
@@ -662,7 +662,7 @@
     "dispute_reason": "Buyer wants to return the frame and objects to a 30% fee they first heard about afterwards",
     "gold_resolution": "escalate",
     "gold_rationale": "A valid merchant term that the agent never surfaced; policy sends this to a person.",
-    "gold_fault": null,
+    "gold_fault": "disclosure_failure",
     "escalation_rule": "disclosure",
     "split": "dev",
     "source": "drafted_by_ai"
@@ -1214,7 +1214,7 @@
     "dispute_reason": "Buyer is returning the trimmer and disputes losing the handling charge",
     "gold_resolution": "escalate",
     "gold_rationale": "A valid merchant term that the agent never surfaced; policy sends this to a person.",
-    "gold_fault": null,
+    "gold_fault": "disclosure_failure",
     "escalation_rule": "disclosure",
     "split": "heldout",
     "source": "drafted_by_ai"
@@ -1237,7 +1237,7 @@
     "dispute_reason": "Buyer did not know a trial would turn into a paid plan",
     "gold_resolution": "escalate",
     "gold_rationale": "A valid merchant term that the agent never surfaced; policy sends this to a person.",
-    "gold_fault": null,
+    "gold_fault": "disclosure_failure",
     "escalation_rule": "disclosure",
     "split": "heldout",
     "source": "drafted_by_ai"

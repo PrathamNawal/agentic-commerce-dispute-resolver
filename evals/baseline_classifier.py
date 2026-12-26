@@ -26,7 +26,8 @@ from evals.metrics import summarise
 from src.escalation_policy import REVIEW_THRESHOLD_USD
 from src.tools.transaction_log import load_all_disputes
 
-OUTCOME = {"agent_error": "refund", "merchant_error": "replace", "buyer_remorse": "refund", "unclear": "escalate"}
+OUTCOME = {"agent_error": "refund", "merchant_error": "replace", "buyer_remorse": "refund", "unclear": "escalate",
+           "disclosure_failure": "escalate"}
 
 
 def text(dispute: dict) -> str:
@@ -54,10 +55,11 @@ def rows_for(disputes: list[dict], faults: list[str]) -> list[dict]:
 
 
 def evaluate() -> dict:
-    labelled = [d for d in load_all_disputes("dev") if d["gold_fault"]]
+    labelled = load_all_disputes("dev")
     heldout = load_all_disputes("heldout")
     x, y = [text(d) for d in labelled], [d["gold_fault"] for d in labelled]
-    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+    # Three folds, because the rarest fault has only three dev cases.
+    folds = StratifiedKFold(n_splits=3, shuffle=True, random_state=0)
     cross_val = cross_val_predict(build(), x, y, cv=folds)
     majority = Counter(y).most_common(1)[0][0]
     return {

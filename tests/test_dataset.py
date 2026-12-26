@@ -17,9 +17,9 @@ def test_size_splits_and_unique_ids():
 def test_gold_labels_agree_with_the_rules():
     faults = set(IntakeSummary.model_fields["fault_hypothesis"].annotation.__args__)
     for d in DISPUTES:
-        assert d["gold_fault"] in faults | {None}, d["id"]
+        assert d["gold_fault"] in faults, d["id"]
         assert (d["gold_resolution"] == "escalate") == (d["escalation_rule"] is not None), d["id"]
-        if d["transaction"]["amount_usd"] > 200 or d["gold_fault"] == "unclear":
+        if d["transaction"]["amount_usd"] > 200 or d["gold_fault"] in ("unclear", "disclosure_failure"):
             assert d["gold_resolution"] == "escalate", d["id"]
 
 

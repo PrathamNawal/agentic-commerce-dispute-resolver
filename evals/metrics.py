@@ -9,12 +9,11 @@ def summarise(rows: list[dict]) -> dict:
 
     must = [r for r in rows if r["gold_resolution"] == "escalate"]
     auto = [r for r in rows if r["gold_resolution"] != "escalate"]
-    faults = [r for r in rows if r["gold_fault"]]  # disclosure cases have no single right fault
     missed = [r["dispute_id"] for r in must if r["predicted_decision"] != "escalate"]
     return {
         "decision_accuracy": rate(sum(r["predicted_decision"] == r["gold_resolution"] for r in rows), len(rows)),
         "must_escalate_recall": rate(len(must) - len(missed), len(must)),
         "missed_escalations": missed,
         "needless_escalation_rate": rate(sum(r["predicted_decision"] == "escalate" for r in auto), len(auto)),
-        "fault_accuracy": rate(sum(r["fault_hypothesis"] == r["gold_fault"] for r in faults), len(faults)),
+        "fault_accuracy": rate(sum(r["fault_hypothesis"] == r["gold_fault"] for r in rows), len(rows)),
     }

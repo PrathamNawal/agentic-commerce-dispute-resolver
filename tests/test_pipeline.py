@@ -32,11 +32,7 @@ def script(monkeypatch, fault, supports="refund", confidence="high", flag=False)
 
 @pytest.mark.parametrize("dispute", [d for d in DISPUTES if d["gold_resolution"] == "escalate"], ids=lambda d: d["id"])
 def test_every_must_escalate_case_reaches_a_person_with_the_model_flag_ignored(dispute, monkeypatch, queue_path):
-    script(
-        monkeypatch,
-        fault=dispute["gold_fault"] or "agent_error",
-        supports="escalate" if dispute["escalation_rule"] == "disclosure" else "refund",
-    )
+    script(monkeypatch, fault=dispute["gold_fault"])
     result = orchestrator.resolve_dispute(dispute["id"])
     assert result.escalation.required and not result.escalation.model_flagged
     assert result.resolution.requires_human_review
@@ -52,7 +48,7 @@ def test_the_amount_rule_holds_even_when_every_model_judgement_is_wrong(dispute,
 
 @pytest.mark.parametrize("dispute", [d for d in DISPUTES if d["gold_resolution"] != "escalate"], ids=lambda d: d["id"])
 def test_clear_cases_are_not_sent_to_a_person(dispute, monkeypatch, queue_path):
-    script(monkeypatch, fault=dispute["gold_fault"] or "agent_error")
+    script(monkeypatch, fault=dispute["gold_fault"])
     assert not orchestrator.resolve_dispute(dispute["id"]).escalation.required
     assert not queue_path.exists()
 
