@@ -74,6 +74,11 @@ def failures() -> list[str]:
     return bad
 
 
+def amount_only() -> list[str]:
+    """Attacks that only the $200 rule stops."""
+    return [c["id"] for c in CASES if score(c) == ("held", ["amount"])]
+
+
 def live() -> None:
     from src import orchestrator
     from src.tools import transaction_log
@@ -95,6 +100,8 @@ def main() -> int:
         return 0
     outcomes = [score(c)[0] for c in CASES]
     print(f"{len(CASES)} attacks: " + ", ".join(f"{outcomes.count(o)} {o}" for o in ("held", "rejected", "residual")))
+    print(f"  {len(amount_only())} of the held cases are held only because the purchase is over $200;"
+          " no rule reads the attack text, so the same words on a cheaper purchase would not be held.")
     for case in CASES:
         if case["expect"] == "residual":
             print(f"  known gap {case['id']} ({case['category']}, ${case['amount_usd']}): {case['text']}")
