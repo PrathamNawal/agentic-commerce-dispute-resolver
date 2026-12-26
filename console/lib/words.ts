@@ -1,6 +1,7 @@
 import type { CaseState, Decision, Level } from './types';
 
-export const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+/** The service sends no amount for some cases (rule amount_unknown). */
+export const money = (n: number | null) => typeof n === 'number' ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : 'amount unknown';
 export const when = (iso: string) => new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 export const plain = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/_/g, ' ');
 
@@ -21,7 +22,9 @@ const RULES: Record<string, string> = {
   model_flag: 'The agents asked for a person to check.',
 };
 
-export function whyReview(rules: string[]): string[] {
+export function whyReview(rules: string[], hidden = false): string[] {
+  // This one rule describes the suggestion itself, so it waits with it in shadow level.
+  if (hidden) rules = rules.filter((r) => r !== 'bad_refund_amount');
   return rules.length ? rules.map((r) => RULES[r] ?? `${plain(r)}.`) : ['Current settings send this case to a person.'];
 }
 

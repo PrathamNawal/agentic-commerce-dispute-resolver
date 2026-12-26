@@ -5,6 +5,7 @@
   --text: light-dark(#1c1d1f, #e8e8e6);
   --muted: light-dark(#5c5f66, #a2a5ab);
   --line: light-dark(#dddcd8, #34373c);
+  --field: light-dark(#85857f, #6f747c); /* control borders need 3:1 */
   --accent: light-dark(#1f5fbf, #82b1ff);
   --on-accent: light-dark(#fff, #0b1524);
   --warn: light-dark(#8a5300, #f0b860);
@@ -33,7 +34,7 @@ nav a[aria-current] { color: var(--text); font-weight: 600; box-shadow: 0 2px va
 .who { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .killbar { margin: 0; padding: 8px 16px; text-align: center; font-weight: 600; background: var(--bad); color: var(--bg); }
 
-button, input, select, textarea { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button, input, select, textarea { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--field); border-radius: 6px; padding: 6px 10px; }
 button { cursor: pointer; }
 button:disabled, fieldset:disabled label { opacity: .55; cursor: default; }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }

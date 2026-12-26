@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, watchEvents } from '@/lib/api';
 import type { CaseDetail, CaseEvent, Decision } from '@/lib/types';
 import { DECISIONS, money, plain, STATES, when, whyReview } from '@/lib/words';
@@ -11,14 +11,15 @@ import { ErrorBox, Loading } from './States';
 
 const STEPS: Record<string, string> = { intake: 'Read the complaint', policy: 'Matched a policy', resolution: 'Drafted a suggestion' };
 
-function stepText(e: CaseEvent): [string, string] {
+function stepText(e: CaseEvent, hidden: boolean): [string, string] {
   const step = String(e.data.step ?? '');
   const out = (e.data.output ?? {}) as Record<string, unknown>;
   switch (e.type) {
     case 'queued': return ['Case queued', ''];
     case 'step_started': return [`Started: ${plain(step)}`, ''];
-    case 'step_finished': return [STEPS[step] ?? plain(step), String(out.summary ?? out.applicable_policy ?? out.rationale ?? '')];
-    case 'escalated': return ['Sent to a person', whyReview((e.data.rules_fired ?? []) as string[]).join(' ')];
+    // Shadow level: the policy name and the draft can both give the suggestion away, even if the service sends them.
+    case 'step_finished': return [STEPS[step] ?? plain(step), hidden && step !== 'intake' ? '' : String(out.summary ?? out.applicable_policy ?? out.rationale ?? '')];
+    case 'escalated': return ['Sent to a person', whyReview((e.data.rules_fired ?? []) as string[], hidden).join(' ')];
     case 'failed': return ['Failed', String(e.data.message ?? '')];
     case 'decided': return [`Decided by ${String(e.data.by ?? 'a person')}`, plain(String(e.data.action ?? ''))];
     case 'refund_sent': return ['Refund sent', typeof e.data.amount_usd === 'number' ? money(e.data.amount_usd) : ''];
@@ -40,13 +41,26 @@ export function CaseView({ id }: { id: string }) {
     return [...bySeq.values()].sort((a, b) => a.seq - b.seq);
   }), []);
 
+  const latest = useRef(0);
+  const decided = useRef(false);
+  const decisionHeading = useRef<HTMLHeadingElement>(null);
+
+  // The decision controls disappear once a case is decided, so move keyboard focus to the result.
+  useEffect(() => {
+    if (!decided.current || !decisionHeading.current) return;
+    decided.current = false;
+    decisionHeading.current.focus();
+  }, [data]);
+
   const load = useCallback(async () => {
+    const mine = ++latest.current;
     try {
       const next = await api<CaseDetail>(`/v1/cases/${encodeURIComponent(id)}`);
+      if (mine !== latest.current) return; // a newer reload has started; this answer may be out of date
       setData(next);
       merge(next.events);
       setError('');
-    } catch (err) { setError((err as Error).message); }
+    } catch (err) { if (mine === latest.current) setError((err as Error).message); }
   }, [id, merge]);
 
   // The level changes what the server hides, so reload when it changes.
@@ -73,6 +87,7 @@ export function CaseView({ id }: { id: string }) {
 
   if (!data) return error ? <ErrorBox message={error} retry={() => void load()} /> : <Loading />;
   const { record, suggestion, risk, human_decision: human } = data;
+  const hidden = !!suggestion?.hidden || (settings.automation_level === 'shadow' && !human);
   const policy = [...events].reverse().find((e) => e.type === 'step_finished' && e.data.step === 'policy')?.data.output as
     { applicable_policy?: string; policy_source?: string; confidence?: string } | undefined;
 
@@ -95,14 +110,13 @@ export function CaseView({ id }: { id: string }) {
           <section aria-labelledby="actions">
             <h2 id="actions">What the shopping agent did</h2>
             <p className="muted">{record.buyer_agent}</p>
-            <ol>{record.agent_action_log.map((line) => <li key={line}>{line}</li>)}</ol>
+            <ol>{record.agent_action_log.map((line, i) => <li key={i}>{line}</li>)}</ol>
           </section>
           <section aria-labelledby="steps" className="log">
             <h2 id="steps">Steps <span className="muted small">{live ? '● live' : 'reconnecting…'}</span></h2>
             <ol className="steps" aria-live="polite">
               {events.map((e) => {
-                // Shadow level: never print the suggestion, even if the service sends it.
-                const [title, text] = stepText(suggestion?.hidden && e.data.step === 'resolution' ? { ...e, data: { step: e.data.step } } : e);
+                const [title, text] = stepText(e, hidden);
                 return <li key={e.seq}><strong>{title}</strong>{text && <span>{text}</span>}</li>;
               })}
             </ol>
@@ -113,13 +127,13 @@ export function CaseView({ id }: { id: string }) {
           {data.state === 'awaiting_review' && (
             <section aria-labelledby="why" className="why-box">
               <h2 id="why">Why a person is needed</h2>
-              <ul>{whyReview(data.rules_fired).map((w) => <li key={w}>{w}</li>)}</ul>
+              <ul>{whyReview(data.rules_fired, hidden).map((w) => <li key={w}>{w}</li>)}</ul>
             </section>
           )}
           <section aria-labelledby="suggestion">
             <h2 id="suggestion">Suggestion</h2>
-            {suggestion?.hidden ? (
-              <p>Hidden until you decide (shadow level), so your judgement stays your own.</p>
+            {hidden ? (
+              <p>Hidden until {me.role === 'viewer' ? 'a reviewer decides' : 'you decide'} (shadow level), so your judgement stays your own.</p>
             ) : suggestion?.decision ? (
               <>
                 <p className="big">{DECISIONS[suggestion.decision]}{suggestion.decision === 'refund' && ` of ${money(suggestion.amount_usd ?? data.amount_usd)}`}</p>
@@ -131,7 +145,7 @@ export function CaseView({ id }: { id: string }) {
             ) : <p className="muted">No suggestion yet.</p>}
             <dl className="facts">
               <dt>Policy used</dt>
-              <dd>{policy?.applicable_policy ? `${policy.applicable_policy} (${policy.policy_source}, ${policy.confidence} confidence)` : 'Not matched yet'}</dd>
+              <dd>{hidden ? 'Hidden with the suggestion' : policy?.applicable_policy ? `${policy.applicable_policy} (${policy.policy_source}, ${policy.confidence} confidence)` : 'Not matched yet'}</dd>
               <dt>Risk score</dt>
               <dd>{risk ? <>{Math.round(risk.score * 100)} out of 100. <span className="muted">Advice only: the model learned from made-up data.</span></> : 'Not scored'}</dd>
               {data.agent_mode === 'scripted' && <><dt>Agents</dt><dd>Scripted demo answers, no AI model was called.</dd></>}
@@ -140,7 +154,7 @@ export function CaseView({ id }: { id: string }) {
 
           {human && (
             <section aria-labelledby="decided">
-              <h2 id="decided">Decision</h2>
+              <h2 id="decided" ref={decisionHeading} tabIndex={-1}>Decision</h2>
               <p>
                 {plain(String(human.action))}
                 {typeof human.decision === 'string' && `: ${DECISIONS[human.decision as Decision] ?? human.decision}`}
@@ -152,7 +166,7 @@ export function CaseView({ id }: { id: string }) {
             </section>
           )}
 
-          <DecisionPanel data={data} reload={load} />
+          <DecisionPanel data={data} hidden={hidden} reload={load} deciding={(on) => { decided.current = on; }} />
 
           {data.state === 'failed' && (
             <section>

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import type { CaseState, CaseSummary } from '@/lib/types';
 import { money, STATES, whyReview } from '@/lib/words';
+import { useSession } from './Shell';
 import { ErrorBox, Loading } from './States';
 
 const PAGE = 20;
@@ -13,6 +14,7 @@ const waitingFirst = (items: CaseSummary[]) =>
   [...items].sort((a, b) => Number(b.state === 'awaiting_review') - Number(a.state === 'awaiting_review'));
 
 export function Queue() {
+  const shadow = useSession().settings.automation_level === 'shadow';
   const [filter, setFilter] = useState<CaseState | ''>('awaiting_review');
   const [page, setPage] = useState<Page | null>(null);
   const [error, setError] = useState('');
@@ -58,7 +60,7 @@ export function Queue() {
         </label>
         <button onClick={() => void load()}>Refresh</button>
       </div>
-      <p className="muted">Open a case, read the evidence, then approve, edit or reject. <kbd>j</kbd> <kbd>k</kbd> move, <kbd>Enter</kbd> opens.</p>
+      <p className="muted">Open a case, read the evidence, then record your decision. <kbd>j</kbd> <kbd>k</kbd> move, <kbd>Enter</kbd> opens.</p>
       {error && <ErrorBox message={error} retry={() => void load()} />}
       {!page && !error && <Loading />}
       {page?.items.length === 0 && (
@@ -72,7 +74,7 @@ export function Queue() {
                 <span className="title"><strong>{c.item}</strong> <span className="muted">{c.merchant} · {c.external_id}</span></span>
                 <span className="amount">{money(c.amount_usd)}</span>
                 <span className={`tag ${c.state}`}>{STATES[c.state]}</span>
-                <span className="why">{c.state === 'awaiting_review' ? whyReview(c.rules_fired).join(' ') : ''}</span>
+                <span className="why">{c.state === 'awaiting_review' ? whyReview(c.rules_fired, shadow).join(' ') : ''}</span>
               </Link>
             </li>
           ))}
