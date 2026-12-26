@@ -101,7 +101,8 @@ export function CaseView({ id }: { id: string }) {
             <h2 id="steps">Steps <span className="muted small">{live ? '● live' : 'reconnecting…'}</span></h2>
             <ol className="steps" aria-live="polite">
               {events.map((e) => {
-                const [title, text] = stepText(e);
+                // Shadow level: never print the suggestion, even if the service sends it.
+                const [title, text] = stepText(suggestion?.hidden && e.data.step === 'resolution' ? { ...e, data: { step: e.data.step } } : e);
                 return <li key={e.seq}><strong>{title}</strong>{text && <span>{text}</span>}</li>;
               })}
             </ol>
