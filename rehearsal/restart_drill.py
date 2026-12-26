@@ -6,12 +6,15 @@
 Both commands must return once run. Needs a running stack with DEV_LOGIN=1, or API_TOKEN set to an
 admin token. Needs automation level `suggest` and the kill switch off; it does not change settings.
 It opens one made-up $12 case and approves a refund on it, so never point it at real money.
---database-url lets it count rows in `refunds`, which is the real proof; without it the result says so.
+--database-url, or --psql for a database with no published port, lets it count rows in `refunds`, which
+is the real proof; without one the result says so.
 """
 
 import argparse
 import json
 import os
+import re
+import shlex
 import subprocess
 import sys
 import time
@@ -120,13 +123,13 @@ class Drill:
             require(count == 1, f"expected 1 refund row, found {count}")
             self.log("refund rows counted", rows=count)
         else:
-            self.log("refund rows NOT counted", note="no --database-url; only the case's own refund field was checked")
+            self.log("refund rows NOT counted", note="no --database-url or --psql; only the case's own refund field was checked")
 
     def run(self) -> dict:
         try:
             self.steps_of_the_drill()
             result, reason = "PASS", None
-        except (DrillFailed, httpx.HTTPError, subprocess.SubprocessError, KeyError) as error:
+        except (DrillFailed, httpx.HTTPError, subprocess.SubprocessError, KeyError, ValueError) as error:
             result, reason = "FAIL", f"{type(error).__name__}: {error}"
             self.log("failed")
         return {"result": result, "reason": reason, "refund_rows_checked": bool(self.count_refunds),
@@ -144,6 +147,19 @@ def refund_counter(database_url: str):
     return count
 
 
+def psql_counter(psql: str):
+    """`psql` is a command that takes SQL after -tAc, for example one run inside the database container."""
+
+    def count(case_id: str) -> int:
+        require(re.fullmatch(r"[A-Za-z0-9_-]+", case_id), f"unexpected case id {case_id!r}")
+        sql = f"SELECT count(*) FROM refunds WHERE idempotency_key LIKE 'case:{case_id}:%'"
+        out = subprocess.run(f"{psql} -tAc {shlex.quote(sql)}", shell=True, check=True, timeout=60,
+                             capture_output=True, text=True).stdout
+        return int(out.strip())
+
+    return count
+
+
 def shell(command: str):
     return lambda: subprocess.run(command, shell=True, check=True, timeout=180)  # operator's own command
 
@@ -153,7 +169,9 @@ def main(argv=None) -> int:
     parser.add_argument("--stop-cmd", required=True, help="stops API and worker by force")
     parser.add_argument("--start-cmd", required=True, help="starts them again and returns")
     parser.add_argument("--api", default=os.environ.get("API_URL", "http://localhost:8000"))
-    parser.add_argument("--database-url")
+    proof = parser.add_mutually_exclusive_group()
+    proof.add_argument("--database-url")
+    proof.add_argument("--psql", help='e.g. "docker compose exec -T db psql -U app -d app"')
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--out", help="also write the record to this file")
     args = parser.parse_args(argv)
@@ -170,7 +188,8 @@ def main(argv=None) -> int:
                 return 1
             token = login.json()["token"]
         api.headers["Authorization"] = f"Bearer {token}"
-        count = refund_counter(args.database_url) if args.database_url else None
+        count = (refund_counter(args.database_url) if args.database_url
+                 else psql_counter(args.psql) if args.psql else None)
         record = Drill(api, shell(args.stop_cmd), shell(args.start_cmd), count, args.timeout).run()
     text = json.dumps(record, indent=2)
     print(text)

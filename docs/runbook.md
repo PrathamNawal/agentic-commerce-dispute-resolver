@@ -2,7 +2,7 @@
 
 For whoever is on call, including someone who has never seen this project. Everything runs with Docker Compose from the repository folder. Data is made up and no real money moves.
 
-**[UNRUN]** marks a command that has not been run against the finished stack. Remove the tag once it has.
+**[UNRUN]** marks a command that has not been run against the finished stack. Remove the tag once it has.  No Docker command here has been run yet. The kill switch calls, Shopify load (from recorded responses), shadow report and restart drill (with plain processes) were run on 26 December 2026.
 
 ## Before you start
 
