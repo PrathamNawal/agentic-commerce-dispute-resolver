@@ -48,7 +48,10 @@ def _safe_error(error) -> str | None:
         error = f"{type(error).__name__}: {error}"
     text = str(error)
     # Provider errors can echo the prompt, so keep only the leading "ErrorType" part.
-    return text[:500] if _include_text() else text.split(":", 1)[0][:80]
+    if _include_text():
+        return text[:500]
+    head = text.split(":", 1)[0]
+    return head[:80] if head.isidentifier() else "Error"
 
 
 def _safe_attrs(attrs: dict) -> str:
@@ -58,6 +61,11 @@ def _safe_attrs(attrs: dict) -> str:
         if _include_text() or isinstance(v, (bool, int, float)) or v is None or (k in _TEXT_KEYS and len(str(v)) <= 100)
     }
     return json.dumps(keep, default=str)
+
+
+def _price(model: str) -> tuple[float, float] | None:
+    """Price for "model" or "provider/model" (the service records the second)."""
+    return PRICES_USD_PER_MTOK.get(model) or PRICES_USD_PER_MTOK.get(model.partition("/")[2])
 
 
 def _connect():
@@ -226,7 +234,7 @@ def metrics_summary() -> dict:
     if llm_cases:
         summary["tokens_per_case"] = round(sum(i + o for _, i, o, _ in by_model) / llm_cases)
         # An unpriced model makes the estimate unknown, not cheap.
-        if all(m in PRICES_USD_PER_MTOK for m, *_ in by_model):
-            total = sum(i * PRICES_USD_PER_MTOK[m][0] + o * PRICES_USD_PER_MTOK[m][1] for m, i, o, _ in by_model)
+        if all(_price(m) for m, *_ in by_model):
+            total = sum(i * _price(m)[0] + o * _price(m)[1] for m, i, o, _ in by_model)
             summary["paid_plan_cost_usd_per_case"] = round(total / 1e6 / llm_cases, 6)
     return summary

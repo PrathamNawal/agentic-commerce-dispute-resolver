@@ -69,3 +69,17 @@ def test_database_down_never_fails_or_slows_a_case(monkeypatch, url):
     assert time.perf_counter() - start < 0.5
     assert telemetry.metrics_summary()["available"] is False
     telemetry.flush(10)
+
+
+def test_price_is_found_for_the_provider_prefixed_names_the_service_records(db):
+    # service/graph.py records "<provider>/<model>". By hand: 1000 in, 500 out on each.
+    call("a", model="groq/openai/gpt-oss-120b")  # 0.00015 + 0.00030 = 0.00045
+    call("b", model="gemini/gemini-2.5-flash")  # 0.00030 + 0.00125 = 0.00155
+    assert telemetry.flush()
+    assert telemetry.metrics_summary()["paid_plan_cost_usd_per_case"] == pytest.approx(0.001)
+
+
+def test_error_given_as_plain_text_keeps_no_text(db):
+    call("a", error="the prompt was BUYER SECRET")
+    assert telemetry.flush()
+    assert db.execute("SELECT error FROM llm_calls").fetchone()[0] == "Error"
