@@ -129,7 +129,7 @@ Full-dataset decision accuracy for context: **60% (6/10)**, avg reviewer score *
 **v1.0 can no longer be reproduced** because its model was retired and its raw outputs were not
 committed. Treat 60% as history and v1.2 as the baseline.
 
-**v1.2 result** (one run, 26 December 2026, [raw outputs](runs/eval_v1.2_original10_gpt-oss-120b.json)):
+**v1.2 result** (one run, 26 December 2026, [raw outputs](runs/eval_20261226T0815_dev_openai_gpt-oss-120b.json)):
 5 of 10 right, 2 of 3 must-escalate cases sent to a person, 3 of 7 clear cases escalated needlessly.
 
 - **D-009 now reaches a person.** It was built to test the unclear-fault rule and had failed until now.

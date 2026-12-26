@@ -62,11 +62,11 @@ def test_the_app_loads_and_shows_a_saved_run(tmp_path, monkeypatch):
 
     run = ev.new_run("dev", True, "m", False, False)
     run["rows"] = [row("D-001", "replace", "replace") | {"suggested_decision": "replace"}]
-    ev.save(run, ev.RUNS_DIR / "eval_test_only.json")
+    ev.save(run, ev.RUNS_DIR / "eval_zzz_test_only.json")
     try:
         app = AppTest.from_file(str(ev.ROOT / "app.py"), default_timeout=30).run()
     finally:
-        (ev.RUNS_DIR / "eval_test_only.json").unlink()
+        (ev.RUNS_DIR / "eval_zzz_test_only.json").unlink()
     assert not app.exception
     assert len(app.radio[0].options) == 10
     assert any("1 of 10 cases" in c.value for c in app.caption)
