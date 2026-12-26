@@ -47,7 +47,15 @@ def _detail(conn, case_id: str) -> dict:
 def create(body: CaseIn, request: Request, response: Response, user: dict = Depends(require("reviewer"))):
     from service import audit
 
-    if models.has_gold(body.record):
+    try:  # before anything walks the record: it must be small and storable in Postgres
+        text = json.dumps(body.record, ensure_ascii=False, allow_nan=False)
+        size = len(text.encode())
+        gold = models.has_gold(body.record)
+    except (ValueError, RecursionError):
+        raise ApiError(422, "invalid", "record: it has text or numbers that cannot be stored.")
+    if size > models.MAX_RECORD_BYTES or "\\u0000" in text:
+        raise ApiError(422, "invalid", "record: it is too large or contains a NUL character.")
+    if gold:
         raise ApiError(422, "gold_field", "The record must not contain gold_* answer fields.")
     try:
         Record.model_validate(body.record)
@@ -163,11 +171,13 @@ def _human_decision(case: dict, body: DecisionIn, user: dict) -> dict:
             raise ApiError(422, "invalid", "There is no suggestion to approve; use edit.")
         if body.decision not in (None, decision) or body.amount_usd not in (None, amount):
             raise ApiError(422, "invalid", "approve takes the suggestion as it is; use edit to change it.")
+    if body.amount_usd is not None and not models.whole_cents(body.amount_usd):
+        raise ApiError(422, "bad_amount", "The amount must be a whole number of cents.")
     if body.amount_usd is not None and (purchase is None or body.amount_usd > purchase):
         raise ApiError(422, "amount_too_high", "The amount cannot exceed the purchase.")
     if decision == "refund":
         amount = purchase if amount is None else amount
-        if amount is None or purchase is None or not 0 < amount <= purchase:
+        if amount is None or purchase is None or not 0 < amount <= purchase or not models.whole_cents(amount):
             raise ApiError(422, "bad_amount", "The refund amount does not fit the purchase; use edit to set it.")
     else:
         amount = None

@@ -25,7 +25,7 @@ def require(minimum: str):
                 creds.credentials if creds else "",
                 config.jwt_secret(),
                 algorithms=["HS256"],
-                options={"require": ["sub"]},
+                options={"require": ["sub", "exp"]},
             )
             user = {"sub": str(claims["sub"]), "name": str(claims["name"]), "role": claims["role"]}
             rank = ROLES.index(user["role"])

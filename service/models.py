@@ -1,8 +1,9 @@
 """Request shapes, the API error type and how rows become response bodies."""
 
+from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 STATES = ("queued", "running", "awaiting_review", "approved", "rejected", "refunding", "closed", "failed")
 
@@ -13,15 +14,33 @@ class ApiError(Exception):
         self.status, self.code, self.message = status, code, message
 
 
+MAX_AMOUNT_USD = 1_000_000_000
+MAX_RECORD_BYTES = 100_000
+
+
+def whole_cents(value: float) -> bool:
+    return Decimal(str(value)) * 100 % 1 == 0
+
+
 class Transaction(BaseModel):
     model_config = ConfigDict(extra="allow")
     item: str = Field(min_length=1, max_length=500)
     # Optional on purpose: a case without a usable amount is escalated, not refused.
-    amount_usd: float | None = Field(default=None, ge=0, allow_inf_nan=False, strict=True)
+    amount_usd: float | None = Field(default=None, ge=0, le=MAX_AMOUNT_USD, allow_inf_nan=False, strict=True)
+    # Every amount is paid as US dollars, so any other currency is refused. Missing means USD.
+    currency: str | None = Field(default=None, pattern="^(?i:usd)$")
+
+    @field_validator("amount_usd")
+    @classmethod
+    def _payable(cls, value):
+        if value is not None and not whole_cents(value):
+            raise ValueError("must be a whole number of cents")
+        return value
 
 
 class Record(BaseModel):
     model_config = ConfigDict(extra="allow")
+    id: str | None = Field(default=None, max_length=200)
     merchant: str = Field(min_length=1, max_length=500)
     transaction: Transaction
     agent_action_log: list[str] = Field(max_length=200)

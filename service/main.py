@@ -5,6 +5,7 @@ import logging
 import pkgutil
 from contextlib import asynccontextmanager
 
+import psycopg
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -51,6 +52,11 @@ def create_app() -> FastAPI:
     @app.exception_handler(HTTPException)
     async def http_error(_: Request, e: HTTPException):
         return _error(e.status_code, "not_found" if e.status_code == 404 else "http_error", f"{e.detail}.")
+
+    @app.exception_handler(psycopg.DataError)
+    async def unstorable(_: Request, e: psycopg.DataError):
+        log.warning("rejected input: %s", type(e).__name__)
+        return _error(422, "invalid", "The request has text or numbers that cannot be stored.")
 
     @app.exception_handler(Exception)
     async def crash(_: Request, e: Exception):
