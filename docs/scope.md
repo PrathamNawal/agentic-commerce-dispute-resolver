@@ -25,7 +25,7 @@ Fernhollow Outfitters is made up. So is every figure here: each one marked (A) i
 
 - It never moves real money. Refunds go to a sandbox or Stripe test mode, so staff still issue the real refund in Shopify.
 - It does not write to Shopify, send email, or message buyers.
-- It has no record of what the buyer's shopping assistant did. Shopify orders carry no such log, so cases say that evidence is missing. Many agent-fault cases will therefore go to a person.
+- It has no record of what the buyer's shopping assistant did. Shopify orders carry no such log, so cases say that evidence is missing. No rule sends a case to a person only because the log is missing, so a suggestion may be made without it.
 - It does not convert currencies. A case with no USD amount goes to a person.
 - It does not see returns or complaints that only exist by phone or email unless someone adds them to the complaints file.
 - Its delivery-risk score is trained on made-up data and is advice only.
@@ -40,7 +40,7 @@ Fernhollow Outfitters is made up. So is every figure here: each one marked (A) i
 | Returns policy, in writing | Merchant | what the suggestion is based on | the pilot ships with a generic handbook that must be replaced |
 | 100 recent decided disputes (A) | Merchant | check before going live | personal details removed first |
 
-The connector asks Shopify for no customer, email or address fields. Emails and long numbers are removed from free text. Names and street addresses typed into a complaint are **not** reliably removed.
+The connector asks Shopify for no customer, email or address fields. Emails and long numbers are removed from complaint text. Names and street addresses typed into a complaint are **not** reliably removed, and item names are copied as they are.
 
 ## Roles
 
@@ -58,6 +58,7 @@ The connector asks Shopify for no customer, email or address fields. Emails and 
 | A confident wrong judgement skips a rule (for example a safety problem read as none) | shadow first; owner reads every safety case and samples others |
 | Staff approve without reading | shadow is blind; later, spot-check 10 approvals a week (A) |
 | Refunded twice: once by hand in Shopify, once by the system | pilot sends no real money; a real payment link is new work with its own review |
+| Refunded twice: two complaints about one order (a return note and an email) become two cases | not prevented. The person checks the order before approving; must be fixed before real payments |
 | Personal data in complaint text | scrubbing, access by role, delete the database at the end |
 | Model service quota or outage | cases queue or fail and can be retried; staff keep the old process |
 | Too few cases to conclude anything | report shows "too few cases" below 30 |
@@ -75,7 +76,7 @@ The owner changes the level. Any step can be taken back at once, and the kill sw
 
 ## The one success number
 
-**Blind agreement in shadow mode**: of the cases where a person decided without seeing the suggestion, the share where both chose the same decision (and the same amount, if the person gave one). Target: 85% or more over at least 100 cases (A). Measured by `GET /v1/shadow/report`, which gives a 95% interval and a breakdown by rule and reviewer. The two support staff also decide the same 20 practice cases on their own, to see how often people agree with each other. If they agree only 75% of the time, 85% from the system is not a sensible target and we revisit it.
+**Blind agreement in shadow mode**: of the cases where a person decided without seeing the suggestion, the share where both chose the same decision (and, for refunds, the same amount). A blind reject names no decision, so it is left out and counted separately. Target: 85% or more over at least 100 cases (A). Measured by `GET /v1/shadow/report`, which gives a 95% interval and a breakdown by rule and reviewer. The two support staff also decide the same 20 practice cases on their own, to see how often people agree with each other. If they agree only 75% of the time, 85% from the system is not a sensible target and we revisit it.
 
 Agreement is not the same as being right. The owner reviews the disagreements weekly and records who was right.
 

@@ -62,16 +62,20 @@ def post_decisions(api: httpx.Client, decisions: list[dict]) -> tuple[int, list[
     while True:
         page = api.get("/v1/cases", params={"limit": 100, **({"cursor": cursor} if cursor else {})})
         page.raise_for_status()
-        ids.update({item["external_id"]: item["id"] for item in page.json()["items"]})
+        for item in page.json()["items"]:
+            ids.setdefault(item["external_id"], []).append(item["id"])
         cursor = page.json().get("next_cursor")
         if not cursor:
             break
     posted, errors = 0, []
     for entry in decisions:
-        case_id = ids.get(entry["case_ref"])
-        if not case_id:
-            errors.append(f"{entry['case_ref']}: no such case in the API")
+        found = ids.get(entry["case_ref"], [])
+        if len(found) != 1:
+            # The same external_id can come from two sources, and a guess could decide the wrong case.
+            problem = f"{len(found)} cases have this external_id" if found else "no such case in the API"
+            errors.append(f"{entry['case_ref']}: {problem}")
             continue
+        case_id = found[0]
         case = api.get(f"/v1/cases/{case_id}")
         case.raise_for_status()
         body = {k: v for k, v in entry.items() if k not in ("case_ref", "reviewer")}

@@ -66,3 +66,17 @@ def test_post_uses_current_version_and_reports_conflicts():
     posted, errors = import_sheet.post_decisions(http, [{"case_ref": r, **entry} for r in ("D-001", "D-002", "D-009")])
     assert posted == 1 and len(errors) == 2
     assert sent[0] == {"action": "edit", "decision": "deny", "note": "n", "version": 3}
+
+
+def test_a_case_ref_held_by_two_cases_is_not_guessed():
+    sent = []
+
+    def api(request):
+        if request.method == "POST":
+            sent.append(request.url.path)
+        return httpx.Response(200, json={"items": [{"id": "new", "external_id": "D-001"},
+                                                   {"id": "old", "external_id": "D-001"}], "next_cursor": None})
+
+    http = httpx.Client(transport=httpx.MockTransport(api), base_url="http://fake")
+    posted, errors = import_sheet.post_decisions(http, [{"case_ref": "D-001", "action": "edit"}])
+    assert (posted, sent) == (0, []) and "2 cases" in errors[0]

@@ -2,7 +2,7 @@
 
 For whoever is on call, including someone who has never seen this project. Everything runs with Docker Compose from the repository folder. Data is made up and no real money moves.
 
-**[UNRUN]** marks a command that has not been run against the finished stack. Remove the tag once it has.  No Docker command here has been run yet. The kill switch calls, Shopify load (from recorded responses), shadow report and restart drill (with plain processes) were run on 26 December 2026.
+**[UNRUN]** marks a command that has not been run against the finished stack. Remove the tag once it has.  No Docker command here has been run yet. Run on 26 December 2026 against the backend as plain processes on port 8050: the health and metrics calls, kill switch, failed-case list and retry, shadow report, Shopify load (from recorded responses) and restart drill. The SQL was run with `psql` directly, not through `sql`.
 
 ## Before you start
 
@@ -57,10 +57,9 @@ The token lasts 8 hours. A `401` later means run that line again.
 - **Notice:** a new version is ready. Back up first.
 - **Do [UNRUN]:**
   ```
-  set -a; . ./.env; set +a
   git pull
   docker build -t dispute-app:new .
-  python3 ops/release.py deploy dispute-app:new
+  (set -a; . ./.env; set +a; python3 ops/release.py deploy dispute-app:new)
   ```
   It migrates, swaps `api` and `worker`, checks them, and returns to the previous version if a check fails.
 - **Worked:** `python3 ops/release.py status` shows the new image and `/readyz` is 200. The console is not swapped by this script: `docker compose up -d --build console`.
@@ -68,7 +67,7 @@ The token lasts 8 hours. A `401` later means run that line again.
 ## Roll back
 
 - **Notice:** errors or wrong behaviour after an upgrade.
-- **Do [UNRUN]:** turn the kill switch on if refunds could be affected, then `set -a; . ./.env; set +a; python3 ops/release.py rollback`
+- **Do [UNRUN]:** turn the kill switch on if refunds could be affected, then `(set -a; . ./.env; set +a; python3 ops/release.py rollback)`
 - **Worked:** `status` shows the previous image and `/readyz` is 200. The database is not rolled back.
 
 ## Back up and restore
@@ -80,7 +79,7 @@ The token lasts 8 hours. A `401` later means run that line again.
   docker compose exec -T db pg_dump -U app -Fc app > $F && ls -lh $F
   ```
   **Worked:** `docker compose exec -T db pg_restore --list < $F | head` lists tables. The file holds complaint text: keep it private.
-- **Restore [UNRUN]** (replaces the current data; the old database is kept as `app_old`):
+- **Restore [UNRUN]** (replaces the current data; the old database is kept as `app_old`, so rename or drop an earlier `app_old` first):
   ```
   docker compose stop api worker
   docker compose exec -T db createdb -U app app_restore
@@ -102,12 +101,12 @@ The token lasts 8 hours. A `401` later means run that line again.
 | Shopify token or app secret | new one in the Shopify admin, revoke the old, update your shell or secret store | a dry-run sync prints cases |
 | `STRIPE_TEST_KEY`, `GROQ_API_KEY` | new key in the provider's dashboard, `.env`, `docker compose up -d api worker`, revoke the old | next case finishes |
 
-`docker compose up -d` picks up `.env` changes; `restart` does not.
+`docker compose up -d` picks up `.env` changes; `restart` does not. A value exported in your terminal wins over `.env`, so do not `export` the contents of `.env`.
 
 ## Kill switch
 
 - **Notice:** a wrong or unexpected refund, strange suggestions, or any doubt.
-- **Do [UNRUN]** (or use the console's settings page):
+- **Do** (or use the console's settings page):
   ```
   auth $API/v1/settings | jq '{automation_level, kill_switch: true, version}' | auth -X PUT -d @- $API/v1/settings | jq
   ```
@@ -169,6 +168,7 @@ Only with `AGENT_MODE=live`.
   ```
   Add `--complaints file.json` for complaints that came by email: `[{"order": "#1001", "id": "mail-1", "text": "..."}]`.
 - **Worked:** it prints `created`, `existing` and `failed` counts with `failed` 0. Running it again creates nothing new.
+- **Watch:** a return note and an email about the same order make two cases, and each can be refunded. Check the order before approving.
 
 ## Restart drill
 
@@ -180,8 +180,8 @@ API_TOKEN=$TOKEN uv run --extra platform python -m rehearsal.restart_drill \
   --stop-cmd "docker compose kill api worker" --start-cmd "docker compose up -d api worker" \
   --psql "docker compose exec -T db psql -U app -d app" --out drill-record.json
 ```
-**Worked:** `"result": "PASS"` with `"refund_rows_checked": true`.
+**Worked:** `"result": "PASS"` with `"refund_rows_checked": true`. The drill sees only the API go down, so also check that the stop command names `worker`: a pass with a worker left running proves nothing about it.
 
 ## Shadow report
 
-**[UNRUN]** `auth $API/v1/shadow/report | jq` or `auth $API/v1/shadow/report.csv > shadow.csv`
+`auth $API/v1/shadow/report | jq` or `auth $API/v1/shadow/report.csv > shadow.csv`
