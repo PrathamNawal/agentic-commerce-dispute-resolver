@@ -1,10 +1,12 @@
 import csv
+import importlib.util
 import io
 import json
 
 import psycopg
 import pytest
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 
 from service.routers import shadow
@@ -90,5 +92,8 @@ def test_approve_and_reject_without_a_decision(cases, api):
 def test_needs_a_token():
     app = FastAPI()
     app.include_router(shadow.router)
+    if importlib.util.find_spec("service.models"):  # the real auth raises Stage 2's own error type
+        from service.models import ApiError
+        app.add_exception_handler(ApiError, lambda _, e: JSONResponse({}, status_code=e.status))
     assert TestClient(app).get("/v1/shadow/report").status_code == 401
     assert TestClient(app).get("/v1/shadow/report.csv").status_code == 401

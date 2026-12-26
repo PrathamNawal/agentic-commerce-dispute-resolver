@@ -6,11 +6,11 @@ import types
 if importlib.util.find_spec("service.auth") is None:
     from fastapi import Header, HTTPException
 
-    def require_role(role):
+    def require(minimum):
         def check(authorization: str | None = Header(None)):
             if authorization != "Bearer test":
                 raise HTTPException(401, "no token")
 
         return check
 
-    sys.modules["service.auth"] = types.SimpleNamespace(require_role=require_role)
+    sys.modules["service.auth"] = types.SimpleNamespace(require=require)

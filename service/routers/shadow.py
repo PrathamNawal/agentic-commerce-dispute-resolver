@@ -13,11 +13,9 @@ import psycopg
 from fastapi import APIRouter, Depends, Response
 from psycopg.rows import dict_row
 
-from service import auth
+from service.auth import require
 
 MIN_CASES = 30
-# The contract's name is require_role; Stage 2 currently calls it require.
-require_role = getattr(auth, "require_role", None) or auth.require
 
 # All the SQL, and all assumptions about the columns, are here.
 CASES_SQL = """
@@ -39,7 +37,7 @@ router = APIRouter(prefix="/v1/shadow", tags=["shadow"])
 
 
 def load_rows() -> list[dict]:
-    with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as connection:
+    with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True, row_factory=dict_row) as connection:
         return connection.execute(CASES_SQL).fetchall()
 
 
@@ -91,12 +89,12 @@ def safe_cell(value) -> str:
     return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
 
 
-@router.get("/report", dependencies=[Depends(require_role("viewer"))])
+@router.get("/report", dependencies=[Depends(require("viewer"))])
 def report() -> dict:
     return build_report(load_rows())
 
 
-@router.get("/report.csv", dependencies=[Depends(require_role("viewer"))])
+@router.get("/report.csv", dependencies=[Depends(require("viewer"))])
 def report_csv() -> Response:
     out = io.StringIO()
     writer = csv.writer(out)

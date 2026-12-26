@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from rehearsal.restart_drill import Drill
+from rehearsal.restart_drill import Drill, DrillFailed, psql_counter
 
 
 class FakeStack:
@@ -74,3 +74,9 @@ def test_fails_when_something_is_wrong(fault, reason):
     record = run(fault)
     assert record["result"] == "FAIL"
     assert reason in record["reason"]
+
+
+def test_psql_counter_runs_the_command_and_refuses_odd_ids():
+    assert psql_counter("echo 1 #")("c_1") == 1
+    with pytest.raises(DrillFailed):
+        psql_counter("echo 1 #")("x'; DROP TABLE refunds")
