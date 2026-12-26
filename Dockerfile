@@ -10,7 +10,7 @@ COPY pyproject.toml uv.lock ./
 RUN --mount=type=secret,id=ca \
     if [ -s /run/secrets/ca ]; then export SSL_CERT_FILE=/run/secrets/ca PIP_CERT=/run/secrets/ca; fi \
     && pip install --no-cache-dir uv==0.11.32 \
-    && uv sync --locked --no-dev --extra platform --no-install-project --no-cache \
+    && uv sync --compile-bytecode --locked --no-dev --extra platform --no-install-project --no-cache \
        $(printf -- ' --no-install-package %s' streamlit pyarrow pydeck pandas altair pillow)
 
 FROM python:3.13-slim
@@ -18,6 +18,8 @@ RUN useradd --system --uid 10001 app
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
 COPY . .
+# The app user cannot write here, so without this every start would compile all the code again.
+RUN python -m compileall -q src service connectors mcp_server rehearsal
 ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app PYTHONUNBUFFERED=1
 USER 10001
 EXPOSE 8000

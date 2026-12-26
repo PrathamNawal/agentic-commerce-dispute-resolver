@@ -3,7 +3,6 @@
 from functools import lru_cache
 
 from psycopg.rows import dict_row
-from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, HashingVectorizer, TfidfTransformer
 
 from src.tools.policy_search import PLATFORM_POLICY_HANDBOOK
 
@@ -47,22 +46,23 @@ def corpus() -> list[dict]:
 
 
 # Word stems are not available without extra downloads, so character n-grams cover word endings.
-_VECTORIZERS = [
-    HashingVectorizer(n_features=DIMENSIONS, alternate_sign=False, norm=None,
-                      stop_words=sorted(ENGLISH_STOP_WORDS)),
-    HashingVectorizer(n_features=DIMENSIONS, alternate_sign=False, norm=None,
-                      analyzer="char_wb", ngram_range=(4, 5)),
-]
-
-
 @lru_cache(maxsize=1)
-def _idf():
+def _models():
+    # Imported here because it is slow to load and the API never embeds anything.
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, HashingVectorizer, TfidfTransformer
+
+    vectorizers = [
+        HashingVectorizer(n_features=DIMENSIONS, alternate_sign=False, norm=None,
+                          stop_words=sorted(ENGLISH_STOP_WORDS)),
+        HashingVectorizer(n_features=DIMENSIONS, alternate_sign=False, norm=None,
+                          analyzer="char_wb", ngram_range=(4, 5)),
+    ]
     texts = [f"{p['title']} {p['text']}" for p in corpus()]
-    return [TfidfTransformer(sublinear_tf=True).fit(v.transform(texts)) for v in _VECTORIZERS]
+    return [(v, TfidfTransformer(sublinear_tf=True).fit(v.transform(texts))) for v in vectorizers]
 
 
 def _embed(text: str) -> str:
-    parts = [idf.transform(v.transform([text])) for v, idf in zip(_VECTORIZERS, _idf())]
+    parts = [idf.transform(v.transform([text])) for v, idf in _models()]
     vector = (parts[0] + parts[1]).toarray()[0]
     norm = float((vector ** 2).sum()) ** 0.5
     return "[" + ",".join(f"{x / norm if norm else 0:.6f}" for x in vector) + "]"
