@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from evals.run_eval import code_version, new_run
+from src.model_config import default_groq_model
 
 RUNS_DIR = Path("evals") / "runs"  # relative, so the printed commands work from the repo root
 
@@ -42,14 +43,20 @@ def report(split: str, runs: int, quota: int, per_case: int, original: bool = Fa
     if runs < 1 or per_day < 1:
         raise ValueError("need at least one run and a quota that covers one case")
     size = new_run(split, original, model or "", False, False)["n_disputes"]
+    if not size:
+        raise ValueError(f"there are no cases in that selection of the {split} split")
+    wanted = model or default_groq_model()
     suffix = "_original" if original else ""
     paths = [runs_dir / f"eval_{tag}_{split}{suffix}_run{i + 1}.json" for i in range(runs)]
-    remaining = []
-    for path in paths:
-        saved = json.loads(path.read_text()) if path.exists() else None
-        if saved and saved["n_completed"] < saved["n_disputes"] and saved["code_version"] != code_version():
-            raise ValueError(f"{path} used code {saved['code_version']}, now {code_version()}; use a new --tag")
-        remaining.append(saved["n_disputes"] - saved["n_completed"] if saved else size)
+    saved = {p: json.loads(p.read_text()) for p in paths if p.exists()}
+    remaining = [saved[p]["n_disputes"] - saved[p]["n_completed"] if p in saved else size for p in paths]
+    if any(remaining):  # compare.py refuses mixed runs, so do not spend quota making them
+        for path, run in saved.items():
+            if run["code_version"] != code_version():
+                raise ValueError(f"{path} used code {run['code_version']}, now {code_version()}; use a new --tag")
+            if run.get("model_id", wanted) != wanted:
+                raise ValueError(f"{path} used model {run['model_id']}, not {wanted}; "
+                                 "pass that --model or use a new --tag")
 
     days = plan(remaining, per_day)
     lines = [f"{runs} run(s) of {size} cases: {sum(remaining)} cases left, about "
