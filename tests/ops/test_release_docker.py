@@ -25,6 +25,7 @@ def stack(tmp_path_factory):
     env = os.environ | {
         "COMPOSE_PROJECT_NAME": "s4rel", "API_PORT": "8040", "AUTH_JWT_SECRET": "release-test-secret-not-real-000000",
         "RELEASE_STATE": str(tmp_path_factory.mktemp("s4") / "state.json"), "RELEASE_TIMEOUT": "20",
+        "RELEASE_ENV_FILE": str(tmp_path_factory.mktemp("s4env") / ".env"),
     }
     try:
         run("docker", "build", *proxy, "-t", IMAGES["base"], ".")

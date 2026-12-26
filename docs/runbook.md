@@ -2,7 +2,7 @@
 
 For whoever is on call, including someone who has never seen this project. Everything runs with Docker Compose from the repository folder. Data is made up and no real money moves.
 
-**[UNRUN]** marks a command that has not been run against the finished stack. Remove the tag once it has.  No Docker command here has been run yet. Run on 26 December 2026 against the backend as plain processes on port 8050: the health and metrics calls, kill switch, failed-case list and retry, shadow report, Shopify load (from recorded responses) and restart drill. The SQL was run with `psql` directly, not through `sql`.
+Rehearsed on 26 December 2026 on the full Docker stack with sandbox refunds. **[UNRUN]** marks what has not been run: anything needing a real Shopify store or a live model, and key changes at those providers. Refunds and the restart drill also passed against Stripe test mode, with the API and worker as plain processes, not in Docker. In the upgrade, `git pull` was skipped and a relabelled image stood in for the new build. The stuck-worker and failed-case steps were run with nothing stuck.
 
 ## Before you start
 
@@ -15,7 +15,7 @@ POSTGRES_PASSWORD=<another one: openssl rand -hex 24>
 
 Set `POSTGRES_PASSWORD` before the first start; changing it later is a rotation (below).
 
-In every new terminal **[UNRUN]**:
+In every new terminal:
 
 ```
 cd <repository folder>
@@ -30,19 +30,19 @@ The token lasts 8 hours. A `401` later means run that line again.
 ## Start
 
 - **Notice:** nothing answers on port 8000.
-- **Do [UNRUN]:** `docker compose up -d --build`
+- **Do:** the first time, `docker compose up -d --build`. After that, `docker compose up -d`: once a release has been deployed, `--build` would overwrite its saved version.
 - **Worked:** `curl -sS -o /dev/null -w '%{http_code}\n' $API/readyz` prints `200`. The console opens at http://localhost:3000.
 
 ## Stop
 
 - **Notice:** planned maintenance or end of the pilot day.
-- **Do [UNRUN]:** `docker compose stop`. Never add `-v` to `down`: it deletes the database.
+- **Do:** `docker compose stop`. Never add `-v` to `down`: it deletes the database.
 - **Worked:** `docker compose ps` shows nothing running.
 
 ## Health
 
 - **Notice:** daily check, or someone says it is slow or broken.
-- **Do [UNRUN]:**
+- **Do:**
   ```
   docker compose ps
   curl -sS -o /dev/null -w '%{http_code}\n' $API/healthz
@@ -55,31 +55,31 @@ The token lasts 8 hours. A `401` later means run that line again.
 ## Upgrade
 
 - **Notice:** a new version is ready. Back up first.
-- **Do [UNRUN]:**
+- **Do:**
   ```
   git pull
   docker build -t dispute-app:new .
   (set -a; . ./.env; set +a; python3 ops/release.py deploy dispute-app:new)
   ```
   It migrates, swaps `api` and `worker`, checks them, and returns to the previous version if a check fails.
-- **Worked:** `python3 ops/release.py status` shows the new image and `/readyz` is 200. The console is not swapped by this script: `docker compose up -d --build console`.
+- **Worked:** `python3 ops/release.py status` shows the new image and `/readyz` is 200. The script saves the version in `.env` as `APP_IMAGE`, so later `docker compose up` commands keep it. The console is not swapped by it: `docker compose build console && docker compose up -d --no-deps console`.
 
 ## Roll back
 
 - **Notice:** errors or wrong behaviour after an upgrade.
-- **Do [UNRUN]:** turn the kill switch on if refunds could be affected, then `(set -a; . ./.env; set +a; python3 ops/release.py rollback)`
+- **Do:** turn the kill switch on if refunds could be affected, then `(set -a; . ./.env; set +a; python3 ops/release.py rollback)`
 - **Worked:** `status` shows the previous image and `/readyz` is 200. The database is not rolled back.
 
 ## Back up and restore
 
 - **Notice:** before every upgrade, and daily during a pilot.
-- **Back up [UNRUN]:**
+- **Back up:**
   ```
   mkdir -p ~/dispute-backups && F=~/dispute-backups/app-$(date +%F-%H%M).dump
   docker compose exec -T db pg_dump -U app -Fc app > $F && ls -lh $F
   ```
   **Worked:** `docker compose exec -T db pg_restore --list < $F | head` lists tables. The file holds complaint text: keep it private.
-- **Restore [UNRUN]** (replaces the current data; the old database is kept as `app_old`, so rename or drop an earlier `app_old` first):
+- **Restore** (replaces the current data; the old database is kept as `app_old`, so rename or drop an earlier `app_old` first):
   ```
   docker compose stop api worker
   docker compose exec -T db createdb -U app app_restore
@@ -94,12 +94,12 @@ The token lasts 8 hours. A `401` later means run that line again.
 
 - **Notice:** a key may have leaked, someone with access left, or it is the planned date.
 
-| Key | Do **[UNRUN]** | Worked |
+| Key | Do | Worked |
 |---|---|---|
 | Login secret | new `AUTH_JWT_SECRET` in `.env`, `docker compose up -d api worker`, redo the `TOKEN` line | old token gets 401, new one 200 |
 | Database password | `sql "ALTER USER app PASSWORD '<new hex>'"`, same value in `.env`, `docker compose up -d api worker` | `/readyz` 200 |
-| Shopify token or app secret | new one in the Shopify admin, revoke the old, update your shell or secret store | a dry-run sync prints cases |
-| `STRIPE_TEST_KEY`, `GROQ_API_KEY` | new key in the provider's dashboard, `.env`, `docker compose up -d api worker`, revoke the old | next case finishes |
+| Shopify token or app secret **[UNRUN]** | new one in the Shopify admin, revoke the old, update your shell or secret store | a dry-run sync prints cases |
+| `STRIPE_TEST_KEY`, `GROQ_API_KEY` **[UNRUN]** | new key in the provider's dashboard, `.env`, `docker compose up -d api worker`, revoke the old | next case finishes |
 
 `docker compose up -d` picks up `.env` changes; `restart` does not. A value exported in your terminal wins over `.env`, so do not `export` the contents of `.env`.
 
@@ -117,7 +117,7 @@ The switch does not stop model calls or recall a refund already sent.
 ## Stuck or failed case
 
 - **Notice:** a case sits in `queued`, `running` or `refunding` for more than 5 minutes, or shows `failed`.
-- **Do [UNRUN]:**
+- **Do:**
   ```
   auth "$API/v1/cases?state=failed" | jq '.items[] | {id, reason}'
   sql "SELECT case_id, status, attempts, lease_until, error FROM jobs WHERE status <> 'done' ORDER BY id"
@@ -130,7 +130,7 @@ The switch does not stop model calls or recall a refund already sent.
 ## Refund query
 
 - **Notice:** "was this buyer refunded, and how much?"
-- **Do [UNRUN]:**
+- **Do:**
   ```
   auth $API/v1/cases/<id> | jq '{state, refund, human_decision}'
   sql "SELECT case_id, amount_cents, status, provider, provider_ref, created_at FROM refunds WHERE case_id = '<id>'"
@@ -138,10 +138,18 @@ The switch does not stop model calls or recall a refund already sent.
   ```
 - **Worked:** at most one row per case, and the last query returns nothing. `pending` with no `provider_ref` means the call did not finish: retry the case. With `stripe_test`, after 23 hours the system refuses to retry; check the Stripe test dashboard. Refunds you make by hand in Shopify do not appear here.
 
+### Refunds through Stripe test mode
+
+Set `REFUND_PROVIDER=stripe_test` and `STRIPE_TEST_KEY=sk_test_...` in `.env`, then `docker compose up -d api worker`. No card or bank details are needed. To check the connection first (it leaves a few small test payments in the Stripe test dashboard, `DATABASE_URL` must be a throwaway database):
+
+```
+STRIPE_REAL=1 STRIPE_TEST_KEY=sk_test_... DATABASE_URL=... uv run --extra dev --extra platform pytest -q tests/service/test_stripe_real.py
+```
+
 ## Queue growing
 
 - **Notice:** new cases stay `queued` and the count rises.
-- **Do [UNRUN]:**
+- **Do:**
   ```
   sql "SELECT status, count(*), min(created_at) FROM jobs WHERE status <> 'done' GROUP BY status"
   docker compose logs --since 15m worker | tail -50
@@ -155,7 +163,7 @@ The switch does not stop model calls or recall a refund already sent.
 Only with `AGENT_MODE=live`.
 
 - **Notice:** cases fail with `429` or "rate limit" in the job error.
-- **Do [UNRUN]:** `docker compose stop worker`. New cases wait in the queue and staff use their old process. Once the provider's limit resets: `docker compose up -d worker`, then retry each failed case.
+- **Do [UNRUN with a live model]:** `docker compose stop worker`. New cases wait in the queue and staff use their old process. Once the provider's limit resets: `docker compose up -d worker`, then retry each failed case.
 - **Do not** switch to `scripted` on real cases: its answers are fixed text, not a judgement.
 - **Worked:** new cases reach `awaiting_review` and the failed list empties.
 
@@ -174,7 +182,6 @@ Only with `AGENT_MODE=live`.
 
 Run after each upgrade, on a test stack. It opens a made-up case and approves a $12 sandbox refund. Level must be `suggest`, kill switch off, and either `DEV_LOGIN=1` or `API_TOKEN=$TOKEN` set.
 
-**[UNRUN]**
 ```
 API_TOKEN=$TOKEN uv run --extra platform python -m rehearsal.restart_drill \
   --stop-cmd "docker compose kill api worker" --start-cmd "docker compose up -d api worker" \

@@ -4,6 +4,8 @@
     python ops/release.py rollback       # go back to the version before the current one
     python ops/release.py status
 
+The version in use is saved as APP_IMAGE in .env, so a later `docker compose up` keeps it.
+
 Only api and worker are swapped. The database is not rolled back, so every migration must stay
 compatible with the version before it (add first, remove in a later release). Migrations that
 succeeded stay applied even when the release fails.
@@ -27,6 +29,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = pathlib.Path(os.getenv("RELEASE_STATE", ROOT / "ops/.release.json"))
+ENV_FILE = pathlib.Path(os.getenv("RELEASE_ENV_FILE", ROOT / ".env"))
 TIMEOUT = float(os.getenv("RELEASE_TIMEOUT", "60"))
 
 
@@ -46,6 +49,23 @@ def pin(image: str) -> str:
     name = f"dispute-app:release-{digest[:12]}"
     docker("tag", image, name)
     return name
+
+
+def running() -> str | None:
+    """The version serving now, pinned, whoever started it. None if api is not running."""
+    container = docker("compose", "ps", "-q", "api", check=False)
+    image = docker("inspect", "-f", "{{.Image}}", container, check=False) if container else ""
+    return pin(image) if image else None
+
+
+def remember(image: str) -> None:
+    """Compose reads .env on every command. Without this, the next `up` would go back to the default image."""
+    old = ENV_FILE.read_text().splitlines() if ENV_FILE.exists() else []
+    lines = [line for line in old if not line.startswith("APP_IMAGE=")] + [f"APP_IMAGE={image}"]
+    draft = ENV_FILE.with_name(ENV_FILE.name + ".new")
+    draft.touch(mode=0o600)
+    draft.write_text("\n".join(lines) + "\n")
+    draft.replace(ENV_FILE)
 
 
 def token() -> str:
@@ -99,12 +119,13 @@ def start(image: str) -> str | None:
 
 def deploy(image: str) -> int:
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    current = state.get("current")
+    current = running() or state.get("current")
     new = pin(image)
     docker("compose", "up", "-d", "--wait", "db", image=new)
     failure = start(new)
     if failure is None:
         STATE.write_text(json.dumps({"current": new, "previous": current if current != new else state.get("previous")}))
+        remember(new)
         print(f"released {image} as {new}")
         return 0
     print(f"FAILED {image}: {failure}", file=sys.stderr)
@@ -112,6 +133,7 @@ def deploy(image: str) -> int:
         docker("compose", "stop", "api", "worker", image=new)
         print("no earlier version to return to; stopped api and worker", file=sys.stderr)
         return 1
+    remember(current)
     # Return without migrating: the old image must run on the newer schema.
     try:
         docker("compose", "up", "-d", "--no-deps", "--no-build", "--force-recreate", "api", "worker", image=current)
