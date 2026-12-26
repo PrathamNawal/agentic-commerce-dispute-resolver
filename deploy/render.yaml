@@ -35,7 +35,7 @@ services:
       - key: SEED_DEMO
         value: "1"
       - key: CORS_ORIGINS
-        value: https://dispute-desk-console.onrender.com
+        fromService: {type: web, name: dispute-desk-console, envVarKey: RENDER_EXTERNAL_URL}
 
   - type: web
     name: dispute-desk-console
@@ -49,7 +49,7 @@ services:
     autoDeployTrigger: checksPass
     envVars:
       - key: NEXT_PUBLIC_API_URL  # built into the page, so a change needs a new build
-        value: https://dispute-desk-api.onrender.com
+        fromService: {type: web, name: dispute-desk-api, envVarKey: RENDER_EXTERNAL_URL}
       - key: NEXT_PUBLIC_SIGN_IN
         value: code
       - key: PORT
