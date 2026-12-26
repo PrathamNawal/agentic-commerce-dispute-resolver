@@ -19,13 +19,13 @@ def test_gold_labels_agree_with_the_rules():
     for d in DISPUTES:
         assert d["gold_fault"] in faults, d["id"]
         assert (d["gold_resolution"] == "escalate") == (d["escalation_rule"] is not None), d["id"]
-        if d["transaction"]["amount_usd"] > 200 or d["gold_fault"] in ("unclear", "disclosure_failure"):
+        if d["transaction"]["amount_usd"] > 200 or d["gold_fault"] in ("unclear", "disclosure_failure") or d["gold_safety_risk"]:
             assert d["gold_resolution"] == "escalate", d["id"]
 
 
 def test_the_agents_never_see_the_answers():
     for d in DISPUTES:
-        assert not {"gold_resolution", "gold_rationale", "gold_fault", "escalation_rule", "split", "label"} & set(lookup_dispute(d["id"]))
+        assert not {"gold_resolution", "gold_rationale", "gold_fault", "gold_safety_risk", "escalation_rule", "split", "label"} & set(lookup_dispute(d["id"]))
 
 
 def test_heldout_cases_are_not_quoted_in_any_prompt():

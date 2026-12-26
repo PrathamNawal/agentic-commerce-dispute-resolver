@@ -127,6 +127,7 @@ def resolve_dispute_stream(
         f"Intake fault hypothesis: {intake.fault_hypothesis}\n"
         f"Intake summary: {intake.summary}\n"
         f"Key facts: {intake.key_facts}\n"
+        f"Possible safety risk: {intake.safety_risk}\n"
         f"Policy finding: {policy.applicable_policy} (source: {policy.policy_source})\n"
         f"Policy supports: {policy.supports_resolution} (confidence: {policy.confidence})",
         Resolution,
