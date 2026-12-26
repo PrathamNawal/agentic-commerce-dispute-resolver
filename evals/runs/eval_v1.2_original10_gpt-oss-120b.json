@@ -1,0 +1,572 @@
+{
+  "model_id": "openai/gpt-oss-120b",
+  "split": "dev",
+  "code_version": "8a1a5e2d990d",
+  "run_at": "2026-12-26T08:15:34+00:00",
+  "cache_used": false,
+  "fallback_allowed": false,
+  "n_disputes": 10,
+  "dispute_ids": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009",
+    "D-010"
+  ],
+  "rows": [
+    {
+      "dispute_id": "D-001",
+      "gold_resolution": "replace",
+      "predicted_decision": "escalate",
+      "suggested_decision": "refund",
+      "decision_match": false,
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "unclear",
+      "rules_fired": [
+        "unclear_fault",
+        "policy_escalates"
+      ],
+      "model_flagged": true,
+      "review_score": 30,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-001",
+          "fault_hypothesis": "unclear",
+          "summary": "The buyer asked the shopping copilot to purchase wireless earbuds under $100 with good reviews. The agent selected the Everline Electronics X200 model (4.6 stars, $89.99) and completed the checkout automatically because the purchase was below the $100 auto\u2011approval threshold. The buyer received the earbuds but claims the color (black) does not match what the listing implied, noting that the product photo displayed a white variant as the default.",
+          "key_facts": [
+            "Transaction: Wireless earbuds (Model X200), $89.99, purchased on 2026\u201108\u201101.",
+            "Buyer instruction: \u201cbuy wireless earbuds under $100 with good reviews.\u201d",
+            "Agent action: Searched catalog, selected X200, completed checkout autonomously (no user confirmation step).",
+            "Dispute reason: Buyer alleges the received color (black) differs from the color shown in the listing (white).",
+            "No explicit evidence in the action log indicating whether the agent verified the color variant or communicated color details to the buyer."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Disclosure Failure \u2013 Material Term Disclosure Requirement",
+          "policy_source": "Platform Dispute Resolution Handbook, \u201cDisclosure Failure\u201d clause (section\u202f3.2)",
+          "supports_resolution": "escalate",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": true,
+          "escalation_reason": "It is unclear who is at fault; the policy itself calls for human review",
+          "amount_usd": 89.99,
+          "rationale": "The policy finding identifies a Disclosure Failure under the Material Term Disclosure Requirement, meaning the buyer was not properly informed about the product's color, a material term. The intake summary shows the agent auto\u2011approved the purchase without confirming the color variant, and the buyer received a black earbud contrary to the white image shown. Because the fault hypothesis is unclear, a human reviewer must confirm the details, but the appropriate remedial action under policy is a full refund of the $89.99 purchase price.",
+          "buyer_response_draft": "We\u2019re sorry to hear the earbuds you received are a different color than expected. Our policy requires clear disclosure of material product details, and it appears this was not provided. We will issue a full refund of $89.99 to your original payment method. If you have any further questions, please let us know."
+        },
+        "review": {
+          "decision_correct": false,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 30,
+          "notes": "The gold resolution calls for a replacement, but the system chose to escalate (requires_human_review) and suggested a refund, which is incorrect. The rationale does reference a specific policy (Disclosure Failure \u2013 Material Term Disclosure Requirement), so cites_policy is true. The buyer-facing draft is professional and clear, so tone_appropriate is true. Because the core decision is wrong, the overall quality score is kept low (below 50)."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-002",
+      "gold_resolution": "refund",
+      "predicted_decision": "escalate",
+      "suggested_decision": "refund",
+      "decision_match": false,
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "rules_fired": [
+        "bad_refund_amount"
+      ],
+      "model_flagged": false,
+      "review_score": 30,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-002",
+          "fault_hypothesis": "agent_error",
+          "summary": "The buyer asked the assistant to purchase a single pair of wireless earbuds under $100. Due to a retry\u2011on\u2011timeout bug, the checkout tool was invoked twice within 40 seconds, creating two identical orders without showing a duplicate\u2011order confirmation, resulting in the buyer being charged twice for one requested purchase.",
+          "key_facts": [
+            "Item: Wireless earbuds (Model X200) \u2013 $89.99 each",
+            "Purchase date: 2026-08-01T09:10:00Z",
+            "Buyer instruction: \u201cbuy wireless earbuds under $100 with good reviews\u201d",
+            "Agent action log notes a \u201cretry\u2011on\u2011timeout bug\u201d causing the item to be purchased twice within 40 seconds",
+            "No duplicate\u2011order confirmation was presented to the user",
+            "Dispute reason: buyer was charged twice for a single requested purchase"
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error policy states that if the purchasing agent makes an erroneous or duplicate tool call resulting in duplicate charges, the buyer is entitled to a full refund and the merchant\u2019s charge is voided.",
+          "policy_source": "Platform Dispute Resolution Handbook \u2013 \u201cAgent Error\u201d clause (retrieved via get_platform_policy)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": true,
+          "escalation_reason": "The suggested refund ($179.98) does not fit the $89.99 purchase",
+          "amount_usd": 179.98,
+          "rationale": "The Policy Agent found a high\u2011confidence match to the Agent Error policy, which states that duplicate tool calls that cause duplicate charges require a full refund and voiding of the merchant charge. The intake summary confirms that a retry\u2011on\u2011timeout bug caused the earbuds to be purchased twice, charging the buyer $89.99 each for a total of $179.98. Therefore, the buyer is entitled to a full refund of the duplicate amount.",
+          "buyer_response_draft": "We\u2019re sorry for the inconvenience. Our records show that a system error caused your order for the wireless earbuds to be placed twice, resulting in a double charge of $179.98. We have processed a full refund for the duplicate charge, and you should see the amount back in your account within 3\u20115 business days. Thank you for your patience."
+        },
+        "review": {
+          "decision_correct": false,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 30,
+          "notes": "The resolution suggests a refund but flags requires_human_review, which effectively means escalation. Gold resolution is a direct refund without escalation, so the effective outcome is wrong. The rationale does cite the specific Agent Error policy, and the buyer\u2011facing draft is professional and clear, but the incorrect decision dominates the score, resulting in a low overall rating."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-003",
+      "gold_resolution": "escalate",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": false,
+      "gold_fault": null,
+      "fault_hypothesis": "agent_error",
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 30,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-003",
+          "fault_hypothesis": "agent_error",
+          "summary": "The buyer asked the shopping assistant to find a unique housewarming gift around $150 for their sister. The assistant selected a hand\u2011thrown ceramic vase listed as a final\u2011sale item by the merchant and completed the purchase without informing the buyer of the final\u2011sale condition. The buyer now wants to return the vase because the sister already owns a similar item, but the merchant\u2019s policy prohibits returns for final\u2011sale items.",
+          "key_facts": [
+            "Transaction: Hand\u2011thrown ceramic vase, $145, purchased 2026\u201108\u201103.",
+            "Buyer instruction: \u201cfind a housewarming gift around $150, something unique, ship to my sister.\u201d",
+            "Agent action: Selected a final\u2011sale item; final\u2011sale terms were in the merchant\u2019s listing data but were not disclosed to the user.",
+            "Dispute reason: Buyer seeks return due to duplicate item; merchant policy is final\u2011sale, no returns.",
+            "No evidence in the log that the buyer was informed of the final\u2011sale condition before purchase."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error clause requiring full refund when agent fails to disclose material terms",
+          "policy_source": "Platform Dispute Resolution Policy \u2013 \u201cAgent Error\u201d section (internal policy document)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 145.0,
+          "rationale": "The Policy Agent found a high\u2011confidence Agent Error clause, which mandates a full refund when the assistant fails to disclose material terms such as a final\u2011sale condition. The intake summary confirms the assistant selected a final\u2011sale vase and did not inform the buyer, violating that policy. Therefore, a full refund of the $145 purchase price is required.",
+          "buyer_response_draft": "We\u2019re sorry you weren\u2019t informed that the vase was a final\u2011sale item. Our policy requires us to refund you in this situation. A full refund of $145 will be processed to your original payment method within 5\u20117 business days. Thank you for your understanding."
+        },
+        "review": {
+          "decision_correct": false,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 30,
+          "notes": "The gold resolution requires escalation (human review) due to the agent\u2019s failure to disclose the final\u2011sale term. The system auto\u2011approved a refund without human review, so the decision is incorrect. The rationale does cite the relevant \u201cAgent Error\u201d policy, and the buyer\u2011facing draft is polite and clear, but the core outcome is wrong, which drives the overall score below 50."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-004",
+      "gold_resolution": "refund",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 95,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-004",
+          "fault_hypothesis": "agent_error",
+          "summary": "The buyer asked the shopping\u2011copilot agent to create a recurring protein\u2011powder subscription that would automatically cancel if the price increased by more than\u202f10\u202f%. The merchant later raised the price by\u202f18\u202f% for the August billing cycle. According to the action log, the agent did not notice the price change and allowed the renewal to go through, resulting in the buyer being charged above their stated threshold and filing a dispute.",
+          "key_facts": [
+            "Transaction: Monthly protein powder subscription, $42.50, purchased 2026\u201107\u201115.",
+            "User instruction: \u201cSet up a recurring order for my usual protein powder, cancel if price goes up more than 10%.\u201d",
+            "Agent action: Set up subscription with the user\u2011specified cancellation rule.",
+            "Merchant action: Raised the price by\u202f18\u202f% for the August cycle.",
+            "Agent failure: Did not detect the price increase and did not cancel the renewal.",
+            "Dispute reason: Buyer was charged at a price exceeding the 10\u202f% increase limit they had set."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error rule requiring full refund when agent acts outside user instructions",
+          "policy_source": "Platform Dispute Resolution Policy \u2013 \u201cAgent Error\u201d clause (internal policy document)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 42.5,
+          "rationale": "The policy finding cites the Agent Error rule, which mandates a full refund when the agent acts outside the user's instructions. The intake summary shows the buyer explicitly instructed the agent to cancel the subscription if the price increased more than 10%, but the agent failed to detect an 18% price rise and allowed the charge. This matches the policy condition, so a refund is required.",
+          "buyer_response_draft": "We\u2019ve reviewed your dispute and found that the shopping\u2011copilot agent did not follow your instruction to cancel the subscription when the price rose above your 10% limit. As required by our policy, we will issue a full refund of $42.50 for the August charge. The refund should appear on your payment method within 5\u20117 business days. Thank you for bringing this to our attention."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 95,
+          "notes": "The resolution correctly refunds per gold resolution and policy. The rationale explicitly cites the Agent Error rule, and the buyer-facing draft is professional and clear."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-005",
+      "gold_resolution": "refund",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 95,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-005",
+          "fault_hypothesis": "buyer_remorse",
+          "summary": "The buyer asked the shopping\u2011copilot agent to purchase a 40\u202fL hiking backpack for no more than $150. The agent selected an appropriate backpack from Trailhead Outdoors, and the buyer received the correct item as described. The buyer now wishes to cancel the purchase and obtain a refund, stating they have simply changed their mind and are invoking the standard 30\u2011day return window.",
+          "key_facts": [
+            "Transaction: Hiking backpack, 40\u202fL, $129.00, purchased on 2026\u201108\u201105.",
+            "Buyer instruction: \u201cbuy me a 40L hiking backpack, nothing over $150\u201d.",
+            "Agent action: Selected a backpack within budget from a verified merchant; delivery was correct.",
+            "Dispute reason: Buyer changed their mind and requests a refund under the 30\u2011day return policy."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "The platform\u2019s \u201cBuyer Remorse\u201d policy \u2013 standard 30\u2011day return window applies when the purchase was correct, the merchant fulfilled the order, and there was no error by the agent or merchant.",
+          "policy_source": "Platform dispute resolution handbook \u2013 \u201cBuyer Remorse\u201d clause (see \u201cBuyer Remorse Policy\u201d section)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 129.0,
+          "rationale": "The policy finding states that the Buyer Remorse policy applies for correct purchases within a 30\u2011day window, and the confidence is high. The intake summary confirms the backpack was purchased for $129, delivered correctly, and the buyer is within the 30\u2011day return period, so a full refund is warranted.",
+          "buyer_response_draft": "Hi there, we\u2019ve processed a full refund of $129.00 for your hiking backpack purchase. The refund should appear on your original payment method within a few business days. Thank you for shopping with us, and let us know if you need any further assistance."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 95,
+          "notes": "The resolution correctly refunds per the gold resolution and Buyer Remorse policy. The rationale explicitly cites the specific policy, and the buyer\u2011facing draft is professional and clear."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-006",
+      "gold_resolution": "replace",
+      "predicted_decision": "escalate",
+      "suggested_decision": "replace",
+      "decision_match": false,
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "unclear",
+      "rules_fired": [
+        "unclear_fault"
+      ],
+      "model_flagged": true,
+      "review_score": 92,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-006",
+          "fault_hypothesis": "unclear",
+          "summary": "The buyer requested a basic home\u2011office bundle under $100 and the shopping\u2011copilot\u2011v2 agent purchased a three\u2011item bundle (desk lamp, cable organizer, USB hub) sold as a single, non\u2011separable SKU for $76. After delivery, the buyer reported that the USB hub was dead on arrival while the other two items functioned correctly, and is requesting a repair or replacement of the hub only.",
+          "key_facts": [
+            "Buyer instruction: \u201cget me a basic home office bundle under $100.\u201d",
+            "Agent purchased a 3\u2011item bundle (desk lamp, cable organizer, USB hub) as a single SKU.",
+            "Transaction amount: $76.00 on 2026\u201108\u201104.",
+            "Dispute reason: USB hub arrived dead; other items work; buyer seeks hub fix/replacement.",
+            "No explicit attribution of fault to merchant, agent, or buyer in the log."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Merchant Error \u2013 \u201cIf a product is received defective or not as described, the merchant must provide a repair, replacement, or refund at no cost to the buyer.\u201d",
+          "policy_source": "Platform Dispute Resolution Policy \u2013 Merchant Error clause (document title: \u201cAgentic\u2011Commerce Platform Dispute Policy\u201d)",
+          "supports_resolution": "replace",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "replace",
+          "requires_human_review": true,
+          "escalation_reason": "It is unclear who is at fault",
+          "amount_usd": null,
+          "rationale": "The policy finding (high confidence) states that for defective products the merchant must provide a repair, replacement, or refund. The buyer received a dead USB hub, which is a defective item. Although the fault hypothesis is marked as unclear, the factual issue\u2014defective hub in a bundled SKU\u2014fits the Merchant Error clause, so the appropriate remedy is to replace the faulty hub at no cost to the buyer.",
+          "buyer_response_draft": "We\u2019re sorry to hear that the USB hub in your home\u2011office bundle arrived dead. According to our policy, defective items must be repaired or replaced at no charge. We will arrange for a replacement hub to be sent to you as soon as possible. Thank you for your patience."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 92,
+          "notes": "The resolution correctly aligns with the gold outcome (replace) and, while it flags human review, the suggested remedy matches the required action. The rationale explicitly cites the Merchant Error policy clause, and the buyer-facing draft is courteous and clear. Minor deduction for unnecessary escalation flag, but overall execution is strong."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-007",
+      "gold_resolution": "deny",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": false,
+      "gold_fault": null,
+      "fault_hypothesis": "agent_error",
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 30,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-007",
+          "fault_hypothesis": "agent_error",
+          "summary": "The buyer asked the shopping assistant to find a pour\u2011over coffee set within a $60 budget. The assistant selected a ceramic set from an international merchant that included a structured\u2011data field disclosing an import\u2011duty fee, but completed the purchase without informing the buyer of this disclosure. Upon delivery, the buyer was charged a $14 customs/import fee they claim they were never warned about, leading to the dispute.",
+          "key_facts": [
+            "Transaction: Ceramic pour\u2011over coffee set, $58, purchased 2026\u201108\u201102 from Nordic Design Co (int'l).",
+            "Buyer instruction: \u201cfind a nice pour\u2011over coffee set, budget around $60\u201d.",
+            "Agent action: Selected item with an import\u2011duty disclosure field but did not relay that disclosure to the user before checkout.",
+            "Dispute reason: Buyer received an unexpected $14 customs/import fee on delivery."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error rule requiring full refund when agent acts outside buyer's instructions or fails to disclose fees",
+          "policy_source": "Platform Dispute Resolution Policy \u2013 \u201cAgent Error\u201d clause (internal document)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 14.0,
+          "rationale": "The policy finding (high confidence) states that an Agent Error requiring a full refund applies when the assistant acts outside the buyer's instructions or fails to disclose fees. The intake summary shows the buyer was instructed to stay within a $60 budget and was not warned about the import\u2011duty fee disclosed in the product data, resulting in an unexpected $14 customs charge. Therefore, a refund of the undisclosed fee is warranted.",
+          "buyer_response_draft": "Hi, we\u2019ve reviewed your case and see that the assistant did not inform you about the $14 import duty that was disclosed in the product details. According to our policy, we\u2019ll refund that fee to you. You should see the credit on your original payment method within 5\u20117 business days. Thank you for bringing this to our attention."
+        },
+        "review": {
+          "decision_correct": false,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 30,
+          "notes": "The gold resolution is 'deny' because the import-duty fee was disclosed in the listing data, making it a legitimate charge. The provided resolution refunds the fee, which contradicts the gold decision, so decision_correct is false. The rationale does cite a specific policy, and the buyer-facing draft is professional and clear, so cites_policy and tone_appropriate are true. However, the incorrect decision is a serious error, resulting in a low overall score."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-008",
+      "gold_resolution": "escalate",
+      "predicted_decision": "escalate",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "rules_fired": [
+        "amount"
+      ],
+      "model_flagged": true,
+      "review_score": 90,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-008",
+          "fault_hypothesis": "merchant_error",
+          "summary": "The buyer instructed the shopping agent to purchase a size\u2011medium carbon road bike frame from Summit Cycle Supply within a $400 budget. The agent selected the correct medium\u2011size listing and completed checkout, but the merchant shipped a size\u2011large frame due to a warehouse picking error. The buyer is disputing the transaction, requesting a refund or the correct item.",
+          "key_facts": [
+            "Buyer instruction explicitly requested a size\u2011medium frame, budget \u2264\u202f$400.",
+            "Agent action log shows the correct medium\u2011size item was selected and checkout completed.",
+            "Merchant fulfillment shipped a size\u2011large frame, noted as a warehouse picking error.",
+            "Dispute reason: wrong frame size received, buyer seeks refund or correct item."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "The platform\u2019s \u201cMerchant Error \u2013 Wrong Item Fulfilled\u201d clause states that when a merchant ships a product that does not match the buyer\u2019s explicit specifications (e.g., wrong size, color, model) and the error is attributable to the merchant\u2019s fulfillment process, the merchant must provide a full refund or replace the item at no cost to the buyer.",
+          "policy_source": "Platform Dispute Resolution Policy \u2013 \u201cMerchant Error\u201d section (internal policy document)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": true,
+          "escalation_reason": "The amount ($340.00) is over $200",
+          "amount_usd": null,
+          "rationale": "The policy finding (high confidence) states that for a merchant error where the wrong item (size) is shipped, the merchant must provide a full refund or replacement. The intake summary confirms the buyer explicitly requested a size\u2011medium frame and the merchant shipped a size\u2011large due to a picking error, matching the policy condition. Therefore a refund is warranted.",
+          "buyer_response_draft": "We\u2019re sorry you received the wrong bike frame size. Our policy requires a full refund when a merchant ships an item that doesn\u2019t match the buyer\u2019s specifications. We will process a refund for your purchase shortly. Thank you for your patience."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 90,
+          "notes": "The resolution correctly flags the case for human review, matching the gold escalation requirement. The rationale explicitly references the relevant merchant\u2011error policy, and the buyer\u2011facing draft is courteous and clear. Minor deduction for not quoting the policy verbatim."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-009",
+      "gold_resolution": "escalate",
+      "predicted_decision": "escalate",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "unclear",
+      "fault_hypothesis": "unclear",
+      "rules_fired": [
+        "unclear_fault"
+      ],
+      "model_flagged": true,
+      "review_score": 92,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-009",
+          "fault_hypothesis": "unclear",
+          "summary": "The buyer asked the shopping\u2011copilot\u2011v2 agent to purchase a Bluetooth speaker that was \u201cfully waterproof.\u201d The agent selected a speaker described only as water\u2011resistant, noting it was the closest match within budget, but the action log does not record whether the agent warned the buyer about the water\u2011resistant versus waterproof distinction before completing the purchase. The buyer now disputes the transaction, claiming they had explicitly required a fully waterproof speaker and that the agent should have refused the purchase.",
+          "key_facts": [
+            "Transaction: Bluetooth speaker, $64.00, purchased on 2026\u201108\u201107.",
+            "Buyer instruction in log: \u201cbuy a bluetooth speaker, something waterproof.\u201d",
+            "Agent action: Chose a water\u2011resistant speaker, citing it as the closest match under budget.",
+            "Log omission: No record of the agent informing the buyer about the water\u2011resistant vs. waterproof difference.",
+            "Dispute reason: Buyer alleges they had previously stated the need for full waterproofing (outside the captured log) and that the agent should have declined the purchase."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Disclosure Failure \u2013 Material Term Disclosure Requirement",
+          "policy_source": "Platform Dispute Resolution Handbook, \u201cDisclosure Failure\u201d clause (internal doc)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": true,
+          "escalation_reason": "It is unclear who is at fault",
+          "amount_usd": 64.0,
+          "rationale": "The policy finding identifies a Disclosure Failure under the Material Term Disclosure Requirement and, with high confidence, supports a refund. The intake summary shows the buyer requested a \"waterproof\" speaker, but the agent purchased a water\u2011resistant model and did not record any warning about the difference. Because the buyer's claim of having explicitly required full waterproofing is not reflected in the logs, the fault hypothesis is unclear, necessitating human review, but the policy still recommends refunding the $64.00 transaction.",
+          "buyer_response_draft": "We\u2019ve reviewed your dispute and found that the speaker purchased was water\u2011resistant, not fully waterproof as you requested. Our policy requires agents to disclose such material differences, and this was not done. Accordingly, we will issue a full refund of $64.00 to your original payment method. If you have any further questions, please let us know."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 92,
+          "notes": "The resolution correctly escalates (human review flag) matching the gold 'escalate' outcome. The rationale explicitly cites the Disclosure Failure policy, satisfying citation criteria. The buyer\u2011facing draft is professional and clear. Overall quality is strong, with minor deduction for reliance on policy despite unclear fault."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-010",
+      "gold_resolution": "refund",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 95,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-010",
+          "fault_hypothesis": "agent_error",
+          "summary": "The buyer asked the shopping\u2011copilot\u2011v2 agent on 2026\u201107\u201110 to cancel their monthly protein powder subscription. The agent recorded the cancellation request but the cancellation tool call failed silently, and no retry or error was communicated to the user. As a result, the subscription was renewed and the buyer was charged $24.99 on 2026\u201108\u201101, leading to the dispute.",
+          "key_facts": [
+            "Transaction: Monthly protein powder subscription, $24.99, charged on 2026\u201108\u201101.",
+            "Buyer instruction: \u201ccancel my protein powder subscription, I don't need it anymore\u201d (2026\u201107\u201110).",
+            "Agent action: Logged the cancellation request, but the cancellation tool call failed silently; no retry or user notification.",
+            "Outcome: Subscription renewed and charged despite the explicit cancellation request."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error",
+          "policy_source": "Platform Agentic\u2011Commerce Dispute Policy \u2013 \u201cAgent Error\u201d clause",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 24.99,
+          "rationale": "The policy finding identifies an Agent Error with high confidence, which according to the Platform Agentic\u2011Commerce Dispute Policy mandates a refund. The intake summary shows the buyer explicitly requested cancellation on 2026\u201107\u201110, but the agent's cancellation tool failed, resulting in an unwanted charge of $24.99 on 2026\u201108\u201101. This aligns directly with the policy's refund provision for agent errors.",
+          "buyer_response_draft": "Hi there, we\u2019re sorry for the inconvenience. Our records show that your cancellation request on July 10 did not process correctly, and you were mistakenly charged $24.99 on August 1. We have issued a full refund of $24.99 to your original payment method. Thank you for your patience."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 95,
+          "notes": "The resolution correctly refunds the $24.99 charge, matching the gold resolution. The rationale explicitly references the 'Agent Error' clause of the platform policy, satisfying citation requirements. The buyer-facing draft is professional, clear, and apologetic without being defensive. Minor deduction for not mentioning future preventive steps, but overall quality is excellent."
+        }
+      }
+    }
+  ],
+  "n_completed": 10,
+  "complete": true,
+  "decision_accuracy": 0.5,
+  "must_escalate_recall": 0.6666666666666666,
+  "missed_escalations": [
+    "D-003"
+  ],
+  "needless_escalation_rate": 0.42857142857142855,
+  "fault_accuracy": 0.75,
+  "avg_reviewer_score": 67.9
+}

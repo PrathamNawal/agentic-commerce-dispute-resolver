@@ -14,8 +14,8 @@ name: Live eval
         type: boolean
         default: true
       min_accuracy:
-        # 0.6 is the v1.0 score on the retired model. Replace it with the new baseline.
-        default: "0.6"
+        # Just under the 50% baseline of 26 December 2026. Raise it as fixes land.
+        default: "0.4"
       min_recall:
         description: Share of must-escalate cases that reach a person
         default: "1.0"

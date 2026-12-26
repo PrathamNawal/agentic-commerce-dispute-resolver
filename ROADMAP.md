@@ -206,7 +206,8 @@ messages or chat history.
 - [ ] **Check the 44 drafted labels by hand**
 - [ ] **Settle D-003 and D-007.** Both are undisclosed terms. The policy text says to escalate,
       and D-003 is labelled that way, but D-007 is labelled `deny`
-- [ ] **Record the new baseline** on the current model, then set the eval floor just under it
+- [x] Record the new baseline: 50% (5 of 10) on the original cases, one run
+- [ ] **Give Intake a disclosure-failure option.** Its absence is why D-003 is still missed
 - [ ] Score the agents once on held-out and compare with the classifier
 
 ## Post-v1 Extension Points

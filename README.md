@@ -100,7 +100,9 @@ uses. 44 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), 
 need a human check before any score on them is quoted.
 
 `evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 54% of
-held-out decisions right for free. **The agents have not been scored on the current model yet.**
+held-out decisions right for free. The
+agents score 50% (5 of 10) on the original cases with the current model, in one run. They have not
+been scored on held-out yet, so the two numbers cannot be compared.
 
 ## Stack
 
