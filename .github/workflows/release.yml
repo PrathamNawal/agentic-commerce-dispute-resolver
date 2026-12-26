@@ -19,14 +19,14 @@ jobs:
     permissions:
       contents: read
       packages: write
-    env:
-      AUTH_JWT_SECRET: ci-only-not-a-real-secret-0000000000
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Name the image
         run: |
           tag=$([ "$GITHUB_REF_TYPE" = tag ] && echo "$GITHUB_REF_NAME" || echo "sha-$GITHUB_SHA")
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$tag" >> "$GITHUB_ENV"
+      - name: Make a throwaway signing secret for the check (the API refuses weak ones)
+        run: echo "AUTH_JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: docker build -t "$IMAGE" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
       - name: Start it (migrate, readiness, smoke request, worker)
         run: python3 ops/release.py deploy "$IMAGE"

@@ -5,12 +5,17 @@
     python ops/release.py status
 
 Only api and worker are swapped. The database is not rolled back, so every migration must stay
-compatible with the version before it (add first, remove in a later release).
+compatible with the version before it (add first, remove in a later release). Migrations that
+succeeded stay applied even when the release fails.
+
+Health is checked once, at release time. A version that fails later is restarted by Compose if it
+exits, but is not rolled back: run `rollback` by hand.
 """
 
 import base64
 import hashlib
 import hmac
+import http.client
 import json
 import os
 import pathlib
@@ -63,7 +68,7 @@ def get(path: str, auth: bool = False) -> int:
             return response.status
     except urllib.error.HTTPError as error:
         return error.code
-    except OSError:
+    except (OSError, http.client.HTTPException):
         return 0
 
 
@@ -108,8 +113,12 @@ def deploy(image: str) -> int:
         print("no earlier version to return to; stopped api and worker", file=sys.stderr)
         return 1
     # Return without migrating: the old image must run on the newer schema.
-    docker("compose", "up", "-d", "--no-deps", "--no-build", "--force-recreate", "api", "worker", image=current)
-    again = problem()
+    try:
+        docker("compose", "up", "-d", "--no-deps", "--no-build", "--force-recreate", "api", "worker", image=current)
+        again = problem()
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        print(f"rollback to {current} failed, check api and worker by hand: {error}", file=sys.stderr)
+        return 2
     print(f"returned to {current}" + (f", but it is unhealthy too: {again}" if again else ""), file=sys.stderr)
     return 2 if again else 1
 
