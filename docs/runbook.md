@@ -179,6 +179,15 @@ Only with `AGENT_MODE=live`.
 - **Currency:** refunds are in US dollars only. A case from a shop in another currency still loads and goes to a person, but no refund can be sent from here.
 - **Watch:** a return note and an email about the same order make two cases with one shared refund limit. The second always waits for a person, and its page lists the first.
 
+## Hosted demo
+
+`deploy/render.yaml` describes a free copy on Render: made-up cases, scripted answers, sandbox refunds. The API and worker share one container (`service/hosted.sh`), because the free plan has no workers.
+
+- **Sign in:** user `admin`; the code is `ADMIN_CODE` on the API service's Environment page. Change it there to rotate it.
+- **Add or remove a person:** Settings, People. The code is shown once. Removing someone ends their access at once.
+- **Free limits:** it sleeps after 15 minutes without visitors, and the next visit waits about a minute. The database is deleted after 30 days, with every decision in it.
+- **Start again with fresh cases:** the 31 practice cases load only into an empty database.
+
 ## Restart drill
 
 Run after each upgrade, on a test stack. It opens a made-up case and approves a $12 sandbox refund. Level must be `suggest`, kill switch off, and either `DEV_LOGIN=1` or `API_TOKEN=$TOKEN` set.

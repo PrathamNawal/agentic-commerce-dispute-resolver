@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, type FormEvent, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
-import { getToken, onAuthChange, signIn, signOut } from '@/lib/auth';
+import { getToken, onAuthChange, signIn, signOut, USES_CODES } from '@/lib/auth';
 import type { Me, Settings } from '@/lib/types';
 import { ErrorBox, Loading } from './States';
 
@@ -16,7 +16,7 @@ const NAV = [['/', 'Queue'], ['/history', 'History'], ['/settings', 'Settings']]
 
 function SignIn({ expired }: { expired: boolean }) {
   const [name, setName] = useState('');
-  const [role, setRole] = useState('reviewer');
+  const [role, setRole] = useState(USES_CODES ? '' : 'reviewer'); // or the sign-in code
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   async function submit(e: FormEvent) {
@@ -28,17 +28,21 @@ function SignIn({ expired }: { expired: boolean }) {
   return (
     <main className="signin">
       <h1>Dispute console</h1>
-      <p className="notice">Demo sign-in: pick any name and role. No password, made-up data only.</p>
+      <p className="notice">{USES_CODES
+        ? 'A personal project with made-up cases: no real shop, buyers or money. Signing in can take a minute while the free server wakes up.'
+        : 'Demo sign-in: pick any name and role. No password, made-up data only.'}</p>
       {expired && <p role="alert" className="notice warn">Your session expired. Sign in again to carry on.</p>}
       <form onSubmit={submit}>
         <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} required autoFocus autoComplete="off" /></label>
-        <label>Role
+        {USES_CODES ? (
+          <label>Sign-in code<input type="password" value={role} onChange={(e) => setRole(e.target.value.trim())} required autoComplete="current-password" /></label>
+        ) : <label>Role
           <select value={role} onChange={(e) => setRole(e.target.value)}>
             <option value="viewer">Viewer: look only</option>
             <option value="reviewer">Reviewer: decide cases</option>
             <option value="admin">Admin: decide cases and change settings</option>
           </select>
-        </label>
+        </label>}
         <button className="primary" disabled={busy || !name.trim()}>{busy ? 'Signing in…' : 'Sign in'}</button>
         {error && <p role="alert" className="error">{error}</p>}
       </form>

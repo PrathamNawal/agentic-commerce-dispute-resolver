@@ -2,7 +2,6 @@ import asyncio
 import base64
 import json
 import time
-import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
 
@@ -14,6 +13,7 @@ from starlette.concurrency import run_in_threadpool
 
 from service import config, db, models, orders
 from service.auth import require
+from service.cases import create_case
 from service.models import ApiError, CaseIn, DecisionIn, Record
 
 router = APIRouter(prefix="/v1/cases")
@@ -46,8 +46,6 @@ def _detail(conn, case_id: str) -> dict:
 
 @router.post("", status_code=201)
 def create(body: CaseIn, request: Request, response: Response, user: dict = Depends(require("reviewer"))):
-    from service import audit
-
     try:  # before anything walks the record: it must be small and storable in Postgres
         text = json.dumps(body.record, ensure_ascii=False, allow_nan=False)
         size = len(text.encode())
@@ -64,25 +62,10 @@ def create(body: CaseIn, request: Request, response: Response, user: dict = Depe
         first = e.errors()[0]
         raise ApiError(422, "invalid", f"record.{'.'.join(map(str, first['loc']))}: {first['msg']}.")
     record = {**body.record, "id": body.record.get("id") or body.external_id}
-    case_id = f"c_{uuid.uuid4().hex}"
     with _conn(request) as conn:
-        with conn.transaction():
-            made = conn.execute(
-                "INSERT INTO cases (id, external_id, source, record, merchant, item, amount_usd, agent_mode) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (source, external_id) DO NOTHING",
-                (case_id, body.external_id, body.source, Jsonb(record), record["merchant"],
-                 record["transaction"]["item"], record["transaction"].get("amount_usd"), config.agent_mode()),
-            ).rowcount
-            if made:
-                db.add_event(conn, case_id, "queued")
-                db.enqueue(conn, case_id)
-                audit.append(conn, actor=user["sub"], action="case_created", case_id=case_id,
-                             data={"source": body.source, "external_id": body.external_id})
+        case_id, made = create_case(conn, body.external_id, body.source, record, actor=user["sub"])
         if not made:
             response.status_code = 200
-            case_id = conn.execute(
-                "SELECT id FROM cases WHERE source = %s AND external_id = %s", (body.source, body.external_id)
-            ).fetchone()["id"]
         return _detail(conn, case_id)
 
 

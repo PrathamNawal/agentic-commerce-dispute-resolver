@@ -2,8 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { api } from '@/lib/api';
+import { USES_CODES } from '@/lib/auth';
 import type { Level, Settings } from '@/lib/types';
 import { LEVELS } from '@/lib/words';
+import { People } from './People';
 import { useSession } from './Shell';
 
 export function SettingsView() {
@@ -55,6 +57,7 @@ export function SettingsView() {
           {settings.kill_switch ? 'Turn kill switch off' : 'Turn kill switch on'}
         </button>
       </section>
+      {admin && USES_CODES && <People />}
       <dialog ref={confirm} aria-labelledby="sure">
         <h2 id="sure">{settings.kill_switch ? 'Turn the kill switch off?' : 'Turn the kill switch on?'}</h2>
         <p>{settings.kill_switch

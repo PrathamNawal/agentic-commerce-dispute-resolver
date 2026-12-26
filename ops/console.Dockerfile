@@ -7,7 +7,9 @@ RUN --mount=type=secret,id=ca \
     && npm ci --no-audit --no-fund
 COPY . .
 ARG NEXT_PUBLIC_API_URL=http://localhost:8000
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_TELEMETRY_DISABLED=1
+# "code" asks for a name and sign-in code; anything else shows the demo sign-in.
+ARG NEXT_PUBLIC_SIGN_IN=
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_PUBLIC_SIGN_IN=$NEXT_PUBLIC_SIGN_IN NEXT_TELEMETRY_DISABLED=1
 RUN npm run build && npm prune --omit=dev && rm -rf .next/cache
 
 FROM node:22-slim

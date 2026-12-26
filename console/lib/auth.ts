@@ -13,11 +13,16 @@ export function onAuthChange(listener: Listener): () => void {
   return () => { listeners.delete(listener); };
 }
 
-export async function signIn(name: string, role: string): Promise<void> {
-  const res = await fetch(`${API_URL}/auth/dev-login`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, role }),
+export const USES_CODES = process.env.NEXT_PUBLIC_SIGN_IN === 'code';
+
+/** `secret` is the person's sign-in code, or the role they picked on the demo sign-in. */
+export async function signIn(name: string, secret: string): Promise<void> {
+  const res = await fetch(`${API_URL}/auth/${USES_CODES ? 'login' : 'dev-login'}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(USES_CODES ? { username: name, code: secret } : { name, role: secret }),
   }).catch(() => { throw new Error("Can't reach the service. Check that it is running."); });
   if (res.status === 404) throw new Error('Demo sign-in is turned off on this service.');
+  if (res.status === 401) throw new Error('That name and code do not match.');
   if (!res.ok) throw new Error('Sign-in failed. Check the name and try again.');
   sessionStorage.setItem(KEY, ((await res.json()) as { token: string }).token);
   emit('signed_in');

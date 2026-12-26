@@ -19,7 +19,7 @@ Personal project: free tools, made-up data, no real money, no secrets in the rep
 
 - API: `uvicorn service.main:app`, port 8000. Worker: `python -m service.worker`. MCP: `python -m mcp_server`. Console: port 3000.
 - `service/main.py` includes the `router` of every module in `service/routers/`.
-- Environment: `DATABASE_URL`, `AUTH_JWT_SECRET`, `DEV_LOGIN` (1 turns on `/auth/dev-login`; off by default),
+- Environment: `DATABASE_URL`, `AUTH_JWT_SECRET`, `DEV_LOGIN` (1 turns on `/auth/dev-login`; off by default), `ADMIN_CODE` (code for the user `admin`), `SEED_DEMO` (1 loads the practice cases into an empty database),
   `AGENT_MODE` (`scripted` default, `live` calls the models), `REFUND_PROVIDER` (`sandbox` default, `stripe_test`),
   `CORS_ORIGINS`, `STRIPE_TEST_KEY` (must start `sk_test_`, otherwise refuse to start).
 - `scripted` mode returns fixed, clearly labelled answers without a model. It never reads gold labels.
@@ -51,6 +51,8 @@ Errors: `{"error": {"code": "...", "message": "plain sentence"}}`. 401 no or bad
 |---|---|---|
 | `GET /healthz`, `GET /readyz` (no prefix, no login) | - | ready = database reachable and migrated |
 | `POST /auth/dev-login` (no prefix) `{name, role}` | - | `{token}`; 404 unless `DEV_LOGIN=1` |
+| `POST /auth/login` (no prefix) `{username, code}` | - | `{token}`, or 401. Codes are random; removing a person ends their access at once |
+| `GET, POST /v1/users`, `DELETE /v1/users/{username}` | admin | adding `{username, role}` returns the `code` once |
 | `GET /v1/me` | viewer | `{sub, name, role}` |
 | `POST /v1/cases` | reviewer | `{external_id, source, record}`; same `source` + `external_id` returns the existing case with 200 |
 | `GET /v1/cases?state=&limit=&cursor=` | viewer | `{items: CaseSummary[], next_cursor}` |
