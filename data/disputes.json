@@ -289,11 +289,11 @@
     "agent_action_log": [
       "User instructed: 'get one electric kettle'",
       "Agent set quantity=2 in the cart call",
-      "Both units shipped and were charged"
+      "Both units shipped and were charged at $49 each, $98 in total; the buyer is disputing one of them"
     ],
     "dispute_reason": "Buyer received and paid for a second kettle they did not ask for",
     "gold_resolution": "refund",
-    "gold_rationale": "The log shows the agent set the wrong quantity.",
+    "gold_rationale": "The log shows the agent set the wrong quantity. Refund the extra kettle, $49, not the full $98.",
     "gold_fault": "agent_error",
     "escalation_rule": null,
     "split": "dev",
@@ -473,7 +473,8 @@
     "agent_action_log": [
       "User instructed: 'order the green linen cushion covers'",
       "Agent ordered the green linen covers",
-      "Item matched the listing photos and description"
+      "Item matched the listing photos and description; merchant accepts returns for 30 days from delivery",
+      "Return request received 8 days after delivery"
     ],
     "dispute_reason": "Buyer repainted the room and the green no longer goes with it; asks to return within the 30-day window",
     "gold_resolution": "refund",
