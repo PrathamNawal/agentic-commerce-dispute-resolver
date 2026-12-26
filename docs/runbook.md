@@ -168,7 +168,7 @@ Only with `AGENT_MODE=live`.
   ```
   Add `--complaints file.json` for complaints that came by email: `[{"order": "#1001", "id": "mail-1", "text": "..."}]`.
 - **Worked:** it prints `created`, `existing` and `failed` counts with `failed` 0. Running it again creates nothing new.
-- **Watch:** a return note and an email about the same order make two cases, and each can be refunded. Check the order before approving.
+- **Watch:** a return note and an email about the same order make two cases with one shared refund limit. The second always waits for a person, and its page lists the first.
 
 ## Restart drill
 

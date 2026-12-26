@@ -17,8 +17,9 @@ async function call(path: string, method = 'GET', body?: unknown, role = 'admin'
 async function settings(change: object) {
   await call('/settings', 'PUT', { ...(await call('/settings')), ...change });
 }
-async function newCase(id: string): Promise<string> {
+async function newCase(id: string, order?: string): Promise<string> {
   const record = Object.fromEntries(Object.entries(disputes.find((d) => d.id === id)!).filter(([k]) => FIELDS.includes(k)));
+  if (order) record.transaction = { ...(record.transaction as object), order_ref: order };
   const made = await call('/cases', 'POST', { external_id: `${id}-${run}-${n++}`, source: 'e2e', record });
   await expect.poll(async () => (await call(`/cases/${made.id}`)).state, { timeout: 15_000 }).toBe('awaiting_review');
   return made.id;
@@ -82,6 +83,22 @@ test('shadow hides the suggestion until the person decides, then pays nothing', 
   await expect(page.getByText('Hidden until you decide')).toHaveCount(0);
   await expect.poll(async () => (await call(`/cases/${id}`)).state).toBe('closed');
   expect((await call(`/cases/${id}`)).refund).toBeNull();
+});
+
+test('a second complaint about one order cannot refund the same money again', async ({ page }) => {
+  const [first, second] = [await newCase('D-002', `o-${run}`), await newCase('D-002', `o-${run}`)];
+  const detail = await call(`/cases/${first}`);
+  await call(`/cases/${first}/decision`, 'POST', { action: 'edit', decision: 'refund', amount_usd: 80, note: 'Most of it', version: detail.version });
+  await open(page, second);
+  await expect(page.getByText('At most $9.99 of this order can still be refunded.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Approve' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByLabel('Refund', { exact: true }).check();
+  await expect(page.getByLabel('Refund amount (USD)')).toHaveValue('9.99');
+  await page.getByLabel('Note (required)').fill('The rest');
+  await page.getByRole('button', { name: 'Save decision' }).click();
+  await expect(page.getByText('Refund sent.', { exact: true })).toBeVisible({ timeout: 15_000 });
+  expect((await call(`/cases/${second}`)).refund.amount_usd).toBe(9.99);
 });
 
 test('a viewer can read a case but not decide', async ({ page }) => {

@@ -64,7 +64,9 @@ Errors: `{"error": {"code": "...", "message": "plain sentence"}}`. 401 no or bad
 | `GET /v1/shadow/report` | viewer | S5: `{cases, compared, agreement_rate, disagreements: [{case_id, agent, person, note}]}` |
 
 Shapes are shown by example in `contracts/fixtures/`. `record` has the same fields as a dispute in
-`data/disputes.json`, without any `gold_*` field: the API rejects those.
+`data/disputes.json`, without any `gold_*` field: the API rejects those. `transaction.order_ref` is optional and names the order:
+cases with the same merchant and `order_ref` share one refund limit, the `amount_usd` of the first of them. A second case always
+waits for a person (rule `same_order`), a refund above what is left gets 422 `order_limit`, and `CaseDetail.order` lists the other cases.
 
 ## Database (Postgres 16, `migrations/*.sql`, applied in order by `python -m service.migrate`)
 

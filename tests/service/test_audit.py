@@ -19,12 +19,12 @@ def connect():
 
 @pytest.fixture
 def conn():
-    """A private schema holding only the tools' own migrations."""
+    """A private schema holding the tables the tools use."""
     with connect() as c:
         c.execute("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public")
         c.execute(f"DROP SCHEMA IF EXISTS {SCHEMA} CASCADE")
         c.execute(f"CREATE SCHEMA {SCHEMA}")
-        for name in ("010_audit.sql", "011_refunds.sql", "012_policies.sql"):
+        for name in ("001_core.sql", "010_audit.sql", "011_refunds.sql", "012_policies.sql", "020_orders.sql"):
             c.execute((MIGRATIONS / name).read_text())
         yield c
         c.execute(f"DROP SCHEMA {SCHEMA} CASCADE")

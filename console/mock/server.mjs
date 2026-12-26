@@ -63,7 +63,7 @@ function detail(c) {
   const hide = hidden(c);
   const suggestion = c.suggestion && (hide ? { hidden: true, decision: null, amount_usd: null, rationale: null, buyer_response_draft: null } : c.suggestion);
   return {
-    ...summary(c), record: c.record, suggestion, risk: c.risk, human_decision: c.human_decision, refund: c.refund,
+    ...summary(c), record: c.record, suggestion, risk: c.risk, human_decision: c.human_decision, refund: c.refund, order: null,
     events: hide ? c.events.map(redact) : c.events, agent_mode: 'scripted',
   };
 }

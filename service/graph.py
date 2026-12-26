@@ -12,7 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from psycopg.types.json import Jsonb
 
-from service import db, models, telemetry
+from service import db, models, orders, telemetry
 from src.escalation_policy import check_escalation
 from src.schemas import IntakeSummary, PolicyFinding, Resolution
 
@@ -213,6 +213,9 @@ def build_graph(conn, lock_conn, checkpointer):
             if suggestion["decision"] == "refund" and not payable and not fired:
                 fired.append("bad_refund_amount")
             reason = check.reason or ("There is no payable amount to refund" if fired else None)
+            if orders.others(conn, case_id):
+                fired.append("same_order")
+                reason = "; ".join(filter(None, [reason, "There is another complaint about this order"]))
             try:
                 from service import risk
 
@@ -270,7 +273,10 @@ def build_graph(conn, lock_conn, checkpointer):
                         why = "The kill switch is on" if settings["kill_switch"] else f"The automation level is {level}"
                         raise Held(f"{why}, so no refund request was made.")
                     db.set_state(conn, case_id, "refunding", ("running", "approved"))
-                    sent = refunds.send_refund(conn, case_id=case_id, amount_usd=float(amount))
+                    try:
+                        sent = refunds.send_refund(conn, case_id=case_id, amount_usd=float(amount))
+                    except refunds.OrderLimit as e:
+                        raise Held(str(e)) from e
         db.set_state(conn, case_id, "refunding", ("running", "approved"))
         with conn.transaction():
             conn.execute("UPDATE cases SET refund = %s, updated_at = now() WHERE id = %s", (Jsonb(sent), case_id))

@@ -14,7 +14,8 @@ export function DecisionPanel({ data, hidden, reload, deciding }: Props) {
   const [note, setNote] = useState(() => sessionStorage.getItem(draftKey) ?? '');
   const [editing, setEditing] = useState(false);
   const [decision, setDecision] = useState<Decision | ''>('');
-  const [amount, setAmount] = useState(String(data.amount_usd));
+  const limit = Math.min(data.amount_usd ?? 0, data.order?.left_usd ?? Infinity); // other cases about this order use up the same money
+  const [amount, setAmount] = useState(String(limit));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [conflict, setConflict] = useState(false);
@@ -23,9 +24,9 @@ export function DecisionPanel({ data, hidden, reload, deciding }: Props) {
   const suggested = data.suggestion?.decision;
   const form = editing || hidden; // with the suggestion hidden there is nothing to approve or reject
   const number = Number(amount);
-  const fits = (value: number) => value > 0 && value <= data.amount_usd;
+  const fits = (value: number) => value > 0 && value <= limit;
   const amountError = decision !== 'refund' || (fits(number) && Math.abs(number * 100 - Math.round(number * 100)) < 1e-6) ? ''
-    : `Enter an amount above $0 and at most ${money(data.amount_usd)}, the purchase price, in whole cents.`;
+    : `Enter an amount above $0 and at most ${money(limit)}, what can still be refunded, in whole cents.`;
   const suggestedAmount = data.suggestion?.amount_usd ?? data.amount_usd;
   const unfit = suggested === 'refund' && !fits(suggestedAmount);
 
@@ -102,7 +103,7 @@ export function DecisionPanel({ data, hidden, reload, deciding }: Props) {
       <h2 id="yours">Your decision</h2>
       {conflictNotice}
       {!form && suggested && (
-        <p className="effect"><strong>Approve:</strong> {unfit ? 'Not possible: the suggested refund is more than the purchase or not a valid amount. Use Edit.' : says(suggested, suggestedAmount)}<br />
+        <p className="effect"><strong>Approve:</strong> {unfit ? 'Not possible: the suggested refund is more than can still be refunded or not a valid amount. Use Edit.' : says(suggested, suggestedAmount)}<br />
           <strong>Edit:</strong> Choose a different outcome.<br />
           <strong>Reject:</strong> Closes the case with no refund and no replacement. No money moves.</p>
       )}
@@ -119,7 +120,7 @@ export function DecisionPanel({ data, hidden, reload, deciding }: Props) {
             </fieldset>
             {decision === 'refund' && (
               <label>Refund amount (USD)
-                <input type="number" inputMode="decimal" step="0.01" min="0.01" max={data.amount_usd} value={amount}
+                <input type="number" inputMode="decimal" step="0.01" min="0.01" max={limit} value={amount}
                   onChange={(e) => setAmount(e.target.value)} aria-invalid={!!amountError} />
               </label>
             )}

@@ -3,7 +3,7 @@
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 STATES = ("queued", "running", "awaiting_review", "approved", "rejected", "refunding", "closed", "failed")
 
@@ -27,8 +27,10 @@ class Transaction(BaseModel):
     item: str = Field(min_length=1, max_length=500)
     # Optional on purpose: a case without a usable amount is escalated, not refused.
     amount_usd: float | None = Field(default=None, ge=0, le=MAX_AMOUNT_USD, allow_inf_nan=False, strict=True)
-    # Every amount is paid as US dollars, so any other currency is refused. Missing means USD.
-    currency: str | None = Field(default=None, pattern="^(?i:usd)$")
+    # Every amount is paid as US dollars, so an amount in another currency is refused. Missing means USD.
+    # Without an amount nothing can be paid, so the case is taken and a person decides.
+    currency: str | None = Field(default=None, max_length=10)
+    order_ref: str | None = Field(default=None, max_length=200)
 
     @field_validator("amount_usd")
     @classmethod
@@ -36,6 +38,12 @@ class Transaction(BaseModel):
         if value is not None and not whole_cents(value):
             raise ValueError("must be a whole number of cents")
         return value
+
+    @model_validator(mode="after")
+    def _dollars(self):
+        if self.amount_usd is not None and (self.currency or "USD").upper() != "USD":
+            raise ValueError("amount_usd must be US dollars; leave it out for another currency")
+        return self
 
 
 class Record(BaseModel):
@@ -104,7 +112,7 @@ def event(row: dict, hide: bool) -> dict:
     return {"seq": row["seq"], "at": iso(row["at"]), "type": row["type"], "data": data}
 
 
-def detail(case: dict, events: list[dict], level: str) -> dict:
+def detail(case: dict, events: list[dict], level: str, order: dict | None = None) -> dict:
     hide = hidden(case, level)
     suggestion = case["suggestion"]
     if hide:
@@ -118,6 +126,7 @@ def detail(case: dict, events: list[dict], level: str) -> dict:
         "risk": case["risk"],
         "human_decision": case["human_decision"],
         "refund": case["refund"],
+        "order": order,
         "events": [event(e, hide) for e in events],
         "agent_mode": case["agent_mode"],
     }

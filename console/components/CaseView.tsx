@@ -130,6 +130,15 @@ export function CaseView({ id }: { id: string }) {
               <ul>{whyReview(data.rules_fired, hidden).map((w) => <li key={w}>{w}</li>)}</ul>
             </section>
           )}
+          {data.order && (
+            <section aria-labelledby="order" className="why-box">
+              <h2 id="order">Same order, other complaints</h2>
+              <ul>{data.order.other_cases.map((o) => (
+                <li key={o.id}><Link href={`/cases/${encodeURIComponent(o.id)}`}>{o.external_id}</Link>: {STATES[o.state].toLowerCase()}, {o.refund_usd ? `${money(o.refund_usd)} refund` : 'no refund'}</li>
+              ))}</ul>
+              {data.order.left_usd !== null && <p>At most {money(data.order.left_usd)} of this order can still be refunded.</p>}
+            </section>
+          )}
           <section aria-labelledby="suggestion">
             <h2 id="suggestion">Suggestion</h2>
             {hidden ? (

@@ -1,4 +1,4 @@
-"""Refunds that are paid at most once per case.
+"""Refunds that are paid at most once per case, and never above what the order allows across cases.
 
 The row is reserved (and committed) before the provider is called, and every retry reuses the key
 `case:<id>:refund`, so a crash between the call and the update cannot pay twice.
@@ -15,6 +15,8 @@ import psycopg
 from psycopg.pq import TransactionStatus
 from psycopg.rows import dict_row, tuple_row
 
+from service import orders
+
 STRIPE_URL = "https://api.stripe.com/v1"
 STRIPE_TRANSPORT = None  # tests put an httpx.MockTransport here
 # Stripe forgets idempotency keys after about 24 hours, so older unfinished refunds are not retried.
@@ -23,6 +25,10 @@ STRIPE_RETRY_WINDOW = timedelta(hours=23)
 
 class RefundError(Exception):
     pass
+
+
+class OrderLimit(RefundError):
+    """Other cases about the same order leave too little to refund. Retrying cannot help."""
 
 
 def _cents(amount_usd) -> int:
@@ -105,9 +111,15 @@ def send_refund(conn, *, case_id: str, amount_usd: float) -> dict:
         _stripe_key()
 
     key = f"case:{case_id}:refund"
-    conn.execute("INSERT INTO refunds (id, case_id, idempotency_key, amount_cents, status, provider) "
-                 "VALUES (%s, %s, %s, %s, 'pending', %s) ON CONFLICT (idempotency_key) DO NOTHING",
-                 (f"rf_{uuid.uuid4().hex}", case_id, key, cents, provider))
+    with conn.transaction(), conn.cursor(row_factory=dict_row) as cur:
+        orders.lock(cur, case_id)
+        left = orders.left_cents(cur, case_id, count_approved=False)
+        if left is not None and cents > left and not _row(conn, key):
+            raise OrderLimit(f"Only ${left / 100:.2f} of this order can still be refunded, "
+                             "because of another case about the same order.")
+        cur.execute("INSERT INTO refunds (id, case_id, idempotency_key, amount_cents, status, provider) "
+                    "VALUES (%s, %s, %s, %s, 'pending', %s) ON CONFLICT (idempotency_key) DO NOTHING",
+                    (f"rf_{uuid.uuid4().hex}", case_id, key, cents, provider))
     row = _row(conn, key)
     if row["amount_cents"] != cents:
         raise RefundError(f"case {case_id} already has a refund of {row['amount_cents'] / 100:.2f} USD; "

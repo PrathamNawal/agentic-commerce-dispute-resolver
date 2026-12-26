@@ -4,6 +4,7 @@ import json
 import time
 import uuid
 from datetime import datetime, timezone
+from decimal import Decimal
 
 from fastapi import APIRouter, Depends, Header, Request, Response
 from fastapi.responses import StreamingResponse
@@ -11,7 +12,7 @@ from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
-from service import config, db, models
+from service import config, db, models, orders
 from service.auth import require
 from service.models import ApiError, CaseIn, DecisionIn, Record
 
@@ -40,7 +41,7 @@ def _level(conn) -> str:
 def _detail(conn, case_id: str) -> dict:
     # Events first: a case read afterwards is at least as new, so it knows if they must be hidden.
     events = _events(conn, case_id)
-    return models.detail(_case(conn, case_id), events, _level(conn))
+    return models.detail(_case(conn, case_id), events, _level(conn), orders.view(conn, case_id))
 
 
 @router.post("", status_code=201)
@@ -200,6 +201,12 @@ def decide(case_id: str, body: DecisionIn, request: Request, user: dict = Depend
             if body.action == "approve" and models.hidden(case, _level(conn)):
                 raise ApiError(409, "conflict", "In shadow mode, record your own call with edit; there is nothing to approve yet.")
             human = _human_decision(case, body, user)
+            if human["decision"] == "refund":
+                orders.lock(conn, case_id)
+                left = orders.left_cents(conn, case_id, count_approved=True)
+                if left is not None and Decimal(str(human["amount_usd"])) * 100 > left:
+                    raise ApiError(422, "order_limit", f"Only ${left / 100:.2f} of this order can still be refunded, "
+                                                       "because of another case about the same order. Use edit to change the amount.")
             state = "rejected" if body.action == "reject" else "approved"
             conn.execute("UPDATE cases SET human_decision = %s WHERE id = %s", (Jsonb(human), case_id))
             db.set_state(conn, case_id, state, ("awaiting_review",))

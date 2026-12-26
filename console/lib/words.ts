@@ -19,6 +19,7 @@ const RULES: Record<string, string> = {
   undisclosed_term: 'The buyer was not told about a term before buying.',
   low_confidence: 'The agents are unsure which policy applies.',
   policy_escalates: 'The policy says a person must decide.',
+  same_order: 'There is another complaint about this order.',
   model_flag: 'The agents asked for a person to check.',
 };
 

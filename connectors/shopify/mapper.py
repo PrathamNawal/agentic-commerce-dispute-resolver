@@ -66,6 +66,7 @@ def to_case(shop: str, order: dict, complaint: dict) -> dict:
         missing.append("purchased_at")
 
     transaction = {
+        "order_ref": order_id,  # every complaint about this order shares one refund limit
         "item": "; ".join(names)[:500] or "unknown item",
         # What can still be refunded. Null (so a person decides) when unknown or not in USD.
         "amount_usd": float(remaining) if remaining is not None and currency == "USD" else None,

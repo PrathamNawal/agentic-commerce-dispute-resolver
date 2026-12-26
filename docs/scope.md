@@ -58,7 +58,7 @@ The connector asks Shopify for no customer, email or address fields. Emails and 
 | A confident wrong judgement skips a rule (for example a safety problem read as none) | shadow first; owner reads every safety case and samples others |
 | Staff approve without reading | shadow is blind; later, spot-check 10 approvals a week (A) |
 | Refunded twice: once by hand in Shopify, once by the system | pilot sends no real money; a real payment link is new work with its own review |
-| Refunded twice: two complaints about one order (a return note and an email) become two cases | not prevented. The person checks the order before approving; must be fixed before real payments |
+| Refunded twice: two complaints about one order (a return note and an email) become two cases | the cases share one refund limit, the second always waits for a person, and the reviewer sees the first. Refunds made outside this system after the case arrived are not seen until the next sync |
 | Personal data in complaint text | scrubbing, access by role, delete the database at the end |
 | Model service quota or outage | cases queue or fail and can be retried; staff keep the old process |
 | Too few cases to conclude anything | report shows "too few cases" below 30 |

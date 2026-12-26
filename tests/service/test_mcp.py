@@ -28,8 +28,8 @@ def session_calls(*calls):
 
 
 def test_tools(conn):
-    conn.execute("CREATE TABLE cases (id text PRIMARY KEY, state text, record jsonb)")
-    conn.execute("INSERT INTO cases VALUES ('c1', 'awaiting_review', %s)",
+    conn.execute("INSERT INTO cases (id, external_id, source, merchant, item, agent_mode, state, record) "
+                 "VALUES ('c1', 'e1', 't', 'm', 'i', 'scripted', 'awaiting_review', %s)",
                  (json.dumps({"transaction": {"amount_usd": 50}, "gold_resolution": "deny"}),))
     policies.seed(conn)
     refunds.send_refund(conn, case_id="c2", amount_usd=9)
@@ -58,5 +58,6 @@ def test_tools(conn):
 
 
 def test_missing_cases_table(conn):
+    conn.execute("DROP TABLE cases CASCADE")
     _, [(failed, message)] = session_calls(("get_case", {"case_id": "c1"}))
     assert failed and "run the migrations" in message

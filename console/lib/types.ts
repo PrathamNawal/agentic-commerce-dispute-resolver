@@ -20,6 +20,7 @@ export interface CaseDetail extends CaseSummary {
   risk: { score: number; note: string } | null;
   human_decision: Record<string, unknown> | null;
   refund: Record<string, unknown> | null;
+  order: { left_usd: number | null; other_cases: { id: string; external_id: string; state: CaseState; refund_usd: number }[] } | null;
   events: CaseEvent[];
   agent_mode: string;
 }
