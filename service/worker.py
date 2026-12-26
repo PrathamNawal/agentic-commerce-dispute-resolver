@@ -78,7 +78,7 @@ class Worker:
                 flow.invoke(None, cfg, durability="sync")
             self._finish(job, any(t.interrupts for t in flow.get_state(cfg).tasks))
         except graph.Held as e:
-            self._fail(job, str(e), event="refund_blocked")
+            self._fail(job, str(e), blocked=True)
         except Exception as e:
             log.exception("job %s for case %s failed", job["id"], case_id)
             error = f"{type(e).__name__}: {e}"[:500]
@@ -98,11 +98,13 @@ class Worker:
             if paused and db.set_state(self.conn, job["case_id"], "awaiting_review", ("running",)):
                 db.add_event(self.conn, job["case_id"], "awaiting_review")
 
-    def _fail(self, job: dict, error: str, event: str = "failed") -> None:
+    def _fail(self, job: dict, error: str, blocked: bool = False) -> None:
         with self.conn.transaction():
             self.conn.execute("UPDATE jobs SET status = 'failed', error = %s WHERE id = %s", (error, job["id"]))
             db.set_state(self.conn, job["case_id"], "failed", ("queued", "running", "approved", "rejected", "refunding"))
-            db.add_event(self.conn, job["case_id"], event, {"reason": error})
+            if blocked:
+                db.add_event(self.conn, job["case_id"], "refund_blocked", {"reason": error})
+            db.add_event(self.conn, job["case_id"], "failed", {"reason": error})
 
 
 def main() -> None:

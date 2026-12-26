@@ -215,7 +215,7 @@ def build_graph(conn, lock_conn, checkpointer):
             try:
                 from service import risk
 
-                score = risk.score(record)
+                score = risk.score(db.get_case(conn, case_id)["record"])  # needs customer_history
             except Exception:
                 log.warning("risk score failed", exc_info=True)
                 score = None
@@ -247,20 +247,26 @@ def build_graph(conn, lock_conn, checkpointer):
         chosen = human or case["suggestion"]
         if (human and human["action"] == "reject") or chosen["decision"] != "refund":
             return {}
-        if case["level"] == "shadow" or db.get_settings(conn)["automation_level"] == "shadow":
-            db.add_event(conn, case_id, "refund_skipped", {"reason": "shadow mode sends no refunds"})
-            return {}
-        amount = chosen["amount_usd"] if chosen["amount_usd"] is not None else case["amount_usd"]
-        with span("refund", case_id=case_id):
-            with lock_conn.transaction():
-                # Re-checked here, and locked so it cannot change while the refund is being sent.
-                settings = db.get_settings(lock_conn, lock=True)
-                if not human and (settings["kill_switch"] or settings["automation_level"] != "auto"):
-                    return {"needs_person": True}
-                if settings["kill_switch"]:
-                    raise Held("The kill switch is on, so no refund request was made.")
-                db.set_state(conn, case_id, "refunding", ("running", "approved"))
-                sent = refunds.send_refund(conn, case_id=case_id, amount_usd=float(amount))
+        # A refund sent just before a crash is only recorded: the money has moved, whatever the settings say now.
+        started = refunds.get_refund(conn, case_id)
+        sent = started if started and started["status"] != "pending" else None
+        if not sent:
+            if case["level"] == "shadow" or db.get_settings(conn)["automation_level"] == "shadow":
+                db.add_event(conn, case_id, "refund_skipped", {"reason": "shadow mode sends no refunds"})
+                return {}
+            amount = chosen["amount_usd"] if chosen["amount_usd"] is not None else case["amount_usd"]
+            with span("refund", case_id=case_id):
+                with lock_conn.transaction():
+                    # Re-checked here, and locked so it cannot change while the refund is being sent.
+                    settings = db.get_settings(lock_conn, lock=True)
+                    off = settings["kill_switch"] or (not human and settings["automation_level"] != "auto")
+                    if off and not human and not started:
+                        return {"needs_person": True}
+                    if off:
+                        raise Held("The kill switch is on, so no refund request was made.")
+                    db.set_state(conn, case_id, "refunding", ("running", "approved"))
+                    sent = refunds.send_refund(conn, case_id=case_id, amount_usd=float(amount))
+        db.set_state(conn, case_id, "refunding", ("running", "approved"))
         with conn.transaction():
             conn.execute("UPDATE cases SET refund = %s, updated_at = now() WHERE id = %s", (Jsonb(sent), case_id))
             db.add_event(conn, case_id, "refund_sent", sent)

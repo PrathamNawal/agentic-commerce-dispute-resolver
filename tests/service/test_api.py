@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from conftest import SECRET, record
+from conftest import SECRET, record, refunds_for
 
 
 def test_refuses_to_start_with_a_weak_secret(database, monkeypatch):
@@ -66,8 +66,6 @@ def test_paging_and_settings_version(api):
 
 
 def test_decision_rules_and_full_run(api, worker, conn):
-    import fakes
-
     case = api.create("big")
     worker.drain()
     case = api.case(case["id"])
@@ -84,7 +82,7 @@ def test_decision_rules_and_full_run(api, worker, conn):
     worker.drain()
     case = api.case(case["id"])
     assert case["state"] == "closed" and case["refund"]["amount_usd"] == 100
-    assert len(fakes.refunds_for(conn, case["id"])) == 1
+    assert len(refunds_for(conn, case["id"])) == 1
     assert api.get(f"/v1/audit?case_id={case['id']}").json()["chain_ok"]
 
     stream = api.get(f"/v1/cases/{case['id']}/events?after=2").text
@@ -105,3 +103,17 @@ def test_two_decisions_at_once_give_one_winner(api, worker):
 
         with ThreadPoolExecutor(2) as pool:
             assert sorted(pool.map(send, ["approve", "reject"])) == [200, 409]
+
+
+def test_cors_allows_the_authorization_header_for_listed_origins_only(database, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from service.main import create_app
+
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:3020")
+    client = TestClient(create_app())
+    ask = {"Access-Control-Request-Method": "GET", "Access-Control-Request-Headers": "authorization"}
+    ok = client.options("/v1/cases", headers={"Origin": "http://localhost:3020", **ask})
+    assert ok.status_code == 200 and "authorization" in ok.headers["access-control-allow-headers"].lower()
+    other = client.options("/v1/cases", headers={"Origin": "http://evil.example", **ask})
+    assert "access-control-allow-origin" not in other.headers

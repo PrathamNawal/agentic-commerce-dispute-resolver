@@ -4,7 +4,7 @@ from pathlib import Path
 
 from langgraph.checkpoint.postgres import PostgresSaver
 
-from service import db
+from service import db, policies
 
 MIGRATIONS = Path(__file__).resolve().parent.parent / "migrations"
 
@@ -27,6 +27,7 @@ def migrate() -> list[str]:
                 conn.execute("INSERT INTO schema_migrations (name) VALUES (%s)", (path.name,))
             applied.append(path.name)
         PostgresSaver(conn).setup()
+        policies.seed(conn)
     return applied
 
 

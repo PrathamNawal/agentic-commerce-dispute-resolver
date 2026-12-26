@@ -1,13 +1,9 @@
 """Every test gets its own database, copied from a migrated template and dropped afterwards."""
 
 import os
-import sys
 import uuid
-from pathlib import Path
 
 import pytest
-
-sys.path.insert(0, str(Path(__file__).parent))
 BASE_URL = os.environ.get("DATABASE_URL")
 SECRET = "k9Qz-7mVw2Lp5xRt8Nb3Hc6Yd1Fg4JsAe0U"
 
@@ -35,7 +31,6 @@ def template():
     import psycopg
     from psycopg.conninfo import make_conninfo
 
-    import fakes
     from service import migrate
 
     name = f"s2_tpl_{uuid.uuid4().hex[:8]}"
@@ -45,8 +40,6 @@ def template():
         url = make_conninfo(BASE_URL, dbname=name)
         os.environ["DATABASE_URL"] = url
         migrate.migrate()
-        with psycopg.connect(url, autocommit=True) as conn:
-            conn.execute(fakes.TABLES)
         yield admin, name
     finally:
         os.environ["DATABASE_URL"] = BASE_URL
@@ -98,10 +91,8 @@ class Api:
 
 @pytest.fixture
 def api(database):
-    import fakes
     from fastapi.testclient import TestClient
 
-    fakes.install()
     from service.main import create_app
 
     with TestClient(create_app()) as client:
@@ -129,3 +120,12 @@ def conn(database):
 
     with db.connect() as c:
         yield c
+
+
+def refunds_for(conn, case_id: str) -> list[dict]:
+    return conn.execute("SELECT * FROM refunds WHERE idempotency_key = %s", (f"case:{case_id}:refund",)).fetchall()
+
+
+def payments(conn) -> int:
+    """What the sandbox payment system actually paid out."""
+    return conn.execute("SELECT count(*) AS n FROM sandbox_payments").fetchone()["n"]

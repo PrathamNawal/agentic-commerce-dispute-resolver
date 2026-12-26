@@ -5,11 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[2])]
-
-import fakes  # noqa: E402
-
-fakes.install()
+sys.path.insert(0, str(Path(__file__).parents[2]))
 
 from service import graph, refunds, worker  # noqa: E402
 

@@ -33,8 +33,14 @@ def _events(conn, case_id: str, after: int = 0) -> list[dict]:
     return conn.execute("SELECT * FROM case_events WHERE case_id = %s AND seq > %s ORDER BY seq", (case_id, after)).fetchall()
 
 
+def _level(conn) -> str:
+    return db.get_settings(conn)["automation_level"]
+
+
 def _detail(conn, case_id: str) -> dict:
-    return models.detail(_case(conn, case_id), _events(conn, case_id))
+    # Events first: a case read afterwards is at least as new, so it knows if they must be hidden.
+    events = _events(conn, case_id)
+    return models.detail(_case(conn, case_id), events, _level(conn))
 
 
 @router.post("", status_code=201)
@@ -93,11 +99,12 @@ def list_cases(request: Request, state: str | None = None, limit: int = 50, curs
     with _conn(request) as conn:
         rows = conn.execute(f"SELECT * FROM cases {clause} ORDER BY created_at DESC, id DESC LIMIT %s",
                             (*args, limit + 1)).fetchall()
+        level = _level(conn)
     next_cursor = None
     if len(rows) > limit:
         last = rows[limit - 1]
         next_cursor = base64.urlsafe_b64encode(json.dumps([last["created_at"].isoformat(), last["id"]]).encode()).decode()
-    return {"items": [models.summary(r) for r in rows[:limit]], "next_cursor": next_cursor}
+    return {"items": [models.summary(r, level) for r in rows[:limit]], "next_cursor": next_cursor}
 
 
 @router.get("/{case_id}")
@@ -113,8 +120,10 @@ async def events(case_id: str, request: Request, after: int = 0, last_event_id: 
 
     def poll(seq: int):
         with _conn(request) as conn:
-            case = _case(conn, case_id)  # read before the events, so a final state has all of them
-            return case, _events(conn, case_id, seq)
+            state = _case(conn, case_id)["state"]  # read before the events, so a final state has all of them
+            rows = _events(conn, case_id, seq)
+            # Read again after them, so it is new enough to say whether they must be hidden.
+            return state, models.hidden(_case(conn, case_id), _level(conn)), rows
 
     start = max(after, last_event_id or 0)
     first = await run_in_threadpool(poll, start)  # a 404 has to happen before streaming starts
@@ -124,11 +133,11 @@ async def events(case_id: str, request: Request, after: int = 0, last_event_id: 
         deadline = time.monotonic() + float(config.get("SSE_MAX_SECONDS", "300"))
         beat = time.monotonic()
         while True:
-            case, rows = batch
+            state, hide, rows = batch
             for row in rows:
                 seq = row["seq"]
-                yield f"id: {seq}\ndata: {json.dumps(models.event(row, models.hidden(case)))}\n\n"
-            if case["state"] in ("closed", "failed") or time.monotonic() > deadline or await request.is_disconnected():
+                yield f"id: {seq}\ndata: {json.dumps(models.event(row, hide))}\n\n"
+            if state in ("closed", "failed") or time.monotonic() > deadline or await request.is_disconnected():
                 return
             if time.monotonic() - beat > 15:
                 beat = time.monotonic()
@@ -178,6 +187,8 @@ def decide(case_id: str, body: DecisionIn, request: Request, user: dict = Depend
                 raise ApiError(404, "not_found", "No case has that id.")
             if case["state"] != "awaiting_review" or case["version"] != body.version:
                 raise ApiError(409, "conflict", "The case has changed or is already decided. Reload it.")
+            if body.action == "approve" and models.hidden(case, _level(conn)):
+                raise ApiError(409, "conflict", "In shadow mode, record your own call with edit; there is nothing to approve yet.")
             human = _human_decision(case, body, user)
             state = "rejected" if body.action == "reject" else "approved"
             conn.execute("UPDATE cases SET human_decision = %s WHERE id = %s", (Jsonb(human), case_id))

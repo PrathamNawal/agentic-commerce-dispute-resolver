@@ -58,16 +58,17 @@ def iso(at) -> str:
     return at.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def hidden(case: dict) -> bool:
-    """In shadow mode the reviewer must not see the suggestion before deciding."""
-    return case["level"] == "shadow" and case["human_decision"] is None
+def hidden(case: dict, level: str) -> bool:
+    """In shadow mode nobody sees the suggestion before deciding. `level` is the current setting."""
+    in_shadow = case["level"] == "shadow" or (level == "shadow" and case["state"] != "closed")
+    return in_shadow and case["human_decision"] is None
 
 
-def summary(case: dict) -> dict:
+def summary(case: dict, level: str) -> dict:
     out = {k: case[k] for k in ("id", "external_id", "source", "state", "merchant", "item", "amount_usd", "rules_fired", "reason", "version")}
     out["suggested_decision"] = (case["suggestion"] or {}).get("decision")
     out["created_at"], out["updated_at"] = iso(case["created_at"]), iso(case["updated_at"])
-    if hidden(case):
+    if hidden(case, level):
         out.update(suggested_decision=None, rules_fired=[], reason=None)
     return out
 
@@ -79,18 +80,20 @@ def event(row: dict, hide: bool) -> dict:
             data = {"step": data["step"], "output": {"hidden": True}}
         elif row["type"] == "escalated":
             data = {"rules_fired": [], "reason": None}
+        elif row["type"] in ("failed", "refund_blocked"):
+            data = {"reason": None}  # a model error can quote the model's answer
     return {"seq": row["seq"], "at": iso(row["at"]), "type": row["type"], "data": data}
 
 
-def detail(case: dict, events: list[dict]) -> dict:
-    hide = hidden(case)
+def detail(case: dict, events: list[dict], level: str) -> dict:
+    hide = hidden(case, level)
     suggestion = case["suggestion"]
     if hide:
         suggestion = {"decision": None, "amount_usd": None, "rationale": None, "buyer_response_draft": None, "hidden": True}
     elif suggestion:
         suggestion = {**suggestion, "hidden": False}
     return {
-        **summary(case),
+        **summary(case, level),
         "record": case["record"],
         "suggestion": suggestion,
         "risk": case["risk"],

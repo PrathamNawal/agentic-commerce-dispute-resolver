@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-import fakes
+from conftest import payments, refunds_for
 
 SCRIPT = Path(__file__).with_name("crashworker.py")
 
@@ -69,13 +69,14 @@ def test_killed_at_every_dangerous_moment_refunds_exactly_once(api, start, conn)
     wait_for(marker.exists, "the refund")
     sigkill(proc)
     assert state() == "refunding"
-    assert len(fakes.refunds_for(conn, case_id)) == 1
+    assert len(refunds_for(conn, case_id)) == 1
 
     start()
     wait_for(lambda: state() == "closed", "close")
-    assert len(fakes.refunds_for(conn, case_id)) == 1
+    assert len(refunds_for(conn, case_id)) == 1
     case = api.case(case_id)
-    assert case["refund"]["amount_usd"] == 89.99
+    assert case["refund"]["amount_usd"] == 89.99 and case["refund"]["provider"] == "sandbox"
+    assert payments(conn) == 1
     assert sum(e["type"] == "closed" for e in case["events"]) == 1
     # intake finished before the first kill, so the checkpoint kept it from running again
     assert sum(e["type"] == "step_started" and e["data"]["step"] == "intake" for e in case["events"]) == 1
