@@ -111,10 +111,10 @@ pipeline and remains the dev/scripting entrypoint underneath the UI.
 
 | Parameter | Value | Rationale |
 |---|---|---|
-| Model | `llama-3.3-70b-versatile` via Groq | Free-tier, tool-calling capable, strong enough for structured-output policy reasoning; matches the zero-cost stack |
+| Model | `openai/gpt-oss-120b` via Groq | Groq's named replacement for `llama-3.3-70b-versatile`, which was shut down for free accounts on 2026-08-16. Set once, in `src/model_config.py` |
 | Temperature | 0.15 | Dispute decisions must be reproducible — the same facts should reliably produce the same decision. Low temperature trades away creative phrasing for consistency, which is the right trade for a system making financial calls autonomously |
-| Max tokens | 1024 per agent call | Each agent's output is a small structured object (a few fields), not long-form content; caps runaway generation without truncating a valid response |
-| Timeout | 20s per agent call | Four sequential calls need to land well under the 30s end-to-end latency target from the brief; 20s per call leaves headroom while still failing fast if Groq is degraded |
+| Max tokens | 4096 per agent call | This model reasons before it answers and that counts toward the limit, so 1024 could cut an answer off. Reasoning effort is set to low to protect the free quota |
+| Timeout | 60s per agent call | Leaves room for the model's reasoning. Whether the 30s end-to-end target still holds has not been measured on this model |
 | Top-p | default (1.0) | Temperature is the primary control here; no reason to layer nucleus sampling on top for a low-temperature, structured-output task |
 | Frequency penalty | not set | No repetition risk in short structured outputs; this parameter matters for long free-form generation, not here |
 

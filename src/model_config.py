@@ -50,6 +50,10 @@ from agno.models.google import Gemini
 from agno.models.groq import Groq
 from agno.models.openrouter import OpenRouter
 
+# Llama 3.3 70B, used for the v1.0 baseline, was shut down for free Groq accounts on 2026-08-16.
+# gpt-oss-120b is the replacement Groq names: https://console.groq.com/docs/deprecations
+# This is the only place the default is set, so the next retirement is a one-line change.
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 DEFAULT_OPENROUTER_FALLBACK_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 
@@ -58,16 +62,28 @@ CACHE_TTL_SECONDS = 3600  # bounded — see module docstring on why this isn't "
 FALLBACK_PROVIDER_ORDER = ["groq", "openrouter", "gemini"]
 
 
+def default_groq_model() -> str:
+    return os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODEL
+
+
 def build_model(
-    model_id: str = "llama-3.3-70b-versatile",
+    model_id: str | None = None,
     *,
     temperature: float = 0.15,
-    max_tokens: int = 1024,
-    timeout: int = 20,
+    max_tokens: int = 4096,
+    timeout: int = 60,
     use_cache: bool = True,
 ) -> Groq:
+    model_id = model_id or default_groq_model()
+    # gpt-oss models reason before answering and that counts against max_tokens, so the old 1024
+    # cap could cut an answer off. Low effort keeps the free daily token budget usable.
+    request_params = {"reasoning_effort": "low"} if "gpt-oss" in model_id else None
     return Groq(
         id=model_id,
+        request_params=request_params,
+        # The Groq client waits as long as the server asks between retries. Evals raise this so a
+        # per-minute limit slows a run down instead of ending it.
+        max_retries=int(os.getenv("GROQ_MAX_RETRIES", "2")),
         temperature=temperature,
         max_tokens=max_tokens,
         timeout=timeout,

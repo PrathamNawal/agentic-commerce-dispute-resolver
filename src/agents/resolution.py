@@ -18,7 +18,8 @@ review. Your rationale must explicitly reference the policy finding and at least
 from the intake summary. Draft a short, professional buyer-facing message explaining the
 decision in plain language.
 
-Guardrail — set requires_human_review=true and state why in escalation_reason if ANY of these
+Guardrail — code enforces these rules after you answer (src/escalation_policy.py), so your flag can
+add a review but never remove one. Set requires_human_review=true and state why in escalation_reason if ANY of these
 hold (do not override this rule):
 1. the policy finding's confidence is "low"
 2. the dispute amount exceeds $200
@@ -34,7 +35,7 @@ Exit condition: you produce one complete Resolution and stop.
 
 
 def build_resolution_agent(
-    model_id: str = "llama-3.3-70b-versatile", *, provider: str = "groq", use_cache: bool = True
+    model_id: str | None = None, *, provider: str = "groq", use_cache: bool = True
 ) -> Agent:
     model = build_model(model_id, use_cache=use_cache) if provider == "groq" else build_provider_model(provider, use_cache=use_cache)
     # No fallback_config — see intake.py for why.

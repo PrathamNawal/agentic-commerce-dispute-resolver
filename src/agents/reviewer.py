@@ -33,7 +33,7 @@ Exit condition: you produce one complete ReviewScore and stop. You have no tools
 
 
 def build_reviewer_agent(
-    model_id: str = "llama-3.3-70b-versatile", *, provider: str = "groq", use_cache: bool = True
+    model_id: str | None = None, *, provider: str = "groq", use_cache: bool = True
 ) -> Agent:
     model = build_model(model_id, use_cache=use_cache) if provider == "groq" else build_provider_model(provider, use_cache=use_cache)
     # No fallback_config — see intake.py for why.

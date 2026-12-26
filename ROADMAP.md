@@ -194,6 +194,21 @@ messages or chat history.
       the eval-honesty philosophy) — every number pulled from real commits and the scorecard,
       not reconstructed after the fact
 
+## Stage 1 — Enforce and measure
+
+- [x] Replace the retired Llama 3.3 70B model
+- [x] Enforce the escalation rules in code (`src/escalation_policy.py`), tested with a scripted
+      model that never asks for review
+- [x] 54 cases with a held-out split, resumable evals, raw runs committed
+- [x] Tests on every pull request without a key; the live eval is started by hand and fails if
+      there is no key
+- [x] A simple classifier baseline: 54% of held-out decisions right
+- [ ] **Check the 44 drafted labels by hand**
+- [ ] **Settle D-003 and D-007.** Both are undisclosed terms. The policy text says to escalate,
+      and D-003 is labelled that way, but D-007 is labelled `deny`
+- [ ] **Record the new baseline** on the current model, then set the eval floor just under it
+- [ ] Score the agents once on held-out and compare with the classifier
+
 ## Post-v1 Extension Points
 
 These aren't scheduled work — they're the two architectural seams the current design was

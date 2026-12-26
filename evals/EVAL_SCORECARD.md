@@ -124,6 +124,10 @@ Full-dataset decision accuracy for context: **60% (6/10)**, avg reviewer score *
 |---|---|---|---|---|---|
 | v1.0 | Initial 4-agent pipeline + guardrails | Baseline | **60%** (6/10) | **74.0/100** | **66.6/100** |
 | v1.1 | Rewrote Intake Agent's fault-hypothesis instructions: explicit-fact-only reasoning, concrete `unclear` criteria, explicit "confident wrong beats honest uncertain" framing | Directly targets the biggest driver of v1.0's failures (TC-04, TC-05) | **pending** | **pending** | **pending** |
+| v1.2 | Escalation rules moved from the prompt into code; model changed to `openai/gpt-oss-120b`; 44 cases added | The rules were only a request to the model; the old model was shut down for free Groq accounts on 2026-08-16 | **not run yet** | not run yet | not run yet |
+
+**v1.0 can no longer be reproduced** because its model was retired and its raw outputs were not
+committed. Treat 60% as history and v1.2 as the next baseline.
 
 v1.0 here supersedes the earlier, bug-affected 50%/100.0 numbers from the Reviewer Agent's
 pre-fix run — that run's decision accuracy (Python-computed, unaffected by the reviewer bug)

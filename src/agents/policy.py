@@ -22,7 +22,7 @@ that states which resolution the policy supports and how confident you are.
 
 
 def build_policy_agent(
-    model_id: str = "llama-3.3-70b-versatile", *, provider: str = "groq", use_cache: bool = True
+    model_id: str | None = None, *, provider: str = "groq", use_cache: bool = True
 ) -> Agent:
     if provider == "groq":
         model = build_model(model_id, use_cache=use_cache)
