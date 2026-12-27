@@ -51,7 +51,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Agentic Commerce Dispute Resolver")
     parser.add_argument("dispute_id", nargs="?", help="Dispute ID to resolve, e.g. D-001")
     parser.add_argument("--all", action="store_true", help="Resolve every dispute in the dataset")
-    parser.add_argument("--model", default="llama-3.3-70b-versatile", help="Groq model id to use")
+    parser.add_argument("--model", default=None, help="Groq model id (default: src/model_config.py)")
     parser.add_argument("--no-cache", action="store_true", help="Force a live call, bypassing the response cache")
     args = parser.parse_args()
     use_cache = not args.no_cache

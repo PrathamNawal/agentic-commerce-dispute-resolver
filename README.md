@@ -48,7 +48,7 @@ agent core → tools → memory → guardrails → external services → observa
 | Memory | **Built, short-term only** | Each agent reasons over its own context window per dispute; no cross-session/vector memory — a dispute resolver doesn't need it in v1 |
 | Observability | **Built** | Langfuse tracing (`src/observability.py`), opt-in via env vars, no-ops if unset |
 | Evals | **Built** | `evals/run_eval.py` scores every run against a labeled gold set — see below |
-| Guardrails | **Stubbed** | Rules live in the Resolution Agent's prompt (flag `requires_human_review` if policy confidence is low, amount > $200, or the intake fault hypothesis is unclear) rather than a full input-filter/output-check/circuit-breaker stack |
+| Guardrails | **Built** | `src/escalation_policy.py` decides in code when a person must review: amount over $200 (read from the record), unclear fault, a term the buyer was never told about, low policy confidence, a policy that says to escalate, a refund larger than the purchase, or no valid amount. The model can add a review, never remove one |
 | Human-in-the-loop | **Prep only** | Escalated cases carry a substantive suggested decision (not just a bare flag) and are queued to `outputs/escalations.json`; no review UI yet — see `design/DESIGN_DOC.md`'s roadmap appendix |
 | Orchestrator | **Stubbed** | A plain sequential function (`src/orchestrator.py`), not a general router — Agno's Team/Workflow machinery would be the seam to extend if branching logic were ever needed |
 | API Gateway, Client layer, Auth, Session mgmt | **Skipped** | This is a CLI script, not a hosted service — no reason to build infra for zero users |
@@ -72,7 +72,11 @@ uv run main.py D-001
 uv run main.py --all
 
 # Run the eval harness against the labeled gold set
-uv run evals/run_eval.py
+uv run evals/run_eval.py --no-cache --original
+
+# Run the tests (no key needed) and the simple classifier the agents have to beat
+uv run --extra dev pytest -q
+uv run --extra dev evals/baseline_classifier.py
 
 # Launch the Streamlit demo (Live demo / Eval dashboard / Review queue)
 uv run streamlit run app.py
@@ -88,9 +92,17 @@ full pipeline over every dispute and reports:
 - **Avg reviewer score** — the independent Reviewer Agent's 0–100 rubric score (decision
   correctness, policy citation, tone), averaged across the run
 
-Results are written to `evals/results/` so you can diff runs across prompt or model changes
-(e.g. `--model llama-3.1-8b-instant` for a cheaper/faster comparison) and show a before/after
-improvement — the actual point of building this.
+Raw outputs go to `evals/runs/` and are committed, including which model answered each step. The
+file is saved after every case, so a run that hits a free quota can continue with `--resume`.
+
+There are 54 cases: 30 `dev` cases to work with, and 24 `heldout` cases that only the final score
+uses. 44 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), so their labels
+need a human check before any score on them is quoted.
+
+`evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 58% of
+held-out decisions right for free. The
+agents score 70% (7 of 10) on the original cases with the current model, in one run. They have not
+been scored on held-out yet, so the two numbers cannot be compared.
 
 ## Stack
 

@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 class IntakeSummary(BaseModel):
     dispute_id: str
-    fault_hypothesis: Literal["agent_error", "merchant_error", "buyer_remorse", "unclear"]
+    fault_hypothesis: Literal["agent_error", "merchant_error", "disclosure_failure", "buyer_remorse", "unclear"]
     summary: str = Field(description="Neutral one-paragraph summary of what happened and why it's disputed")
     key_facts: list[str] = Field(description="Bullet facts pulled from the transaction and agent action log")
 

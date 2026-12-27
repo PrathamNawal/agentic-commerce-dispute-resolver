@@ -30,7 +30,8 @@ STAGE_META = {
     "review": ("4", "Double-check itself", "An independent agent grades the decision before it ships."),
 }
 
-RESULTS_DIR = Path(__file__).resolve().parent / "evals" / "results"
+RESULTS_DIR = Path(__file__).resolve().parent / "evals" / "runs"
+DEMO_CASES = 10
 
 
 def render_stage(stage: str, payload) -> None:
@@ -127,12 +128,12 @@ def live_demo_view() -> None:
         with st.expander("Technical details from the last attempt"):
             st.code(failure["detail"])
 
-    disputes = load_all_disputes()
+    disputes = load_all_disputes(split="dev")[:DEMO_CASES]  # held-out cases never appear in the UI
     options = {f"{d['label']} ({d['id']})": d["id"] for d in disputes}
     choice = st.radio("Step 0 — pick a dispute to try", list(options.keys()), horizontal=False)
     dispute_id = options[choice]
 
-    model_id = st.session_state.get("model_id", "llama-3.3-70b-versatile")
+    model_id = st.session_state.get("model_id")
 
     if st.button("Resolve this dispute", type="primary", use_container_width=True):
         _attempt_resolve(dispute_id, model_id)
@@ -145,7 +146,7 @@ def eval_dashboard_view() -> None:
     if not result_files:
         st.info(
             "No eval run yet. From a terminal with a Groq key configured, run:\n\n"
-            "`uv run evals/run_eval.py`\n\nthen reload this page."
+            "`uv run evals/run_eval.py --no-cache`\n\nthen reload this page."
         )
         return
 
@@ -162,7 +163,7 @@ def eval_dashboard_view() -> None:
         ["dispute_id", "gold_resolution", "predicted_decision", "suggested_decision", "decision_match", "review_score"]
     ]
     st.dataframe(df, use_container_width=True, hide_index=True)
-    st.caption(f"Model: {data['model_id']} · run at {data['run_at']}")
+    st.caption(f"Model: {data['model_id']} · {data['split']} split, {data['n_completed']} of {data['n_disputes']} cases · run at {data['run_at']}")
 
 
 def review_queue_view() -> None:

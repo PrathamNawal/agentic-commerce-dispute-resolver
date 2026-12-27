@@ -22,8 +22,10 @@ def lookup_dispute(dispute_id: str) -> dict:
     return {"error": f"no dispute found with id {dispute_id}"}
 
 
-def load_all_disputes() -> list[dict]:
-    return json.loads(DATA_PATH.read_text())
+def load_all_disputes(split: str | None = None) -> list[dict]:
+    """All disputes, or one split: "dev" (safe to tune prompts on) or "heldout" (score only)."""
+    disputes = json.loads(DATA_PATH.read_text())
+    return [d for d in disputes if split is None or d["split"] == split]
 
 
 def lookup_dispute_with_gold(dispute_id: str) -> dict:

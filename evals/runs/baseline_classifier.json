@@ -1,0 +1,39 @@
+{
+  "n_train": 30,
+  "n_heldout": 24,
+  "dev_cross_validated": {
+    "decision_accuracy": 0.6666666666666666,
+    "must_escalate_recall": 0.7272727272727273,
+    "missed_escalations": [
+      "D-025",
+      "D-027",
+      "D-028"
+    ],
+    "needless_escalation_rate": 0.0,
+    "fault_accuracy": 0.6666666666666666
+  },
+  "heldout": {
+    "decision_accuracy": 0.5833333333333334,
+    "must_escalate_recall": 0.7777777777777778,
+    "missed_escalations": [
+      "D-049",
+      "D-054"
+    ],
+    "needless_escalation_rate": 0.0,
+    "fault_accuracy": 0.6666666666666666
+  },
+  "heldout_always_most_common_fault": {
+    "decision_accuracy": 0.25,
+    "must_escalate_recall": 0.3333333333333333,
+    "missed_escalations": [
+      "D-048",
+      "D-049",
+      "D-050",
+      "D-051",
+      "D-053",
+      "D-054"
+    ],
+    "needless_escalation_rate": 0.0,
+    "fault_accuracy": 0.25
+  }
+}
