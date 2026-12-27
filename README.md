@@ -101,7 +101,7 @@ need a human check before any score on them is quoted.
 
 `evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 58% of
 held-out decisions right for free. The
-agents score 50% (5 of 10) on the original cases with the current model, in one run. They have not
+agents score 70% (7 of 10) on the original cases with the current model, in one run. They have not
 been scored on held-out yet, so the two numbers cannot be compared.
 
 ## Stack

@@ -208,7 +208,7 @@ messages or chat history.
       `deny` to `escalate`
 - [x] Record the new baseline: 50% (5 of 10) on the original cases, one run
 - [x] Give Intake a disclosure-failure option and enforce it in code
-- [ ] **Re-run the original 10 cases** with that change (`run_eval.py --no-cache --original`)
+- [x] Re-run the original 10 cases with that change: 70% (7 of 10), 4 of 4 must-escalate, one run
 - [ ] Score the agents once on held-out and compare with the classifier
 
 ## Post-v1 Extension Points
