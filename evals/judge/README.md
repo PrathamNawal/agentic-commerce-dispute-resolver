@@ -42,6 +42,8 @@ answers shown). This has not been done yet.
 
 ## Reproduce
 
+The scripts named below are in [pull request 4](https://github.com/PrathamNawal/agentic-commerce-dispute-resolver/pull/4) until it is merged.
+
 ```
 python -m evals.judge.tools CASES.json --packet packet.jsonl     # what the judge is shown
 python -m evals.judge.tools CASES.json --verdicts pass_a.jsonl pass_b.jsonl

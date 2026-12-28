@@ -3,7 +3,8 @@
 **Status: the final unseen-case score after the fix is pending.** This page is updated when it lands.
 
 How the judge works is in [README.md](README.md). All runs below use the free `gpt-oss-20b` model,
-not the `gpt-oss-120b` model of the live demo. Nothing here is merged or deployed.
+not the `gpt-oss-120b` model of the live demo. The prompt fix and the scripts are in [pull request 4](https://github.com/PrathamNawal/agentic-commerce-dispute-resolver/pull/4),
+which is not merged or deployed.
 
 ## The test set
 
