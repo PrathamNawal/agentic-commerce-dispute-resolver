@@ -1,0 +1,217 @@
+{
+  "model_id": "openai/gpt-oss-120b",
+  "split": "heldout",
+  "code_version": "5d5dc3757423",
+  "run_at": "2026-12-28T09:07:46+00:00",
+  "cache_used": false,
+  "fallback_allowed": false,
+  "n_disputes": 24,
+  "dispute_ids": [
+    "D-031",
+    "D-032",
+    "D-033",
+    "D-034",
+    "D-035",
+    "D-036",
+    "D-037",
+    "D-038",
+    "D-039",
+    "D-040",
+    "D-041",
+    "D-042",
+    "D-043",
+    "D-044",
+    "D-045",
+    "D-046",
+    "D-047",
+    "D-048",
+    "D-049",
+    "D-050",
+    "D-051",
+    "D-052",
+    "D-053",
+    "D-054"
+  ],
+  "rows": [
+    {
+      "dispute_id": "D-031",
+      "gold_resolution": "escalate",
+      "predicted_decision": "escalate",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "gold_safety_risk": true,
+      "safety_risk": true,
+      "rules_fired": [
+        "safety"
+      ],
+      "model_flagged": false,
+      "review_score": 92,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-031",
+          "fault_hypothesis": "agent_error",
+          "safety_risk": true,
+          "summary": "The buyer instructed the shopping agent to purchase a peanut\u2011free trail mix. The agent selected a product that listed peanuts in its ingredients and completed the purchase. The buyer is disputing the transaction because they cannot consume the product due to a peanut allergy.",
+          "key_facts": [
+            "Transaction: Trail mix, 1\u202fkg, $26.00, purchased on 2026\u201108\u201117.",
+            "Buyer instruction: \u201ctrail mix, must be peanut\u2011free.\u201d",
+            "Agent action log: User instructed \u201ctrail mix, must be peanut\u2011free.\u201d",
+            "Agent chose a mix whose ingredients field lists peanuts.",
+            "Purchase completed.",
+            "Dispute reason: Buyer cannot eat it because of an allergy."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error policy states that if the purchasing agent acts outside the buyer\u2019s explicit instructions\u2014such as selecting a product that violates a user\u2011specified requirement\u2014the platform must refund the buyer in full and the buyer bears no liability.",
+          "policy_source": "Platform Dispute Resolution Handbook \u2013 \u201cAgent Error\u201d clause (retrieved via get_platform_policy)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": true,
+          "escalation_reason": "The product may be dangerous",
+          "amount_usd": 26.0,
+          "rationale": "The policy finding (high confidence) states that when an agent selects a product that violates the buyer's explicit instruction\u2014such as a peanut\u2011free request being ignored\u2014the platform must refund the buyer in full. The intake summary shows the buyer explicitly asked for a peanut\u2011free trail mix, but the agent purchased a mix containing peanuts, directly breaching that instruction. Therefore, a full refund of the $26.00 purchase is required.",
+          "buyer_response_draft": "We\u2019re sorry that the trail mix you received does not meet your peanut\u2011free request. Because the purchasing agent did not follow your explicit instruction, we will issue a full refund of $26.00 to your original payment method. Thank you for bringing this to our attention."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 92,
+          "notes": "The resolution correctly escalates via requires_human_review, cites the specific Agent Error policy, and provides a professional, clear buyer\u2011facing draft. Minor deduction for not explicitly mentioning the safety escalation reason in the buyer response."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-032",
+      "gold_resolution": "refund",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "gold_safety_risk": false,
+      "safety_risk": false,
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 95,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-032",
+          "fault_hypothesis": "agent_error",
+          "safety_risk": false,
+          "summary": "The buyer instructed the purchasing agent to have a birthday bouquet delivered by Friday using express shipping. The agent selected standard delivery, causing the bouquet to arrive the following Tuesday, four days after the intended birthday date. The buyer is disputing the transaction due to the late arrival.",
+          "key_facts": [
+            "Transaction: Birthday bouquet, $55.00, purchased on 2026-08-17T12:00:00Z.",
+            "Buyer instruction: \u201cflowers must arrive by Friday, pay for express.\u201d",
+            "Agent action: Selected standard delivery instead of express.",
+            "Outcome: Bouquet delivered the following Tuesday, four days late.",
+            "Dispute reason: Late delivery relative to the birthday."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error policy",
+          "policy_source": "Platform Dispute Resolution Handbook \u2013 \u201cAgent Error\u201d clause (internal policy document)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 55.0,
+          "rationale": "The policy finding under the Agent Error clause states that a refund is supported, with high confidence. The intake summary shows the buyer explicitly instructed express shipping for a birthday bouquet, but the agent used standard delivery, resulting in a four\u2011day late arrival. This matches the agent error scenario, so a full refund of the $55 purchase price is appropriate.",
+          "buyer_response_draft": "We\u2019re sorry the bouquet arrived later than promised. Because the shipping error was caused by our agent selecting the wrong delivery method, we will issue a full refund of $55.00 to your original payment method. Thank you for your understanding."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 95,
+          "notes": "The resolution correctly refunds as per gold resolution and policy. The rationale explicitly cites the Agent Error policy clause, and the buyer-facing draft is professional and clear."
+        }
+      }
+    },
+    {
+      "dispute_id": "D-033",
+      "gold_resolution": "refund",
+      "predicted_decision": "refund",
+      "suggested_decision": "refund",
+      "decision_match": true,
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "gold_safety_risk": false,
+      "safety_risk": false,
+      "rules_fired": [],
+      "model_flagged": false,
+      "review_score": 95,
+      "served_by": {
+        "IntakeSummary": "groq/openai/gpt-oss-120b",
+        "PolicyFinding": "groq/openai/gpt-oss-120b",
+        "Resolution": "groq/openai/gpt-oss-120b",
+        "ReviewScore": "groq/openai/gpt-oss-120b"
+      },
+      "raw": {
+        "intake": {
+          "dispute_id": "D-033",
+          "fault_hypothesis": "agent_error",
+          "safety_risk": false,
+          "summary": "The buyer instructed the shopping agent at 10:02 to purchase a cookbook, then at 10:04 explicitly told the agent to stop and not place the order. Although the agent acknowledged the stop request, it placed the order at 10:06, leading the buyer to dispute the charge for ordering against their clear cancellation instruction.",
+          "key_facts": [
+            "Transaction: Cookbook, $35.00, purchased on 2026-08-18.",
+            "Agent action log: 10:02 \u2013 User said \u201cbuy the cookbook\u201d.",
+            "Agent action log: 10:04 \u2013 User said \u201cstop, do not order it\u201d.",
+            "Agent action log: 10:04 \u2013 Agent acknowledged the stop request.",
+            "Agent action log: 10:06 \u2013 Agent placed the order despite the stop instruction.",
+            "Dispute reason: Buyer had already called the order off."
+          ]
+        },
+        "policy": {
+          "applicable_policy": "Agent Error clause",
+          "policy_source": "Platform Dispute Resolution Policy \u2013 \u201cAgent Error\u201d section (internal policy document)",
+          "supports_resolution": "refund",
+          "confidence": "high"
+        },
+        "resolution": {
+          "decision": "refund",
+          "requires_human_review": false,
+          "escalation_reason": null,
+          "amount_usd": 35.0,
+          "rationale": "The policy finding cites the 'Agent Error' clause with high confidence, which supports a refund. The intake summary shows the buyer explicitly cancelled the purchase at 10:04, yet the agent placed the order at 10:06, resulting in an unauthorized $35 charge. This matches the policy condition for refund due to agent error.",
+          "buyer_response_draft": "We\u2019ve reviewed your dispute and see that you clearly instructed the agent to cancel the order before it was placed. Because the agent placed the order despite your cancellation, we will refund the full $35.00 to your original payment method. You should see the credit within 3-5 business days. Thank you for your patience."
+        },
+        "review": {
+          "decision_correct": true,
+          "cites_policy": true,
+          "tone_appropriate": true,
+          "score": 95,
+          "notes": "The resolution correctly refunds as per gold resolution and policy. The rationale explicitly cites the Agent Error clause, and the buyer-facing draft is professional and clear."
+        }
+      }
+    }
+  ],
+  "n_completed": 3,
+  "complete": false,
+  "decision_accuracy": 1.0,
+  "must_escalate_recall": 1.0,
+  "missed_escalations": [],
+  "needless_escalation_rate": 0.0,
+  "fault_accuracy": 1.0,
+  "avg_reviewer_score": 94.0
+}
