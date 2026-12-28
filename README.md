@@ -133,7 +133,8 @@ been scored on held-out yet, so the two numbers cannot be compared.
 55. On the 160 unseen cases the resolver, with the free `gpt-oss-20b` model, gets 47.5% right against
 52.5% for the word-count classifier. A fix raised the practice-case score from 52.2% to 73.1% (+20.9
 points) but cut the share of cases needing a person that it caught from 96.4% to 75.0% (−21.4). The
-unseen score after the fix is pending. See [setup](evals/judge/README.md) and
+unseen score after the fix is pending. **Recommended next step for the owner:** label the 30 blind
+cases in [human_check_sample.csv](evals/judge/human_check_sample.csv) to check the judge. See [setup](evals/judge/README.md) and
 [results](evals/judge/RESULTS.md).
 
 ## Stack

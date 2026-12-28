@@ -68,6 +68,13 @@ dropped. These are practice cases that the fix was built from, so expect less on
 
 Pending.
 
+## Next steps
+
+1. **Owner (recommended):** label the 30 cases in [human_check_sample.csv](human_check_sample.csv)
+   without looking at the judge's answers. This is the cleaner check of the judge.
+2. Finish the unseen-case score after the fix and add it here.
+3. Win back the missed escalations before the fix goes anywhere near the live demo.
+
 ## Limits
 
 - All cases are written by AI; none are real customer disputes.
