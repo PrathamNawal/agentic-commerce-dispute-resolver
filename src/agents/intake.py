@@ -30,9 +30,6 @@ arrived.
   listing data (final-sale, no-returns, non-standard shipping and similar), that the purchasing
   agent did not tell the user before buying, and the dispute is about that term. This takes priority
   over agent_error: the merchant's term is valid, so a person has to decide.
-- Before you name agent_error or merchant_error, ask whether one missing fact would change the
-  answer: a conversation that is not in the log, an approval that is claimed but not shown, or when
-  damage happened (before delivery or after). If so, choose unclear.
 - A missing note about terms matters only when the complaint is about that term.
 - Only choose agent_error or merchant_error, or decide that the agent did what was asked, if the action log EXPLICITLY
   states the fact that establishes fault. Do not infer or assume a fact the log doesn't
