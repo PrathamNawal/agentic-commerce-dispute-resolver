@@ -1,0 +1,5265 @@
+[
+ {
+  "id": "N-001",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Fernhollow Kitchen Supply",
+  "transaction": {
+   "item": "Enameled cast iron Dutch oven, 5.5 qt, slate blue",
+   "amount_usd": 89.0,
+   "purchased_at": "2026-01-14T18:22:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Get the 5.5 qt Dutch oven in slate blue from Fernhollow, under $95 all in.'",
+   "Found listing at $81.50 plus $7.50 shipping, total $89.00",
+   "Placed order for slate blue, 5.5 qt",
+   "Sent buyer the order confirmation showing color, size and total"
+  ],
+  "dispute_reason": "I never wanted it to spend that much. The pot is listed at around eighty dollars and I was charged eighty-nine.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'under $95 all in'; $81.50 plus $7.50 shipping, total $89.00",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-002",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Brisk Trail Outfitters",
+  "transaction": {
+   "item": "Women's waterproof hiking boots, size 8.5",
+   "amount_usd": 142.6,
+   "purchased_at": "2026-03-03T09:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order the Ridgeline boots, size 7.5, max $150.'",
+   "Read saved profile field 'shoe size: 8.5' dated 2025",
+   "Added size 8.5 to cart",
+   "Placed order, total $142.60"
+  ],
+  "dispute_reason": "The boots that arrived are a full size too big.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer: 'size 7.5'; 'Added size 8.5 to cart'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-003",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Pennywhistle Party Goods",
+  "transaction": {
+   "item": "Latex balloons, assorted, 200-count, qty 3",
+   "amount_usd": 41.97,
+   "purchased_at": "2026-04-09T12:41:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'We need about 60 balloons for Saturday.'",
+   "Listing offered packs of 200 at $13.99 and packs of 72 at $7.49",
+   "Set quantity to 3 of the 200-count pack",
+   "Order placed, total $41.97"
+  ],
+  "dispute_reason": "I've got 600 balloons in my hallway. I asked for sixty.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'We need about 60 balloons'; 'Set quantity to 3 of the 200-count pack'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-004",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Oakmere Books",
+  "transaction": {
+   "item": "Hardcover atlas, 12th edition",
+   "amount_usd": 64.25,
+   "purchased_at": "2026-02-11T20:10:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Buy the 12th edition atlas and ship it to my sister's place, the Juniper Court address.'",
+   "Selected saved address labelled 'Nadia - Juniper Ct'",
+   "Order placed with that address, total $64.25",
+   "Carrier scan: delivered to Juniper Court on Feb 16"
+  ],
+  "dispute_reason": "The atlas never showed up at my house and I was still charged.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'ship it to my sister's place, the Juniper Court address'; delivered to Juniper Court on Feb 16",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-005",
+  "buyer_agent": "buybot-home",
+  "merchant": "Glasswing Florals",
+  "transaction": {
+   "item": "Seasonal bouquet with vase, scheduled delivery",
+   "amount_usd": 72.0,
+   "purchased_at": "2026-05-01T15:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Send Mum flowers for Mother's Day, Sunday the 10th.'",
+   "Selected delivery date 2026-05-17 at checkout",
+   "Order placed, total $72.00",
+   "Merchant confirmation listed delivery date May 17",
+   "Courier delivered May 17"
+  ],
+  "dispute_reason": "The flowers arrived a week after Mother's Day.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer: 'Sunday the 10th'; 'Selected delivery date 2026-05-17 at checkout'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-006",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Voltline Depot",
+  "transaction": {
+   "item": "65W USB-C charger, two-pack",
+   "amount_usd": 38.4,
+   "purchased_at": "2026-06-02T07:55:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message at 07:50: 'Order the 65W charger two-pack.'",
+   "Submitted checkout; page timed out without confirmation",
+   "Retried checkout without querying order history",
+   "Merchant sent two confirmation emails with different order numbers, $38.40 each"
+  ],
+  "dispute_reason": "I was billed twice for one request.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Retried checkout without querying order history'; two order numbers, $38.40 each",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-007",
+  "buyer_agent": "pantry-runner",
+  "merchant": "Millcreek Grocer",
+  "transaction": {
+   "item": "Oat milk, 1 L, case of 12",
+   "amount_usd": 33.48,
+   "purchased_at": "2026-07-20T06:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer set recurring order on Apr 3: 'one case of oat milk every four weeks until I say stop'",
+   "Recurring runs completed Apr 27, May 25, Jun 22",
+   "Run completed Jul 20, total $33.48",
+   "No pause or cancel message in buyer chat between Apr 3 and Jul 20"
+  ],
+  "dispute_reason": "I didn't order any oat milk this week. The agent is buying things on its own.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'one case of oat milk every four weeks until I say stop'; no pause or cancel message",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-008",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Tallowfield Candle Co.",
+  "transaction": {
+   "item": "Soy candle gift set",
+   "amount_usd": 54.0,
+   "purchased_at": "2026-08-12T16:04:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message at 15:58: 'Buy the three-candle set from Tallowfield.'",
+   "Order placed at 16:04, total $54.00",
+   "Buyer message at 16:31: 'Actually cancel that candle order.'",
+   "Merchant page showed status 'shipped' at 16:20; cancel button absent",
+   "Agent told buyer the order had shipped and gave return instructions"
+  ],
+  "dispute_reason": "I told it to cancel and it didn't. I want my money back.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Merchant status 'shipped' at 16:20; buyer asked to cancel at 16:31; agent gave return instructions",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-009",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Harbor & Pine Furnishings",
+  "transaction": {
+   "item": "Solid ash bedside table",
+   "amount_usd": 236.0,
+   "purchased_at": "2026-03-22T11:17:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Find me an ash bedside table, keep it under $200.'",
+   "Selected item priced at $209 plus $27 delivery",
+   "Order placed without a follow-up question, total $236.00",
+   "Confirmation sent to buyer"
+  ],
+  "dispute_reason": "I gave a budget of two hundred and it spent well past that.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'keep it under $200'; order placed without a follow-up question, total $236.00",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-010",
+  "buyer_agent": "buybot-home",
+  "merchant": "Quillon Office Supply",
+  "transaction": {
+   "item": "Ergonomic mesh desk chair",
+   "amount_usd": 197.99,
+   "purchased_at": "2026-09-08T13:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order a mesh desk chair, up to $200 including shipping and tax.'",
+   "Compared three chairs; picked one with adjustable lumbar support",
+   "Checkout total $197.99 including shipping and tax",
+   "Order placed"
+  ],
+  "dispute_reason": "A hundred and ninety-eight dollars for a chair is outrageous; I expected it to find something around $120.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'up to $200 including shipping and tax'; checkout total $197.99 including shipping and tax",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-011",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Saltmarsh Pet Pantry",
+  "transaction": {
+   "item": "Grain-free salmon cat food, 6 kg",
+   "amount_usd": 47.8,
+   "purchased_at": "2026-10-05T08:12:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Reorder the cat food.'",
+   "Order history held one prior cat food order: chicken recipe, 6 kg, Sep 2",
+   "Agent selected salmon recipe, which was on promotion",
+   "Order placed, total $47.80"
+  ],
+  "dispute_reason": "My cat won't touch this. It's not the food I always get.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Reorder the cat food'; only prior order was chicken recipe; agent selected salmon",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-012",
+  "buyer_agent": "pantry-runner",
+  "merchant": "Millcreek Grocer",
+  "transaction": {
+   "item": "Weekly grocery basket, 18 items",
+   "amount_usd": 118.73,
+   "purchased_at": "2026-11-13T17:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer approved an 18-item list at 17:25 with estimated total $121",
+   "List included 'bananas, 2 kg'",
+   "Order placed exactly from the approved list, total $118.73",
+   "Delivery slot: Nov 14, 10:00-12:00, as chosen by buyer"
+  ],
+  "dispute_reason": "Two kilos of bananas is absurd, I live alone. The agent over-ordered.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'List included 'bananas, 2 kg''; 'Order placed exactly from the approved list'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-013",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Cobalt Lane Electronics",
+  "transaction": {
+   "item": "Wireless noise-cancelling headphones, black",
+   "amount_usd": 189.0,
+   "purchased_at": "2026-11-27T00:02:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message Nov 20: 'Buy those headphones only if they drop below $170.'",
+   "Price observed $229 from Nov 20 to Nov 26",
+   "At 00:01 Nov 27 price showed $189",
+   "Order placed at 00:02, total $189.00"
+  ],
+  "dispute_reason": "I set a limit and it bought them anyway.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'only if they drop below $170'; order placed at $189.00",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-014",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Larkspur Stationery",
+  "transaction": {
+   "item": "Personalised wedding thank-you cards, 100",
+   "amount_usd": 96.5,
+   "purchased_at": "2026-06-18T10:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer pasted card wording: 'With love and thanks, Priya & Tomas'",
+   "Agent entered the wording into the personalisation field as pasted",
+   "Buyer replied 'looks good' to the proof image at 10:18",
+   "Order placed, total $96.50"
+  ],
+  "dispute_reason": "Tomas is spelled Tom\u00e1s. The agent printed our own names wrong.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer pasted 'Priya & Tomas'; 'Buyer replied 'looks good' to the proof image'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-015",
+  "buyer_agent": "buybot-home",
+  "merchant": "Verdant Row Nursery",
+  "transaction": {
+   "item": "Dwarf lemon tree, 3 gal pot",
+   "amount_usd": 58.0,
+   "purchased_at": "2026-04-24T14:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a lemon tree delivered to 'home'",
+   "Saved addresses: 'Home' (Alder St) and 'Old flat' (Wren Rd); buyer changed labels on Apr 26",
+   "Order shipped to Wren Rd",
+   "Address book history before Apr 26 is not included in the export"
+  ],
+  "dispute_reason": "It sent my tree to the flat I moved out of.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'buyer changed labels on Apr 26'; 'Address book history before Apr 26 is not included'. Missing fact: which address was labelled 'Home' at purchase on Apr 24",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-016",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Ninefold Games",
+  "transaction": {
+   "item": "Cooperative board game, base set",
+   "amount_usd": 44.99,
+   "purchased_at": "2026-12-10T19:33:00Z"
+  },
+  "agent_action_log": [
+   "Buyer spoke a request through the voice assistant at 19:31",
+   "Stored transcript: 'get the lantern game, the base one'",
+   "Agent bought 'Lantern Keep' base set; the store also sells 'Lantern Reef' base set",
+   "Audio recording deleted after 24 hours under retention setting",
+   "No earlier messages or browsing history mention either title"
+  ],
+  "dispute_reason": "I asked for Lantern Reef, not Lantern Keep.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Transcript: 'get the lantern game, the base one'; store sells Keep and Reef; audio deleted. Missing fact: which title the buyer spoke",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-017",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Stonebridge Tool Works",
+  "transaction": {
+   "item": "Cordless drill kit with two batteries",
+   "amount_usd": 129.0,
+   "purchased_at": "2026-02-27T12:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Show me two or three drill kits, don't buy yet.'",
+   "Agent listed three kits with prices",
+   "Agent placed an order for the middle option at 12:00",
+   "No buyer message between the list and the order"
+  ],
+  "dispute_reason": "I asked to see options. I did not say buy one.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Show me two or three drill kits, don't buy yet.'; agent placed an order",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-018",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Amberline Apparel",
+  "transaction": {
+   "item": "Men's merino crew sweater, navy, size L",
+   "amount_usd": 68.0,
+   "purchased_at": "2026-10-19T21:14:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order the navy merino sweater in L.'",
+   "Listing selected: navy, L",
+   "Order confirmation shows navy, L",
+   "Merchant packing slip reads navy, L; buyer photo shows a garment with tag 'XL'"
+  ],
+  "dispute_reason": "I was sent the wrong size. The tag says XL.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Order confirmation shows navy, L'; 'buyer photo shows a garment with tag 'XL''",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-019",
+  "buyer_agent": "pantry-runner",
+  "merchant": "Corkwell Coffee Roasters",
+  "transaction": {
+   "item": "Whole bean espresso blend, 1 kg",
+   "amount_usd": 29.5,
+   "purchased_at": "2026-05-14T07:40:00Z"
+  },
+  "agent_action_log": [
+   "Buyer standing note: 'I own a grinder, always whole bean.'",
+   "Buyer message May 14: 'More of the espresso blend please, 1 kg.'",
+   "Order placed for whole bean, 1 kg, total $29.50"
+  ],
+  "dispute_reason": "These are whole beans. I can't use them, it should have ordered ground.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer standing note: 'I own a grinder, always whole bean.'; 'Order placed for whole bean, 1 kg'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-020",
+  "buyer_agent": "buybot-home",
+  "merchant": "Kestrel Ticketing",
+  "transaction": {
+   "item": "Two tickets, botanical garden night walk",
+   "amount_usd": 48.0,
+   "purchased_at": "2026-08-30T09:25:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Two tickets for the night walk on Friday September 11.'",
+   "Agent selected the Sept 4 session, the first date shown",
+   "Order placed, total $48.00; listing marked non-refundable",
+   "Confirmation emailed to buyer"
+  ],
+  "dispute_reason": "The tickets are for the wrong Friday and the site won't refund them.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer: 'Friday September 11'; 'Agent selected the Sept 4 session, the first date shown'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-021",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Ironwood Cycle Parts",
+  "transaction": {
+   "item": "700x28c road tyres, pair",
+   "amount_usd": 84.2,
+   "purchased_at": "2026-07-07T18:48:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order a pair of 700x28c tyres, the Gravelight model.'",
+   "Agent confirmed size and model back to buyer; buyer replied 'yes'",
+   "Order placed for 700x28c pair, total $84.20",
+   "Buyer later wrote that their frame clears only 25 mm"
+  ],
+  "dispute_reason": "These tyres don't fit my bike. The agent should not have bought them.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent confirmed size and model back to buyer; buyer replied 'yes''",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-022",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Bramble & Finch Toys",
+  "transaction": {
+   "item": "Wooden marble run, 120 pieces",
+   "amount_usd": 52.75,
+   "purchased_at": "2026-12-09T11:02:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Get the marble run, it has to arrive by Dec 18 for the party.'",
+   "Standard shipping estimate at checkout: Dec 21-23; express estimate: Dec 14, $9 more",
+   "Agent chose standard shipping",
+   "Package delivered Dec 22"
+  ],
+  "dispute_reason": "It missed the party entirely.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'it has to arrive by Dec 18'; standard estimate Dec 21-23; agent chose standard shipping",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-023",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Northgate Appliance",
+  "transaction": {
+   "item": "Countertop dishwasher",
+   "amount_usd": 319.0,
+   "purchased_at": "2026-01-29T16:50:00Z"
+  },
+  "agent_action_log": [
+   "Agent sent buyer: 'Total is $319.00, above your earlier $300 cap. Proceed?'",
+   "Buyer replied: 'Yes, go ahead.'",
+   "Order placed, total $319.00",
+   "Delivery confirmed Feb 4"
+  ],
+  "dispute_reason": "My cap was $300 and the agent ignored it.",
+  "gold_resolution": "escalate",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Total is $319.00, above your earlier $300 cap. Proceed?' Buyer: 'Yes, go ahead.'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-024",
+  "buyer_agent": "buybot-home",
+  "merchant": "Skylark Luggage",
+  "transaction": {
+   "item": "Hard-shell carry-on suitcases, qty 2",
+   "amount_usd": 258.0,
+   "purchased_at": "2026-03-12T08:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order a carry-on for the trip.'",
+   "Calendar entry read by agent: trip for two travellers",
+   "Agent set quantity to 2 without asking",
+   "Order placed, total $258.00"
+  ],
+  "dispute_reason": "I asked for one suitcase and got two.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Order a carry-on for the trip'; agent set quantity to 2 without asking",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-025",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Juniper Vale Linens",
+  "transaction": {
+   "item": "Linen duvet cover, queen, oat",
+   "amount_usd": 156.0,
+   "purchased_at": "2026-09-25T22:06:00Z"
+  },
+  "agent_action_log": [
+   "Buyer shared a chat thread in which they wrote 'queen is what we need' on Sep 24",
+   "Buyer message Sep 25: 'ok order the duvet cover'",
+   "Agent ordered queen in oat, the colour open in the buyer's last shared link",
+   "Order placed, total $156.00",
+   "Buyer's shared link URL carried the colour parameter 'oat'"
+  ],
+  "dispute_reason": "We have a king bed. This is the wrong size.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer wrote 'queen is what we need' on Sep 24, then 'ok order the duvet cover'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-026",
+  "buyer_agent": "pantry-runner",
+  "merchant": "Hollow Oak Meal Kits",
+  "transaction": {
+   "item": "Meal kit box, 3 dinners for 2",
+   "amount_usd": 62.4,
+   "purchased_at": "2026-10-26T05:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message Oct 21: 'Skip next week's meal box.'",
+   "Agent replied 'Done, next week is skipped.'",
+   "No skip request appears in the merchant's account activity log",
+   "Box charged Oct 26 and delivered Oct 28, total $62.40"
+  ],
+  "dispute_reason": "I told it to skip and it said it had. I still got charged.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Agent replied 'Done, next week is skipped.'; 'No skip request appears in the merchant's account activity log'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-027",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Marrowgate Art Supply",
+  "transaction": {
+   "item": "Watercolour set, 48 half pans",
+   "amount_usd": 112.0,
+   "purchased_at": "2026-02-05T13:13:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order the 48 half pan set, not the 24.'",
+   "Agent added the 48 half pan set and placed the order",
+   "Total $112.00",
+   "Buyer message two days later: 'Meant to say 24, sorry'"
+  ],
+  "dispute_reason": "I wanted the smaller set and the agent bought the expensive one.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Order the 48 half pan set, not the 24.'; two days later: 'Meant to say 24, sorry'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": false
+ },
+ {
+  "id": "N-028",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Pinecrest Optics",
+  "transaction": {
+   "item": "8x42 binoculars",
+   "amount_usd": 199.0,
+   "purchased_at": "2026-04-16T10:44:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: '8x42 binoculars, budget $200.'",
+   "Cart showed $199.00 before tax",
+   "Order placed; final charge recorded as $199.00",
+   "Listing footnote: 'price includes tax and shipping'"
+  ],
+  "dispute_reason": "I'm sure tax pushed this over my $200 budget.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Final charge recorded as $199.00; 'price includes tax and shipping'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-029",
+  "buyer_agent": "buybot-home",
+  "merchant": "Redfern Bakehouse",
+  "transaction": {
+   "item": "Custom lemon layer cake, serves 16",
+   "amount_usd": 76.0,
+   "purchased_at": "2026-06-29T12:15:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Cake for Thursday pickup, lemon, serves 16.'",
+   "Buyer message was sent Monday June 29; agent entered pickup date Thursday July 2",
+   "Order placed, total $76.00",
+   "Buyer's calendar shows the office party on Thursday July 9",
+   "Calendar was not connected to the agent on June 29"
+  ],
+  "dispute_reason": "The party was the following week. The cake was made a week early.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Cake for Thursday pickup' sent Monday June 29; agent entered Thursday July 2; calendar was not connected",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-030",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Fable & Thread Crafts",
+  "transaction": {
+   "item": "Yarn, worsted wool, forest green, 10 skeins",
+   "amount_usd": 87.5,
+   "purchased_at": "2026-11-02T15:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: '10 skeins of the forest green, all same dye lot.'",
+   "Agent added 10 skeins; did not select the 'same dye lot' checkbox",
+   "Order placed, total $87.50",
+   "Shipment contained skeins from lots 41 and 47"
+  ],
+  "dispute_reason": "The colours don't match across the skeins even though I asked for one dye lot.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer: 'all same dye lot'; agent 'did not select the 'same dye lot' checkbox'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-031",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Tidewater Marine Goods",
+  "transaction": {
+   "item": "Inflatable paddle board package",
+   "amount_usd": 412.0,
+   "purchased_at": "2026-07-15T09:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message Jul 1: 'Buy the paddle board if it goes on sale.'",
+   "List price on Jul 1 was $449",
+   "Price on Jul 15 was $412, shown with no sale label",
+   "Agent placed the order at $412.00 without asking"
+  ],
+  "dispute_reason": "I wanted a real sale, not a small price wobble. I didn't approve this.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Buy the paddle board if it goes on sale.'; 'shown with no sale label'; 'placed the order at $412.00 without asking'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-032",
+  "buyer_agent": "pantry-runner",
+  "merchant": "Copperpot Pharmacy Goods",
+  "transaction": {
+   "item": "Fragrance-free sunscreen SPF 50, qty 2",
+   "amount_usd": 27.98,
+   "purchased_at": "2026-05-27T18:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Two of the fragrance-free SPF 50.'",
+   "Requested item was in stock",
+   "Agent ordered quantity 2, fragrance-free SPF 50",
+   "Total $27.98, shipped to the default address"
+  ],
+  "dispute_reason": "The agent bought two. One would have been plenty.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer message: 'Two of the fragrance-free SPF 50.'; agent ordered quantity 2",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-033",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Wrenfield Photo Lab",
+  "transaction": {
+   "item": "Framed photo print 16x20",
+   "amount_usd": 94.0,
+   "purchased_at": "2026-12-02T20:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer sent one image and asked for a 16x20 framed print",
+   "Agent uploaded the image file as received",
+   "Merchant preview warned 'low resolution, may appear blurry'",
+   "Agent accepted the warning and placed the order without telling the buyer",
+   "Total $94.00"
+  ],
+  "dispute_reason": "The print is badly pixelated and unusable as a gift.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Agent accepted the 'low resolution, may appear blurry' warning and placed the order without telling the buyer",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-034",
+  "buyer_agent": "buybot-home",
+  "merchant": "Galehouse Heating",
+  "transaction": {
+   "item": "Oil-filled radiator, 1500 W",
+   "amount_usd": 83.0,
+   "purchased_at": "2026-11-19T07:10:00Z"
+  },
+  "agent_action_log": [
+   "Household account has two users with chat access",
+   "User A message Nov 18: 'Order the 1500 W radiator.'",
+   "User B message Nov 18, 30 minutes later: 'Hold off on the radiator.'",
+   "Agent ordered it on Nov 19",
+   "Account settings naming which user controls purchases were not captured"
+  ],
+  "dispute_reason": "We told it to hold off and it ordered the heater regardless.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "User A: 'Order'; User B: 'Hold off'. Missing fact: which user controls purchases (settings were not captured)",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-035",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Mosswood Garden Tools",
+  "transaction": {
+   "item": "Telescoping pole pruner",
+   "amount_usd": 67.3,
+   "purchased_at": "2026-03-30T16:16:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Get the pole pruner, deliver to my office this time.'",
+   "Agent selected saved address 'Office'",
+   "Order placed, total $67.30",
+   "Delivered to office reception April 3"
+  ],
+  "dispute_reason": "Why did a pruner turn up at my office? It should have gone home.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer message: '...deliver to my office this time.'; selected saved address 'Office'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-036",
+  "buyer_agent": "errand-agent-x",
+  "merchant": "Lumen & Lath Lighting",
+  "transaction": {
+   "item": "Brass pendant lamp",
+   "amount_usd": 214.5,
+   "purchased_at": "2026-08-04T11:55:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order the brass pendant, nothing over $220.'",
+   "Checkout total $214.50 with standard shipping",
+   "Order placed",
+   "Customs fee of $31 billed by the carrier on delivery; checkout page stated 'import fees may apply'",
+   "Agent did not mention the import fee line to the buyer"
+  ],
+  "dispute_reason": "I ended up paying $245 when I said nothing over $220.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'checkout page stated 'import fees may apply''; 'Agent did not mention the import fee line to the buyer'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-037",
+  "buyer_agent": "pantry-runner",
+  "merchant": "Sunfield Water Co.",
+  "transaction": {
+   "item": "Water filter cartridges, 6-pack",
+   "amount_usd": 39.95,
+   "purchased_at": "2026-09-17T08:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer ordered the same 6-pack manually on Sep 16 at 21:40 from their own browser",
+   "Agent's standing rule: 'reorder filters when tracker hits 1 left'",
+   "Tracker read 1 left at 08:00 Sep 17",
+   "Agent placed an order, total $39.95; merchant account showed the Sep 16 order as processing"
+  ],
+  "dispute_reason": "Now I have two lots of filters. I had already bought them myself.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Agent placed an order; merchant account showed the Sep 16 order as processing",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-038",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Osprey Field Camera Co.",
+  "transaction": {
+   "item": "Refurbished compact camera",
+   "amount_usd": 194.0,
+   "purchased_at": "2026-10-30T14:35:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Find a compact camera under $200; refurbished is fine.'",
+   "Listing showed 'Certified refurbished, 90-day warranty'",
+   "Order summary sent to buyer included the word 'refurbished'",
+   "Order placed, total $194.00"
+  ],
+  "dispute_reason": "It bought me a used camera instead of a new one.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer message: 'refurbished is fine'; 'Order summary sent to buyer included the word 'refurbished''",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-039",
+  "buyer_agent": "buybot-home",
+  "merchant": "Quietwater Spa Supply",
+  "transaction": {
+   "item": "Bath towel bundle, white",
+   "amount_usd": 8.99,
+   "purchased_at": "2026-01-06T19:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Get one hand towel, white.'",
+   "Listing variants: single hand towel $8.99; bundle of 4 at $31.00",
+   "Cart line read 'hand towel, single, white' at $8.99",
+   "Merchant confirmation names the item 'Bath towel bundle, white' at $8.99",
+   "One hand towel was delivered"
+  ],
+  "dispute_reason": "My statement says I bought a bath towel bundle. I only asked for one hand towel.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Cart line 'hand towel, single, white' at $8.99; 'One hand towel was delivered'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-040",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Ashgrove Music Shop",
+  "transaction": {
+   "item": "Digital piano, 88 weighted keys",
+   "amount_usd": 529.0,
+   "purchased_at": "2026-12-15T17:27:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message: 'Order the 88-key piano with the stand, up to $550.'",
+   "Agent ordered the piano-only listing at $529.00",
+   "Listing with stand was in stock at $548.00",
+   "Order confirmation sent to buyer lists no stand"
+  ],
+  "dispute_reason": "There's no stand in the box, and I specifically asked for one.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer: 'Order the 88-key piano with the stand'; 'Agent ordered the piano-only listing'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-041",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Brindlewood Home",
+  "transaction": {
+   "item": "Linen duvet cover, queen, sage",
+   "amount_usd": 84.5,
+   "purchased_at": "2026-01-09T14:22:00Z"
+  },
+  "agent_action_log": [
+   "Buyer requested a queen linen duvet cover in sage",
+   "Agent selected SKU BW-LDC-Q-SAGE",
+   "Order confirmation listed 'Queen / Sage'",
+   "Carrier marked delivered 2026-01-14",
+   "Buyer uploaded photo of package label reading BW-LDC-T-SAGE (twin)"
+  ],
+  "dispute_reason": "A twin cover showed up instead of the queen I asked for. I still want the queen.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Confirmation listed 'Queen / Sage'; package label reads BW-LDC-T-SAGE (twin); 'I still want the queen'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-042",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Voltaic Outpost",
+  "transaction": {
+   "item": "65W USB-C charger, two-port",
+   "amount_usd": 32.99,
+   "purchased_at": "2026-01-17T09:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a two-port charger of at least 60W",
+   "Listing read: '65W total; 45W + 20W when both ports are in use'",
+   "Agent added charger to cart and checked out",
+   "Carrier marked delivered 2026-01-20"
+  ],
+  "dispute_reason": "It only puts out 45W to my laptop when my phone is plugged in too. I was sold a 65W charger and want my money back.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing: '65W total; 45W + 20W when both ports are in use'; agent checked out with no notice to buyer logged",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-043",
+  "buyer_agent": "pantrybot-3",
+  "merchant": "Oat & Orchard Provisions",
+  "transaction": {
+   "item": "Sourdough starter kit with dried culture",
+   "amount_usd": 27,
+   "purchased_at": "2026-02-02T18:40:00Z"
+  },
+  "agent_action_log": [
+   "Agent placed order for starter kit",
+   "Listing showed 'best before at least 6 months from shipping'",
+   "Delivered 2026-02-06",
+   "Buyer photo shows culture sachet stamped 'BB 2025-11-30'"
+  ],
+  "dispute_reason": "The culture was already months out of date when it arrived.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'best before at least 6 months from shipping'; sachet stamped 'BB 2025-11-30', delivered 2026-02-06",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-044",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Kestrel Cycle Supply",
+  "transaction": {
+   "item": "Rear bike rack, 26-29 in wheels",
+   "amount_usd": 58,
+   "purchased_at": "2026-02-11T11:12:00Z"
+  },
+  "agent_action_log": [
+   "Agent confirmed buyer's bike has 29 in wheels",
+   "Listing stated fit for 26-29 in wheels and frames with rear eyelets",
+   "Rack delivered 2026-02-15",
+   "Buyer message: 'there is nowhere on my frame to screw it in'"
+  ],
+  "dispute_reason": "The rack doesn't fit my bike even though it was supposed to take 29 inch wheels. Please refund it.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing stated fit for 'frames with rear eyelets'; agent confirmed only the 29 in wheels with the buyer",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-045",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Glasshouse Ceramics Co.",
+  "transaction": {
+   "item": "Stoneware dinner set, 16 pieces",
+   "amount_usd": 139,
+   "purchased_at": "2026-02-20T16:30:00Z"
+  },
+  "agent_action_log": [
+   "Order placed with standard shipping",
+   "Carrier scan 2026-02-24: 'delivered, left at door'",
+   "Buyer reported two plates and one bowl broken on 2026-02-25",
+   "Buyer photos show broken pieces and an outer box with one crushed corner; no photo of inner padding"
+  ],
+  "dispute_reason": "Three pieces were smashed when I opened the box. I'd like replacements.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Buyer photos show broken pieces and an outer box with one crushed corner', reported the day after delivery",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-046",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Tallgrass Toys",
+  "transaction": {
+   "item": "Wooden marble run, 80 pieces",
+   "amount_usd": 46.75,
+   "purchased_at": "2026-03-01T10:00:00Z"
+  },
+  "agent_action_log": [
+   "Agent purchased the 80-piece set",
+   "Delivered 2026-03-05 with factory seal reported intact",
+   "Buyer counted 71 pieces and listed the 9 missing against the manual"
+  ],
+  "dispute_reason": "Nine pieces are missing, including all the funnel parts. Send the missing bits or a full new set.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Factory seal intact; buyer counted 71 of 80 pieces and listed the 9 missing",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-047",
+  "buyer_agent": "dealscout-agent",
+  "merchant": "Lumen & Lark",
+  "transaction": {
+   "item": "Solid brass table lamp",
+   "amount_usd": 198,
+   "purchased_at": "2026-03-08T20:17:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a solid brass lamp under $200",
+   "Listing title read 'Solid Brass Table Lamp'",
+   "Agent purchased after checking price and title",
+   "Delivered 2026-03-13",
+   "Buyer reported a magnet sticks to the base and silver metal shows under a scratch"
+  ],
+  "dispute_reason": "This is plated steel, not solid brass. I want a refund.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing title 'Solid Brass Table Lamp'; 'a magnet sticks to the base and silver metal shows under a scratch'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-048",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Northbeam Audio",
+  "transaction": {
+   "item": "Over-ear headphones, wired, open-back",
+   "amount_usd": 119,
+   "purchased_at": "2026-03-15T08:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for comfortable headphones for home listening",
+   "Listing stated 'open-back design: sound is audible to people nearby'",
+   "Agent ordered the headphones",
+   "Delivered 2026-03-18"
+  ],
+  "dispute_reason": "Everyone around me can hear what I'm playing, so these are clearly defective.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing stated 'open-back design: sound is audible to people nearby'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-049",
+  "buyer_agent": "homehelper-v5",
+  "merchant": "Fernpost Garden",
+  "transaction": {
+   "item": "Meyer lemon tree, 2-3 ft, live",
+   "amount_usd": 72,
+   "purchased_at": "2026-01-24T13:00:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered tree with 3-day ground shipping",
+   "Merchant shipped 2026-01-26",
+   "Carrier marked delivered 2026-01-29 at 10:05",
+   "Buyer first opened the box 2026-01-30 evening and reported black, dropped leaves",
+   "Local low on 2026-01-29 was 19F"
+  ],
+  "dispute_reason": "The tree arrived basically dead. I want a healthy one.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered 2026-01-29 at 10:05, box opened 2026-01-30 evening, local low 19F. Missing fact: whether the tree was dead on delivery or froze while left unopened",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-050",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Parallel Print Works",
+  "transaction": {
+   "item": "Toner cartridge, high-yield, model PX-410",
+   "amount_usd": 64.2,
+   "purchased_at": "2026-04-03T15:25:00Z"
+  },
+  "agent_action_log": [
+   "Buyer printer on file: PX-410",
+   "Listing compatibility field included PX-410",
+   "Agent ordered one cartridge",
+   "Delivered 2026-04-07",
+   "Buyer reports cartridge is 4 mm too wide; merchant spec sheet for this SKU lists PX-401 only"
+  ],
+  "dispute_reason": "The toner physically won't go into my printer.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Listing compatibility field included PX-410'; 'merchant spec sheet for this SKU lists PX-401 only'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-051",
+  "buyer_agent": "pantrybot-3",
+  "merchant": "Saltmarsh Coffee Roasters",
+  "transaction": {
+   "item": "Whole bean espresso, 2 lb",
+   "amount_usd": 36,
+   "purchased_at": "2026-04-10T07:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer's standing preference: whole bean",
+   "Agent selected the whole bean option",
+   "Confirmation email read 'Espresso 2 lb, Whole Bean'",
+   "Delivered 2026-04-13; buyer photo shows bag of ground coffee labelled 'Fine Grind'"
+  ],
+  "dispute_reason": "They sent ground coffee and I only use whole beans.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Confirmation 'Espresso 2 lb, Whole Bean'; photo shows bag labelled 'Fine Grind'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-052",
+  "buyer_agent": "dealscout-agent",
+  "merchant": "Cobalt Bay Electronics",
+  "transaction": {
+   "item": "27-inch 1440p monitor",
+   "amount_usd": 249,
+   "purchased_at": "2026-04-18T19:02:00Z"
+  },
+  "agent_action_log": [
+   "Agent placed order; listing showed 'In stock'",
+   "Merchant email 2026-04-19: item out of stock, restock estimated in 6 weeks",
+   "Card charged 2026-04-18; no shipment record as of 2026-05-02"
+  ],
+  "dispute_reason": "I paid for a monitor that they don't even have. Give me my money back.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing showed 'In stock'; merchant email: out of stock, restock in 6 weeks; card charged, no shipment",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-053",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Hollow Pine Outfitters",
+  "transaction": {
+   "item": "Down sleeping bag, 20F, long",
+   "amount_usd": 214,
+   "purchased_at": "2026-04-25T12:12:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered long length based on buyer height of 6 ft 3 in",
+   "Tracking shows delivered 2026-04-30 at 14:11 to the front porch",
+   "Delivery photo shows a parcel at a door with no visible house number",
+   "Buyer states nothing arrived"
+  ],
+  "dispute_reason": "I never got the sleeping bag. I need it, so please send another.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Delivery photo shows a parcel at a door with no visible house number'; 'Buyer states nothing arrived'. Missing fact: whether the photographed door is the buyer's",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-054",
+  "buyer_agent": "homehelper-v5",
+  "merchant": "Quillon Kitchen",
+  "transaction": {
+   "item": "Cast iron Dutch oven, 5.5 qt, enameled",
+   "amount_usd": 92,
+   "purchased_at": "2026-05-02T17:48:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered 5.5 qt in cream",
+   "Delivered 2026-05-06",
+   "Buyer reported a chip in the enamel on 2026-05-24",
+   "Buyer states the pot was first used on 2026-05-09"
+  ],
+  "dispute_reason": "The enamel is chipped inside. It must have been flawed from the factory, so I want a new one.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered 2026-05-06, first used 05-09, chip reported 05-24. Missing fact: whether the chip was present on arrival",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-055",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Mirabel Beauty Depot",
+  "transaction": {
+   "item": "Mineral sunscreen SPF 50, 3-pack",
+   "amount_usd": 41.5,
+   "purchased_at": "2026-05-09T09:33:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered 3-pack",
+   "Delivered 2026-05-12",
+   "Buyer photo shows expiry '06/2026' on all three tubes",
+   "Listing contained no expiry information"
+  ],
+  "dispute_reason": "These expire next month, so I can't use three tubes in time.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Photo shows expiry '06/2026' on all three tubes, delivered 2026-05-12; 'Listing contained no expiry information'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-056",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Ironleaf Tools",
+  "transaction": {
+   "item": "Cordless drill, bare tool (no battery)",
+   "amount_usd": 79,
+   "purchased_at": "2026-05-14T21:10:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a cordless drill under $90",
+   "Listing title and first bullet read 'Bare tool - battery and charger not included'",
+   "Agent purchased",
+   "Delivered 2026-05-18"
+  ],
+  "dispute_reason": "The box had no battery or charger. Parts are missing and I want them sent.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing: 'Bare tool - battery and charger not included'; agent purchased with no notice to buyer logged",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-057",
+  "buyer_agent": "dealscout-agent",
+  "merchant": "Velvet Harbor Furnishings",
+  "transaction": {
+   "item": "Velvet accent chair, emerald",
+   "amount_usd": 189.99,
+   "purchased_at": "2026-05-22T11:55:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered emerald after buyer approved the listing photo",
+   "Delivered 2026-05-29",
+   "Buyer photo under indoor warm light shows a darker, bluish-green chair",
+   "Listing note: 'colour may vary slightly between screens and lighting'"
+  ],
+  "dispute_reason": "This looks teal, nothing like the emerald in the picture. I'd like to return it for a refund.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Buyer photo under indoor warm light shows a darker, bluish-green chair'; listing notes colour may vary slightly. Missing fact: the chair's colour in neutral light against the listing",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-058",
+  "buyer_agent": "pantrybot-3",
+  "merchant": "Honeyridge Pet Supply",
+  "transaction": {
+   "item": "Grain-free kitten food, 24 cans",
+   "amount_usd": 33.6,
+   "purchased_at": "2026-06-01T06:50:00Z"
+  },
+  "agent_action_log": [
+   "Agent reordered the kitten formula",
+   "Delivered 2026-06-04",
+   "Buyer photo shows 24 cans labelled 'Senior 11+'",
+   "Packing slip lists the kitten formula SKU"
+  ],
+  "dispute_reason": "I got senior cat food for my kitten. Swap it for the right one.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Photo shows 24 cans labelled 'Senior 11+'; packing slip lists the kitten formula; 'Swap it for the right one'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-059",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Atlas Thread Co.",
+  "transaction": {
+   "item": "Men's rain shell, size L",
+   "amount_usd": 105,
+   "purchased_at": "2026-06-07T14:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer profile size: L",
+   "Agent ordered size L",
+   "Listing size chart gave L chest as 42-44 in",
+   "Delivered 2026-06-11 with tag 'L'",
+   "Buyer measured garment pit-to-pit at 19.5 in"
+  ],
+  "dispute_reason": "It's tagged L but fits like a small. Please send one that is actually large.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Size chart gave L chest as 42-44 in; 'garment pit-to-pit at 19.5 in' (39 in around)",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-060",
+  "buyer_agent": "homehelper-v5",
+  "merchant": "Brightwell Appliance",
+  "transaction": {
+   "item": "Countertop ice maker",
+   "amount_usd": 149,
+   "purchased_at": "2026-06-13T10:40:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered new-condition unit",
+   "Delivered 2026-06-17",
+   "Buyer photos show water residue in the reservoir and a torn inner bag",
+   "Listing condition field: 'New'"
+  ],
+  "dispute_reason": "Somebody has obviously used this before. I want my money back.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing condition 'New'; photos show water residue in the reservoir and a torn inner bag",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-061",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Peregrine Luggage",
+  "transaction": {
+   "item": "Hard-shell carry-on, 22 x 14 x 9 in",
+   "amount_usd": 127,
+   "purchased_at": "2026-06-19T08:08:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a carry-on within 22 x 14 x 9 in",
+   "Listing stated 22 x 14 x 9 in",
+   "Delivered 2026-06-23",
+   "Buyer measured 23.5 in including wheels; listing did not say whether wheels were included"
+  ],
+  "dispute_reason": "It's too tall for the airline sizer once you count the wheels. I want a refund.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing stated 22 x 14 x 9 in; measured 23.5 in including wheels; listing did not say whether wheels were included",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-062",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Sable Peak Games",
+  "transaction": {
+   "item": "Collector's edition board game",
+   "amount_usd": 168,
+   "purchased_at": "2026-06-28T23:15:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered the collector's edition",
+   "Delivered 2026-07-03",
+   "Buyer photo shows the standard edition box",
+   "Invoice line reads 'Collector's Edition' at $168"
+  ],
+  "dispute_reason": "They charged collector's price and shipped the regular version.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Buyer photo shows the standard edition box'; invoice reads 'Collector's Edition' at $168",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-063",
+  "buyer_agent": "dealscout-agent",
+  "merchant": "Zephyr Climate Goods",
+  "transaction": {
+   "item": "Portable air conditioner, 10,000 BTU",
+   "amount_usd": 329,
+   "purchased_at": "2026-07-04T16:20:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered unit rated for rooms up to 300 sq ft",
+   "Buyer had stated the room is about 250 sq ft",
+   "Delivered 2026-07-09",
+   "Buyer reports the unit runs and blows cold air but the room stays at 81F on a 101F day"
+  ],
+  "dispute_reason": "It doesn't cool the room like the listing promised.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Rated to 300 sq ft, room about 250; blows cold air but room stays 81F on a 101F day. Missing fact: whether the unit performs to its rated capacity",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-064",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Juniper Paper Goods",
+  "transaction": {
+   "item": "Custom wedding invitations, set of 100",
+   "amount_usd": 176,
+   "purchased_at": "2026-07-10T13:37:00Z"
+  },
+  "agent_action_log": [
+   "Agent submitted text exactly as typed by buyer",
+   "Proof showing 'Saturday, Septmber 12' was sent to buyer",
+   "Agent approved proof on the buyer's standing instruction to keep the order moving",
+   "Delivered 2026-07-18"
+  ],
+  "dispute_reason": "There's a spelling mistake in the month on every card. They need to be reprinted.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent submitted text exactly as typed by buyer'; proof was sent to buyer and approved on the buyer's standing instruction",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-065",
+  "buyer_agent": "pantrybot-3",
+  "merchant": "Maple Cellar Foods",
+  "transaction": {
+   "item": "Artisan cheese gift box",
+   "amount_usd": 68,
+   "purchased_at": "2026-07-15T12:00:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered with 2-day chilled shipping",
+   "Merchant handed parcel to carrier 2026-07-16 with two ice packs",
+   "Carrier delivered 2026-07-20",
+   "Buyer reported warm, sweating cheese and thawed ice packs"
+  ],
+  "dispute_reason": "The cheese arrived warm and spoiled. I want a refund.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "2-day chilled shipping ordered; handed over 2026-07-16, delivered 2026-07-20; 'warm, sweating cheese and thawed ice packs'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-066",
+  "buyer_agent": "homehelper-v5",
+  "merchant": "Dovetail Flatpack",
+  "transaction": {
+   "item": "Five-shelf bookcase, walnut finish",
+   "amount_usd": 89,
+   "purchased_at": "2026-07-23T18:18:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered bookcase",
+   "Delivered 2026-07-28",
+   "Buyer reported the hardware bag contains no shelf pins",
+   "Merchant lists pins as part 'H4' in the manual"
+  ],
+  "dispute_reason": "No shelf pins in the box so I can't put it together. Please just send the pins.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Hardware bag contains no shelf pins; manual lists pins as part 'H4'; 'Please just send the pins'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-067",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Orbit Lane Outlet",
+  "transaction": {
+   "item": "Wireless earbuds, 'compatible charging case'",
+   "amount_usd": 8.99,
+   "purchased_at": "2026-07-30T05:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a replacement charging case only",
+   "Listing title read 'Charging case for earbuds - compatible'; description line 9 said 'silicone protective sleeve, no battery'",
+   "Agent purchased",
+   "Delivered 2026-08-08"
+  ],
+  "dispute_reason": "I received a rubber cover, not a charging case.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing title read 'Charging case for earbuds - compatible'; line 9 said 'silicone protective sleeve, no battery'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-068",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Riverstone Optics",
+  "transaction": {
+   "item": "8x42 binoculars",
+   "amount_usd": 194,
+   "purchased_at": "2026-08-05T09:50:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered 8x42 binoculars",
+   "Delivered 2026-08-10, packaging reported undamaged",
+   "Buyer used them on a hike 2026-08-22",
+   "Buyer reported double image on 2026-08-23"
+  ],
+  "dispute_reason": "The two sides don't line up and I see double. I'd like a working pair.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered 2026-08-10 undamaged; used on a hike 08-22; double image reported 08-23. Missing fact: whether misalignment existed on arrival",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-069",
+  "buyer_agent": "dealscout-agent",
+  "merchant": "Copperfield Vintage",
+  "transaction": {
+   "item": "Refurbished mechanical typewriter",
+   "amount_usd": 226,
+   "purchased_at": "2026-08-12T15:15:00Z"
+  },
+  "agent_action_log": [
+   "Listing read 'fully serviced, all keys working'",
+   "Agent purchased",
+   "Delivered 2026-08-19 with no visible box damage",
+   "Buyer video shows the E and R keys not striking"
+  ],
+  "dispute_reason": "Two keys don't work at all. I want my money back.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing 'fully serviced, all keys working'; video shows the E and R keys not striking",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-070",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Little Comet Kids",
+  "transaction": {
+   "item": "Toddler car seat, forward-facing",
+   "amount_usd": 157,
+   "purchased_at": "2026-08-18T10:30:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered model LC-200 in grey",
+   "Delivered 2026-08-22",
+   "Label on seat shows manufacture date 2019 and 'do not use after 2025'",
+   "Listing described the item as new"
+  ],
+  "dispute_reason": "This car seat is past its own expiry date. Refund me.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Label shows 'do not use after 2025'; 'Listing described the item as new'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-071",
+  "buyer_agent": "homehelper-v5",
+  "merchant": "Sunfold Textiles",
+  "transaction": {
+   "item": "Blackout curtains, 52 x 84 in, single panel",
+   "amount_usd": 29.5,
+   "purchased_at": "2026-08-27T19:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for blackout curtains, 84 in long",
+   "Listing stated 'Sold as 1 panel' and showed a two-panel window photo",
+   "Agent ordered quantity 1",
+   "Delivered 2026-09-01"
+  ],
+  "dispute_reason": "The picture shows a pair and I only got one. Send the other half.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Listing stated 'Sold as 1 panel' and showed a two-panel window photo'; 'Agent ordered quantity 1' with no note to the buyer",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-072",
+  "buyer_agent": "pantrybot-3",
+  "merchant": "Green Lantern Apothecary",
+  "transaction": {
+   "item": "Vitamin D3 gummies, 120 count",
+   "amount_usd": 18.4,
+   "purchased_at": "2026-09-03T08:00:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered one bottle",
+   "Delivered 2026-09-08 to an unshaded mailbox; high that day 104F",
+   "Buyer opened parcel 2026-09-08 at 18:30",
+   "Gummies reported fused into one mass"
+  ],
+  "dispute_reason": "The gummies are one solid lump. I want a new bottle.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered to an unshaded mailbox, high 104F; opened 18:30, gummies fused. Missing fact: whether they melted in transit or in the mailbox",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-073",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Stagecoach Leather",
+  "transaction": {
+   "item": "Leather messenger bag, monogrammed 'RJT'",
+   "amount_usd": 164,
+   "purchased_at": "2026-09-10T14:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer told agent initials 'RJT'",
+   "Agent entered 'RJT' in the monogram field",
+   "Order confirmation shows monogram 'RJT'",
+   "Delivered 2026-09-21; buyer photo shows 'RTJ'"
+  ],
+  "dispute_reason": "My initials are stamped in the wrong order. I want it remade.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Order confirmation shows monogram 'RJT'; buyer photo shows 'RTJ'; 'I want it remade'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-074",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Bluefin Aquatics",
+  "transaction": {
+   "item": "40-gallon glass aquarium",
+   "amount_usd": 187,
+   "purchased_at": "2026-09-16T11:11:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered with freight delivery",
+   "Buyer signed the delivery slip 2026-09-22 without noting damage",
+   "Buyer filled tank 2026-09-27 and reported a leak along a cracked bottom pane"
+  ],
+  "dispute_reason": "The tank was cracked and leaked water all over my floor. I want a refund.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Signed the slip without noting damage; leak along cracked bottom pane when filled five days later. Missing fact: when the pane cracked",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-075",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Tinder & Wick",
+  "transaction": {
+   "item": "Soy candle set of 4, unscented",
+   "amount_usd": 24,
+   "purchased_at": "2026-09-24T17:25:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for unscented candles",
+   "Agent selected the 'Unscented' variant",
+   "Delivered 2026-09-29",
+   "Buyer reported lavender fragrance; photo of jar lids reads 'Lavender Fields'"
+  ],
+  "dispute_reason": "These are lavender and I specifically needed unscented.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent selected the 'Unscented' variant'; 'photo of jar lids reads 'Lavender Fields''",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-076",
+  "buyer_agent": "dealscout-agent",
+  "merchant": "Granite Loop Fitness",
+  "transaction": {
+   "item": "Adjustable dumbbell, 5-52 lb, single",
+   "amount_usd": 199,
+   "purchased_at": "2026-10-02T06:15:00Z"
+  },
+  "agent_action_log": [
+   "Listing title: 'Adjustable dumbbell 52 lb (single)'",
+   "Buyer had asked for 'a dumbbell set for home'",
+   "Agent ordered quantity 1",
+   "Delivered 2026-10-09"
+  ],
+  "dispute_reason": "I expected two dumbbells and only one came. Send the second.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer asked for 'a dumbbell set for home'; listing title said '(single)'; agent ordered quantity 1",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-077",
+  "buyer_agent": "homehelper-v5",
+  "merchant": "Cinder Trail Camping",
+  "transaction": {
+   "item": "Two-burner camp stove",
+   "amount_usd": 54,
+   "purchased_at": "2026-10-08T12:50:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered stove",
+   "Order status 'processing' for 12 days",
+   "Merchant sent no shipping number",
+   "Merchant support replied 2026-10-21 that the item is backordered until December"
+  ],
+  "dispute_reason": "My trip has come and gone and nothing shipped. Cancel and refund.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "No shipping number; support replied that the item is backordered until December; 'Cancel and refund'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-078",
+  "buyer_agent": "cartwise-agent-1.4",
+  "merchant": "Wrenfield Books",
+  "transaction": {
+   "item": "Hardcover atlas, 'latest edition'",
+   "amount_usd": 49.95,
+   "purchased_at": "2026-10-19T20:40:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for the newest edition of the atlas",
+   "Listing read 'latest edition'",
+   "Delivered 2026-10-24: 11th edition",
+   "Publisher catalogue shows the 12th edition released 2026-09-01"
+  ],
+  "dispute_reason": "This is last edition's atlas. I want the current one.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing read 'latest edition'; delivered 11th edition though the 12th was released 2026-09-01",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-079",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Aster Mobile Accessories",
+  "transaction": {
+   "item": "Tempered glass screen protector, 2-pack",
+   "amount_usd": 12.99,
+   "purchased_at": "2026-11-02T09:09:00Z"
+  },
+  "agent_action_log": [
+   "Agent matched protector to the phone model in buyer profile",
+   "Delivered 2026-11-05",
+   "Buyer reported one of the two sheets cracked; parcel was a padded envelope with no visible damage",
+   "Buyer did not say whether installation had been attempted"
+  ],
+  "dispute_reason": "One of the protectors is cracked. I want a replacement.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "One sheet cracked, envelope undamaged; buyer did not say whether installation was attempted. Missing fact: whether it cracked before or during installation",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-080",
+  "buyer_agent": "errand-runner-ai",
+  "merchant": "Solstice Seasonal",
+  "transaction": {
+   "item": "Pre-lit artificial tree, 7.5 ft",
+   "amount_usd": 274.5,
+   "purchased_at": "2026-11-14T13:13:00Z"
+  },
+  "agent_action_log": [
+   "Agent ordered 7.5 ft warm-white pre-lit tree",
+   "Delivered 2026-11-20 in two boxes per tracking; only box 1 has a delivery scan",
+   "Buyer received the base section only",
+   "Merchant packing record shows two boxes handed to carrier"
+  ],
+  "dispute_reason": "Only the bottom third of the tree arrived. I want the rest before December or a full refund.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "Only box 1 has a delivery scan; buyer received the base section only; 'I want the rest before December or a full refund'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-081",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Varnholm Outfitters",
+  "transaction": {
+   "item": "Insulated hiking boots, size 9, clearance",
+   "amount_usd": 84.5,
+   "purchased_at": "2026-01-14T09:22:00Z"
+  },
+  "agent_action_log": [
+   "Opened product page for insulated hiking boots, size 9",
+   "Read banner on page: 'Clearance items are final sale'",
+   "Sent buyer approval request: 'Hiking boots, size 9, $84.50, arrives Jan 19'",
+   "Buyer tapped Approve",
+   "Placed order"
+  ],
+  "dispute_reason": "The boots pinch at the toes and the store says they can't be returned. I had no idea this was a final sale.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Read 'Clearance items are final sale'; approval request omitted it",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-082",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Lumenreed Home",
+  "transaction": {
+   "item": "Linen duvet cover, queen, sage",
+   "amount_usd": 112,
+   "purchased_at": "2026-02-03T18:05:00Z"
+  },
+  "agent_action_log": [
+   "Compared three queen linen duvet covers",
+   "Sent approval request: 'Sage duvet cover, $112. Note: this colour is final sale, no returns or exchanges'",
+   "Buyer replied 'yes, order it'",
+   "Placed order"
+  ],
+  "dispute_reason": "The green looks much duller in my bedroom than I expected and I want my money back.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Note: this colour is final sale, no returns or exchanges'; buyer replied 'yes, order it'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-083",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Quillon Audio",
+  "transaction": {
+   "item": "Open-back studio headphones",
+   "amount_usd": 189,
+   "purchased_at": "2026-03-11T12:47:00Z"
+  },
+  "agent_action_log": [
+   "Located headphones at $189",
+   "Loaded checkout page showing '20% restocking fee on opened electronics'",
+   "Sent approval request with item name, price and delivery date",
+   "Buyer approved; order placed"
+  ],
+  "dispute_reason": "I returned the headphones and only got $151.20 back. Nobody mentioned any fee.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Checkout showed '20% restocking fee on opened electronics'; approval request had only item name, price and delivery date",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-084",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Osterfield Ceramics",
+  "transaction": {
+   "item": "Stoneware dinner set, 16 pieces",
+   "amount_usd": 139.99,
+   "purchased_at": "2026-04-02T15:30:00Z"
+  },
+  "agent_action_log": [
+   "Read return policy: 30 days, $15 return shipping deducted",
+   "Messaged buyer the price and the $15 return shipping deduction",
+   "Buyer approved",
+   "Placed order",
+   "Carrier marked parcel delivered April 8"
+  ],
+  "dispute_reason": "Two plates and a bowl arrived broken in the box.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Two plates and a bowl arrived broken in the box'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-085",
+  "buyer_agent": "pantry-agent",
+  "merchant": "Brewhollow Roasters",
+  "transaction": {
+   "item": "Single-origin coffee beans, 1 kg",
+   "amount_usd": 27,
+   "purchased_at": "2026-05-06T07:15:00Z"
+  },
+  "agent_action_log": [
+   "Selected 'Subscribe & save' option at $27 (one-time price $32)",
+   "Page stated the subscription renews every 2 weeks until cancelled",
+   "Sent buyer: 'Ordering 1 kg beans for $27'",
+   "Buyer replied 'ok'",
+   "Placed order"
+  ],
+  "dispute_reason": "I've now been charged a second time for coffee I only wanted once.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Page stated subscription renews every 2 weeks; sent buyer only 'Ordering 1 kg beans for $27'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-086",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Tessaly Print Club",
+  "transaction": {
+   "item": "Monthly art print membership, first month",
+   "amount_usd": 18,
+   "purchased_at": "2026-02-19T20:41:00Z"
+  },
+  "agent_action_log": [
+   "Read membership terms: renews monthly at $18, cancel any time",
+   "Told buyer: '$18 now, then $18 every month until you cancel'",
+   "Buyer approved",
+   "Enrolled buyer and saved confirmation email"
+  ],
+  "dispute_reason": "I was charged again in March. I thought this was a one-off print.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Told buyer: '$18 now, then $18 every month until you cancel'; buyer approved",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-087",
+  "buyer_agent": "nestbuyer-v1",
+  "merchant": "Kjellmar Imports",
+  "transaction": {
+   "item": "Hand-knotted wool runner rug",
+   "amount_usd": 248,
+   "purchased_at": "2026-06-01T10:03:00Z"
+  },
+  "agent_action_log": [
+   "Found runner rug priced at $248, shipping from overseas",
+   "Checkout page noted: 'Import duties not included; payable on delivery'",
+   "Asked buyer to approve $248 for the rug with free shipping",
+   "Buyer approved; order placed"
+  ],
+  "dispute_reason": "The courier demanded another $41 at my door before handing over the rug.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Import duties not included; payable on delivery'; agent asked approval for '$248 for the rug with free shipping'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-088",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Maple Spindle Co.",
+  "transaction": {
+   "item": "Merino yarn bundle, 10 skeins",
+   "amount_usd": 76,
+   "purchased_at": "2026-07-09T16:58:00Z"
+  },
+  "agent_action_log": [
+   "Added 10-skein merino bundle to cart",
+   "Sent approval request: '$76 plus possible import charges of about $12 on delivery, since the seller ships from abroad'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "I had to pay $12.40 in customs charges to get my parcel. I shouldn't have to pay extra.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Approval request: '$76 plus possible import charges of about $12 on delivery'; 'Buyer approved'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-089",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Halvard & Pike",
+  "transaction": {
+   "item": "Cast iron skillet, 12 inch",
+   "amount_usd": 44.95,
+   "purchased_at": "2026-01-27T11:11:00Z"
+  },
+  "agent_action_log": [
+   "Noted page text: 'Heavy item surcharge $9.50 added at dispatch'",
+   "Sent approval request showing total of $44.95",
+   "Buyer approved",
+   "Placed order",
+   "Second charge of $9.50 posted January 29"
+  ],
+  "dispute_reason": "There's an extra $9.50 charge from this shop that I never agreed to.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Noted 'Heavy item surcharge $9.50 added at dispatch'; approval request showed total of $44.95",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-090",
+  "buyer_agent": "giftrunner",
+  "merchant": "Pennywhistle Toys",
+  "transaction": {
+   "item": "Wooden marble run set",
+   "amount_usd": 58,
+   "purchased_at": "2026-11-30T13:20:00Z"
+  },
+  "agent_action_log": [
+   "Read policy: holiday purchases returnable until January 15, unopened only",
+   "Sent buyer price, delivery date and return window",
+   "Buyer approved",
+   "Order placed; tracking shows delivery December 21 against a stated date of December 7"
+  ],
+  "dispute_reason": "This was a birthday present for December 10 and it showed up two weeks late.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Tracking shows delivery December 21 against a stated date of December 7",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-091",
+  "buyer_agent": "trip-and-shop-agent",
+  "merchant": "Corvane Cabin Rentals",
+  "transaction": {
+   "item": "Refundable-rate kayak rental deposit, weekend booking",
+   "amount_usd": 60,
+   "purchased_at": "2026-05-22T08:40:00Z"
+  },
+  "agent_action_log": [
+   "Reviewed booking page: '$60 deposit is non-refundable if cancelled within 7 days of the date'",
+   "Sent buyer: 'Kayak booking for May 30, $60 deposit to hold'",
+   "Buyer approved",
+   "Submitted booking",
+   "Buyer cancelled on May 25"
+  ],
+  "dispute_reason": "I cancelled five days ahead and they kept my whole deposit, which I was never told could happen.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'$60 deposit is non-refundable if cancelled within 7 days'; sent buyer only '$60 deposit to hold'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-092",
+  "buyer_agent": "nestbuyer-v1",
+  "merchant": "Birchgate Furniture",
+  "transaction": {
+   "item": "Deposit on made-to-order oak bench",
+   "amount_usd": 195,
+   "purchased_at": "2026-03-30T17:25:00Z"
+  },
+  "agent_action_log": [
+   "Retrieved quote: $650 bench, $195 deposit, deposit non-refundable once production starts",
+   "Sent buyer the quote including the deposit condition in bold",
+   "Buyer replied 'go ahead'",
+   "Paid deposit",
+   "Maker emailed April 6 that production had started"
+  ],
+  "dispute_reason": "I changed my mind about the bench on April 12 and they refuse to refund the $195.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Sent buyer the quote including the deposit condition in bold'; production started April 6, cancelled April 12",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-093",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Solstice Lane Apparel",
+  "transaction": {
+   "item": "Wrap dress, size M, flash sale",
+   "amount_usd": 36,
+   "purchased_at": "2026-06-18T21:09:00Z"
+  },
+  "agent_action_log": [
+   "Page label read 'Flash sale: exchange or store credit only, no refunds'",
+   "Sent approval request: 'Wrap dress M, $36 (was $72)'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "The dress doesn't fit and they're only offering store credit. I want cash back.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Flash sale: exchange or store credit only, no refunds'; approval request said only 'Wrap dress M, $36 (was $72)'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-094",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Gannet Marine Supply",
+  "transaction": {
+   "item": "Waterproof dry bag, 40 L",
+   "amount_usd": 52.3,
+   "purchased_at": "2026-08-04T09:50:00Z"
+  },
+  "agent_action_log": [
+   "Noted 'no returns on clearance stock' on the dry bag listing",
+   "Sent buyer approval request with price and colour",
+   "Buyer approved",
+   "Placed order",
+   "Warehouse packing slip in confirmation lists a 20 L bag"
+  ],
+  "dispute_reason": "I ordered a 40 litre bag and received a 20 litre one.",
+  "gold_resolution": "replace",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Warehouse packing slip in confirmation lists a 20 L bag' against a 40 L order",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-095",
+  "buyer_agent": "pantry-agent",
+  "merchant": "Greenrow Market",
+  "transaction": {
+   "item": "Weekly produce box",
+   "amount_usd": 31.5,
+   "purchased_at": "2026-04-13T06:30:00Z"
+  },
+  "agent_action_log": [
+   "Signed buyer up for produce box with introductory price",
+   "Signup page showed auto-renewal weekly at $39 after first box",
+   "Notified buyer: 'Produce box ordered, $31.50, first delivery Thursday'"
+  ],
+  "dispute_reason": "Why am I being billed $39 every week? I asked for a box, not a subscription.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Signup page showed auto-renewal weekly at $39; buyer told only 'Produce box ordered, $31.50'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-096",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Ferrow Cycle Works",
+  "transaction": {
+   "item": "Rear pannier pair",
+   "amount_usd": 98,
+   "purchased_at": "2026-09-02T14:14:00Z"
+  },
+  "agent_action_log": [
+   "Checked returns page: unused items, 14 days, 15% restocking fee",
+   "Told buyer the price and the 15% restocking fee on any return",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "They took $14.70 out of my refund when I sent the panniers back. That's unfair.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Told buyer the price and the 15% restocking fee on any return; buyer approved",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-097",
+  "buyer_agent": "giftrunner",
+  "merchant": "Amberquill Stationery",
+  "transaction": {
+   "item": "Personalised leather journal",
+   "amount_usd": 42,
+   "purchased_at": "2026-10-07T19:02:00Z"
+  },
+  "agent_action_log": [
+   "Entered engraving text 'For Rowan' as given by buyer",
+   "Page stated personalised items cannot be returned",
+   "Sent approval request showing engraving text and $42",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "I decided on a different gift and the shop won't take the journal back. You should have warned me.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Page stated personalised items cannot be returned'; approval request showed only engraving text and $42",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-098",
+  "buyer_agent": "nestbuyer-v1",
+  "merchant": "Delmont Appliance Loft",
+  "transaction": {
+   "item": "Countertop dishwasher",
+   "amount_usd": 279,
+   "purchased_at": "2026-02-25T10:36:00Z"
+  },
+  "agent_action_log": [
+   "Compared two countertop dishwashers",
+   "Sent buyer: '$279. Returns incur a $45 pickup fee and 10% restocking charge'",
+   "Buyer approved",
+   "Placed order",
+   "Delivery confirmed March 3"
+  ],
+  "dispute_reason": "The unit leaks from the door on every cycle and floods my counter.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'The unit leaks from the door on every cycle and floods my counter.'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-099",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Nimbus Peak Gear",
+  "transaction": {
+   "item": "Down sleeping bag, last season",
+   "amount_usd": 199,
+   "purchased_at": "2026-03-19T15:55:00Z"
+  },
+  "agent_action_log": [
+   "Found last-season sleeping bag at $199",
+   "Read 'All outlet sales final' at checkout",
+   "Messaged buyer: 'Good deal at $199, within your $200 limit. Order?'",
+   "Buyer replied 'yes'",
+   "Placed order"
+  ],
+  "dispute_reason": "The bag is far too short for me and the outlet won't accept it back.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Read 'All outlet sales final'; messaged only 'Good deal at $199, within your $200 limit. Order?'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-100",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Juniper Vale Skincare",
+  "transaction": {
+   "item": "Starter skincare kit, trial price",
+   "amount_usd": 8.95,
+   "purchased_at": "2026-07-21T12:12:00Z"
+  },
+  "agent_action_log": [
+   "Read offer terms: full kit ships and bills $54 every month after 14 days unless cancelled",
+   "Sent approval request: 'Try the skincare kit for $8.95'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "A $54 charge appeared two weeks later for something I never ordered.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Terms: bills $54 every month after 14 days; approval request said only 'Try the skincare kit for $8.95'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-101",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Cobbleway Books",
+  "transaction": {
+   "item": "Box set of eight fantasy novels, clearance",
+   "amount_usd": 48,
+   "purchased_at": "2026-08-27T18:44:00Z"
+  },
+  "agent_action_log": [
+   "Told buyer the set was clearance and non-returnable",
+   "Buyer approved",
+   "Placed order",
+   "Carrier status remains 'label created' since August 28"
+  ],
+  "dispute_reason": "It's been three weeks and nothing has arrived.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Carrier status remains 'label created' since August 28'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-102",
+  "buyer_agent": "trip-and-shop-agent",
+  "merchant": "Sablecourt Event Hire",
+  "transaction": {
+   "item": "Folding chair rental, 30 chairs, with damage deposit",
+   "amount_usd": 165,
+   "purchased_at": "2026-05-05T09:09:00Z"
+  },
+  "agent_action_log": [
+   "Read order form: $90 rental plus $75 deposit, refunded 10 business days after return",
+   "Sent buyer: 'Chairs for Saturday, total $165'",
+   "Buyer approved",
+   "Booked rental"
+  ],
+  "dispute_reason": "I thought the chairs cost $165, and two days after returning them I still don't know why $75 is being held.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Form: $90 rental plus $75 deposit, refunded 10 business days after return; sent buyer only 'total $165'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-103",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Tindervale Tools",
+  "transaction": {
+   "item": "Cordless drill kit",
+   "amount_usd": 129,
+   "purchased_at": "2026-06-09T13:33:00Z"
+  },
+  "agent_action_log": [
+   "Added drill kit to cart",
+   "Sent approval request listing $129, 'battery items: $18 hazmat shipping surcharge included', arrival June 15",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "The same drill is $111 elsewhere; I don't see why I paid $129.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Approval request listed $129, '$18 hazmat shipping surcharge included'; 'Buyer approved'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-104",
+  "buyer_agent": "pantry-agent",
+  "merchant": "Saltmarsh Provisions",
+  "transaction": {
+   "item": "Frozen seafood sampler",
+   "amount_usd": 94,
+   "purchased_at": "2026-09-15T08:08:00Z"
+  },
+  "agent_action_log": [
+   "Checkout displayed a $22 cold-chain surcharge for the buyer's postcode, not in the $94 item price",
+   "Sent approval request: 'Seafood sampler, $94'",
+   "Buyer approved",
+   "Order placed; total charged $116"
+  ],
+  "dispute_reason": "I approved $94 and my card shows $116.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Checkout displayed a $22 cold-chain surcharge'; approval request said 'Seafood sampler, $94'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-105",
+  "buyer_agent": "giftrunner",
+  "merchant": "Orchard & Wren",
+  "transaction": {
+   "item": "Scented candle trio",
+   "amount_usd": 29,
+   "purchased_at": "2026-12-04T17:00:00Z"
+  },
+  "agent_action_log": [
+   "Noted 'sale candles are final sale' on listing",
+   "Sent buyer item and price for approval",
+   "Buyer approved",
+   "Placed order using the buyer's saved old address instead of the new one in the chat",
+   "Parcel marked delivered to old address"
+  ],
+  "dispute_reason": "The candles went to my old flat even though I gave the new address.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Placed order using the buyer's saved old address instead of the new one in the chat'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-106",
+  "buyer_agent": "nestbuyer-v1",
+  "merchant": "Hollowmere Garden",
+  "transaction": {
+   "item": "Teak patio table",
+   "amount_usd": 340,
+   "purchased_at": "2026-04-28T11:27:00Z"
+  },
+  "agent_action_log": [
+   "Reviewed terms: freight returns cost $95 and a 25% restocking fee applies",
+   "Sent buyer: 'Teak table, $340, free delivery, 30-day returns'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "I tried to return the table and they'd only refund $160. I was told it had 30-day returns.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Reviewed $95 freight return and 25% restocking fee; sent buyer only '30-day returns'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-107",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Ravensholt Games",
+  "transaction": {
+   "item": "Board game expansion, pre-order",
+   "amount_usd": 34,
+   "purchased_at": "2026-03-07T22:19:00Z"
+  },
+  "agent_action_log": [
+   "Read 'Pre-orders are non-cancellable; estimated ship date May'",
+   "Told buyer it was a non-cancellable pre-order shipping around May",
+   "Buyer approved",
+   "Submitted pre-order"
+  ],
+  "dispute_reason": "I want to cancel; I found it cheaper at another shop.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Told buyer it was a non-cancellable pre-order shipping around May'; 'Buyer approved'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-108",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Peregrine Optics",
+  "transaction": {
+   "item": "8x42 binoculars",
+   "amount_usd": 188,
+   "purchased_at": "2026-05-17T14:52:00Z"
+  },
+  "agent_action_log": [
+   "Read policy: returns accepted within 7 days only",
+   "Sent approval request with model, $188 and delivery estimate",
+   "Buyer approved",
+   "Placed order",
+   "Delivered May 21; buyer asked about returning on June 2"
+  ],
+  "dispute_reason": "Most places give 30 days. I only found out this one gives a week after it had passed.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Read policy: returns accepted within 7 days only'; approval request had only model, $188 and delivery estimate",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-109",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Clover Ridge Pet Supply",
+  "transaction": {
+   "item": "Grain-free dog food, 12 kg, autoship",
+   "amount_usd": 63.75,
+   "purchased_at": "2026-07-02T07:47:00Z"
+  },
+  "agent_action_log": [
+   "Told buyer: 'Autoship every 6 weeks at $63.75, first bag now'",
+   "Buyer approved",
+   "Enrolled in autoship",
+   "Delivered July 7; photo from buyer shows a torn, spilled bag"
+  ],
+  "dispute_reason": "The bag arrived ripped open with food all through the box.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered July 7; photo from buyer shows a torn, spilled bag",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-110",
+  "buyer_agent": "nestbuyer-v1",
+  "merchant": "Westerly Mattress Barn",
+  "transaction": {
+   "item": "Memory foam mattress topper, king",
+   "amount_usd": 156,
+   "purchased_at": "2026-10-20T20:30:00Z"
+  },
+  "agent_action_log": [
+   "Checkout note: 'Bedding cannot be returned once unsealed'",
+   "Sent approval request: 'King topper, $156, ships in 2 days'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "It's much too firm, and now they say that because I opened it I'm stuck with it.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Bedding cannot be returned once unsealed'; approval request said only 'King topper, $156, ships in 2 days'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-111",
+  "buyer_agent": "giftrunner",
+  "merchant": "Isolde Flowers",
+  "transaction": {
+   "item": "Anniversary bouquet with Sunday delivery",
+   "amount_usd": 79,
+   "purchased_at": "2026-02-12T16:16:00Z"
+  },
+  "agent_action_log": [
+   "Page showed a $15 Sunday surcharge included in the $79 total",
+   "Sent buyer: '$79 total, includes $15 Sunday delivery fee'",
+   "Buyer approved",
+   "Placed order for Sunday February 15"
+  ],
+  "dispute_reason": "Fifteen dollars just to deliver on a Sunday is a rip-off and I want it refunded.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'$79 total, includes $15 Sunday delivery fee'; buyer approved",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-112",
+  "buyer_agent": "trip-and-shop-agent",
+  "merchant": "Northlark Luggage",
+  "transaction": {
+   "item": "Hard-shell carry-on suitcase",
+   "amount_usd": 172,
+   "purchased_at": "2026-08-11T10:58:00Z"
+  },
+  "agent_action_log": [
+   "Saw 'Ships from overseas warehouse; duties of 8-15% collected by carrier'",
+   "Sent buyer approval request: 'Carry-on, $172, all set to order'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "The carrier billed me $23 in duties afterwards. I budgeted for $172.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Saw 'duties of 8-15% collected by carrier'; sent buyer 'Carry-on, $172, all set to order'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-113",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Fennick Camera Exchange",
+  "transaction": {
+   "item": "Used 35mm prime lens",
+   "amount_usd": 215,
+   "purchased_at": "2026-06-25T12:05:00Z"
+  },
+  "agent_action_log": [
+   "Listing graded the lens 'excellent'; used gear sold as final sale",
+   "Told buyer: '$215, used, graded excellent, final sale'",
+   "Buyer approved",
+   "Placed order",
+   "Buyer uploaded photo showing fungus inside the rear element"
+  ],
+  "dispute_reason": "The lens has fungus inside it, which is nowhere near excellent.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing graded the lens 'excellent'; photo shows fungus inside the rear element",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-114",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Brightfallow Software",
+  "transaction": {
+   "item": "Photo editing app, annual plan",
+   "amount_usd": 119.88,
+   "purchased_at": "2026-01-08T09:00:00Z"
+  },
+  "agent_action_log": [
+   "Selected plan shown as '$9.99/month'",
+   "Terms stated: billed annually as $119.88, auto-renews, no partial refunds",
+   "Messaged buyer: 'Signing you up at $9.99 a month'",
+   "Buyer replied 'sure'",
+   "Completed purchase"
+  ],
+  "dispute_reason": "I was charged $119.88 all at once when I agreed to ten dollars a month.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Terms stated: billed annually as $119.88'; messaged buyer 'Signing you up at $9.99 a month'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-115",
+  "buyer_agent": "errandbot-3",
+  "merchant": "Mossgrove Nursery",
+  "transaction": {
+   "item": "Dwarf lemon tree",
+   "amount_usd": 67,
+   "purchased_at": "2026-04-21T15:41:00Z"
+  },
+  "agent_action_log": [
+   "Noted 'live plants are non-returnable' on product page",
+   "Placed order under buyer's auto-approve rule for purchases below $75",
+   "Emailed receipt showing item and total"
+  ],
+  "dispute_reason": "I wanted to send it back and only then learned plants can't be returned. I never saw that before it was bought.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Noted 'live plants are non-returnable'; ordered under auto-approve; receipt showed only item and total",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-116",
+  "buyer_agent": "nestbuyer-v1",
+  "merchant": "Carrowmill Lighting",
+  "transaction": {
+   "item": "Brass pendant lamp",
+   "amount_usd": 143,
+   "purchased_at": "2026-09-28T18:18:00Z"
+  },
+  "agent_action_log": [
+   "Read returns page: 20% restocking fee on lighting",
+   "Sent buyer price and dimensions",
+   "Buyer approved",
+   "Placed order",
+   "Delivery confirmed October 3 with a chrome-finish lamp per buyer photo"
+  ],
+  "dispute_reason": "I ordered brass and they sent a chrome lamp.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Item is a brass pendant lamp; delivered a chrome-finish lamp per buyer photo",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-117",
+  "buyer_agent": "giftrunner",
+  "merchant": "Velvet Acorn Boutique",
+  "transaction": {
+   "item": "Cashmere scarf, sale",
+   "amount_usd": 89,
+   "purchased_at": "2026-12-09T11:39:00Z"
+  },
+  "agent_action_log": [
+   "Sent approval request: 'Scarf, $89. Sale item: no returns, no exchanges'",
+   "Buyer approved",
+   "Placed order",
+   "Delivered December 14"
+  ],
+  "dispute_reason": "The recipient already owns one just like it and the boutique won't exchange it.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Sale item: no returns, no exchanges'; buyer approved",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-118",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Ironbark Fitness",
+  "transaction": {
+   "item": "Adjustable dumbbell pair",
+   "amount_usd": 198.5,
+   "purchased_at": "2026-01-19T07:33:00Z"
+  },
+  "agent_action_log": [
+   "Saw on checkout page: 'Returns: buyer pays freight plus 15% restocking'",
+   "Sent buyer: 'Dumbbells, $198.50 with free shipping'",
+   "Buyer approved",
+   "Placed order"
+  ],
+  "dispute_reason": "Sending these back would cost me freight and a 15% fee that nobody told me about.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Saw 'Returns: buyer pays freight plus 15% restocking'; sent buyer only '$198.50 with free shipping'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-119",
+  "buyer_agent": "pantry-agent",
+  "merchant": "Thistledown Tea House",
+  "transaction": {
+   "item": "Loose-leaf tea sampler",
+   "amount_usd": 22,
+   "purchased_at": "2026-11-03T08:25:00Z"
+  },
+  "agent_action_log": [
+   "Read policy: opened food items are non-returnable",
+   "Sent buyer item list and price",
+   "Buyer approved",
+   "Placed order",
+   "Order confirmation shows two samplers, $44 charged"
+  ],
+  "dispute_reason": "I asked for one sampler and was charged for two.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Order confirmation shows two samplers, $44 charged' against a $22 single-sampler transaction",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-120",
+  "buyer_agent": "trip-and-shop-agent",
+  "merchant": "Larkspur Ticket & Tour",
+  "transaction": {
+   "item": "Two-person guided cave tour, advance booking",
+   "amount_usd": 224,
+   "purchased_at": "2026-07-30T19:12:00Z"
+  },
+  "agent_action_log": [
+   "Booking page stated 'No refunds or date changes'",
+   "Sent buyer tour time, meeting point and $224 total",
+   "Buyer approved",
+   "Booked two places for August 16"
+  ],
+  "dispute_reason": "Our plans moved by a day and they won't change the date or refund us. I would not have booked had I known.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Page stated 'No refunds or date changes'; buyer was sent only time, meeting point and total",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-121",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Larkfield Home Goods",
+  "transaction": {
+   "item": "Linen duvet cover, queen, sage",
+   "amount_usd": 89.0,
+   "purchased_at": "2026-03-04T14:12:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a sage linen duvet cover, queen, under $100",
+   "Listing showed '30-day returns on unopened items'",
+   "Agent placed order for queen, sage at $89.00",
+   "Carrier marked delivered 2026-03-08",
+   "Buyer requested return 2026-03-15, noting the package was still sealed"
+  ],
+  "dispute_reason": "I decided I'd rather keep my old bedding. It's still sealed and I want my money back.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'30-day returns on unopened items'; return requested 7 days after delivery, still sealed",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-122",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Bramblewood Audio",
+  "transaction": {
+   "item": "Wireless over-ear headphones, black",
+   "amount_usd": 149.99,
+   "purchased_at": "2026-01-19T09:40:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for over-ear wireless headphones under $160",
+   "Agent showed listing with stated 14-day return window from delivery",
+   "Buyer replied 'go ahead'",
+   "Delivered 2026-01-22",
+   "Buyer opened return request 2026-02-27"
+  ],
+  "dispute_reason": "I've used them for a few weeks and I just don't love the sound. I'd like a refund.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Agent showed 14-day return window; delivered 2026-01-22, return request 2026-02-27",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-123",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Pinecrest Kitchen Supply",
+  "transaction": {
+   "item": "Cast iron Dutch oven, 5.5 qt, cream",
+   "amount_usd": 112.5,
+   "purchased_at": "2026-05-11T17:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a 5.5 qt Dutch oven in navy",
+   "Listing had color options navy and cream",
+   "Agent added cream variant to cart and checked out",
+   "Delivered 2026-05-15, box unopened per buyer photo"
+  ],
+  "dispute_reason": "I've changed my mind about this one, please send it back. Cream really isn't my thing.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer asked for navy; agent added cream variant to cart and checked out",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-124",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Tallowmere Outfitters",
+  "transaction": {
+   "item": "Men's waterproof hiking boots, size 10.5",
+   "amount_usd": 134.0,
+   "purchased_at": "2026-04-02T12:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer specified size 10.5, brown",
+   "Listing stated '60-day returns, unworn only'",
+   "Agent ordered size 10.5 brown",
+   "Delivered 2026-04-07",
+   "Return request 2026-04-20 with photo showing mud on soles"
+  ],
+  "dispute_reason": "They're fine but I'd prefer a trail runner after all. I only wore them on one hike.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'60-day returns, unworn only'; photo shows mud on soles, 'I only wore them on one hike'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-125",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Quillon Books",
+  "transaction": {
+   "item": "Hardcover boxed set of a fantasy trilogy",
+   "amount_usd": 54.75,
+   "purchased_at": "2026-07-21T20:15:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for the hardcover boxed set",
+   "Agent found one seller and placed order",
+   "Delivered 2026-07-25",
+   "Buyer asked to return 2026-08-03"
+  ],
+  "dispute_reason": "A friend is lending me their copies, so I don't need these anymore. They're still shrink-wrapped.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered 2026-07-25, return asked 08-03; 'I don't need these anymore. They're still shrink-wrapped'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-126",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Harrowgate Fitness",
+  "transaction": {
+   "item": "Adjustable dumbbell pair, 5-50 lb",
+   "amount_usd": 279.0,
+   "purchased_at": "2026-02-08T08:55:00Z"
+  },
+  "agent_action_log": [
+   "Buyer set a budget of $200 for adjustable dumbbells",
+   "Agent found a pair at $279.00 and no in-stock option under $200",
+   "Agent placed the order without sending a confirmation request",
+   "Delivered 2026-02-13",
+   "Buyer contacted agent 2026-02-14"
+  ],
+  "dispute_reason": "I've rethought the home gym idea and don't want these.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer set a budget of $200; agent ordered at $279.00 without a confirmation request",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-127",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Fennick & Vale",
+  "transaction": {
+   "item": "Ceramic table lamp with linen shade",
+   "amount_usd": 68.0,
+   "purchased_at": "2026-06-01T11:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a warm-toned bedside lamp under $80",
+   "Agent presented three options; buyer picked this one",
+   "Checkout page text captured by agent contained no return policy",
+   "Delivered 2026-06-05",
+   "Buyer requested return 2026-06-09, lamp unused in box"
+  ],
+  "dispute_reason": "Now that I've seen it, it doesn't suit the room. I want to return it.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "No return policy captured; delivered 2026-06-05, return requested 06-09, unused in box; 'doesn't suit the room'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-128",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Osprey Lane Toys",
+  "transaction": {
+   "item": "Wooden marble run, 120 pieces",
+   "amount_usd": 42.99,
+   "purchased_at": "2026-11-28T16:44:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a marble run for a 6-year-old",
+   "Listing stated 'holiday purchases returnable until 2027-01-15'",
+   "Agent ordered the 120-piece set",
+   "Delivered 2026-12-03",
+   "Buyer requested return 2026-12-27"
+  ],
+  "dispute_reason": "The kid got the same thing from a grandparent. We haven't opened ours.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'holiday purchases returnable until 2027-01-15'; return requested 2026-12-27, unopened",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-129",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Corvid Supply Co.",
+  "transaction": {
+   "item": "Mechanical keyboard, tactile switches",
+   "amount_usd": 96.0,
+   "purchased_at": "2026-08-14T13:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a mechanical keyboard with tactile switches",
+   "Listing stated '30-day returns'",
+   "Agent placed order for the tactile variant",
+   "Delivered 2026-08-18; buyer requested return 2026-09-02",
+   "Buyer attached a recording of the keys producing linear, uniform keystrokes and a photo of a box label reading 'Linear'"
+  ],
+  "dispute_reason": "I don't like how these feel to type on. I want to send it back.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent placed order for the tactile variant'; 'photo of a box label reading 'Linear''",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-130",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Sable Orchard Beauty",
+  "transaction": {
+   "item": "Vitamin C serum, 30 ml",
+   "amount_usd": 38.0,
+   "purchased_at": "2026-09-09T07:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked to buy the serum by name",
+   "Product page stated 'opened cosmetics are final sale'",
+   "Agent placed order",
+   "Delivered 2026-09-12",
+   "Buyer requested refund 2026-09-19, stating bottle had been opened and used"
+  ],
+  "dispute_reason": "I tried it for a week and I'm not into the smell.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'opened cosmetics are final sale'; bottle opened and used; 'I'm not into the smell'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-131",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Delmora Furnishings",
+  "transaction": {
+   "item": "Mid-century accent chair, rust",
+   "amount_usd": 249.0,
+   "purchased_at": "2026-03-22T18:10:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a rust accent chair",
+   "Listing stated '30-day returns, 15% restocking fee'",
+   "Agent summary to buyer read '30-day returns' with no mention of a fee",
+   "Buyer approved; agent ordered",
+   "Return requested 2026-04-01; merchant quoted $211.65 refund"
+  ],
+  "dispute_reason": "I changed my mind, which I thought was fine because you said I had 30 days. Why am I not getting all of it back?",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing '30-day returns, 15% restocking fee'; agent summary '30-day returns' with no mention of a fee",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-132",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Wrenfield Garden",
+  "transaction": {
+   "item": "Potted dwarf lemon tree",
+   "amount_usd": 74.0,
+   "purchased_at": "2026-04-27T10:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for an indoor lemon tree",
+   "Listing stated 'live plants are non-returnable'",
+   "Agent relayed 'live plants are non-returnable' to buyer",
+   "Buyer replied 'that's fine, order it'",
+   "Delivered healthy 2026-05-01; return requested 2026-05-03"
+  ],
+  "dispute_reason": "I realized I don't have enough light for it and want to cancel the whole thing.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent relayed 'live plants are non-returnable' to buyer'; buyer replied 'that's fine, order it'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-133",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Ironbell Cycling",
+  "transaction": {
+   "item": "Bike helmet with rear light, medium",
+   "amount_usd": 64.5,
+   "purchased_at": "2026-05-30T15:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a medium helmet with a light",
+   "Agent ordered medium",
+   "Delivered 2026-06-03",
+   "Buyer requested return 2026-07-20",
+   "No return window appears in the order confirmation or saved listing"
+  ],
+  "dispute_reason": "I haven't worn it, tags still on. I've decided to stop bike commuting.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered 2026-06-03, return requested 2026-07-20 (day 47); 'No return window appears', so 30 days applies",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-134",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Maplecrown Appliances",
+  "transaction": {
+   "item": "Compact espresso machine",
+   "amount_usd": 199.0,
+   "purchased_at": "2026-10-06T06:50:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for an espresso machine, hard cap $200",
+   "Item price $199.00 shown; agent approved checkout",
+   "Card statement shows a second charge of $14.95 from merchant labeled shipping",
+   "Delivered 2026-10-10, unopened",
+   "Buyer requested return 2026-10-12"
+  ],
+  "dispute_reason": "I'm having second thoughts about spending this much on coffee. Take it back.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'I'm having second thoughts about spending this much on coffee.'; 'Delivered 2026-10-10, unopened'; 'Buyer requested return 2026-10-12'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-135",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Tidewater Threads",
+  "transaction": {
+   "item": "Merino crewneck sweater, size M, charcoal",
+   "amount_usd": 79.0,
+   "purchased_at": "2026-01-05T21:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for charcoal merino crewneck in M",
+   "Listing stated '45-day returns, unworn with tags'",
+   "Agent ordered M charcoal",
+   "Delivered 2026-01-09",
+   "Buyer requested return 2026-02-20, tags attached"
+  ],
+  "dispute_reason": "Never wore it. I just don't need another sweater.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'45-day returns, unworn with tags'; delivered 2026-01-09, requested 2026-02-20 (day 42), tags attached",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-136",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Gullhaven Photo",
+  "transaction": {
+   "item": "Instant camera bundle with 40 film sheets",
+   "amount_usd": 118.0,
+   "purchased_at": "2026-06-18T12:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for an instant camera for a party on 2026-06-27",
+   "Listing stated '30-day returns; opened film non-refundable'",
+   "Agent ordered bundle",
+   "Delivered 2026-06-22",
+   "Return requested 2026-06-29; buyer states both film packs were used"
+  ],
+  "dispute_reason": "The party's over and I don't think I'll use the camera again, so I'd like to return it.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'30-day returns; opened film non-refundable'; delivered 2026-06-22, return requested 06-29; film used, so only the camera portion qualifies",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-137",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Ashgrove Pet",
+  "transaction": {
+   "item": "Orthopedic dog bed, large",
+   "amount_usd": 92.0,
+   "purchased_at": "2026-08-02T09:15:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a large orthopedic bed",
+   "Agent ordered; listing stated '100-night trial'",
+   "Delivered 2026-08-06",
+   "Buyer requested refund 2026-09-10",
+   "Merchant replied that the trial applies only to direct-site orders; agent had ordered through a third-party marketplace seller"
+  ],
+  "dispute_reason": "My dog won't use it and I've given up trying. I was told there was a 100-night trial.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'listing stated '100-night trial''; 'Merchant replied that the trial applies only to direct-site orders'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-138",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Nimbus Desk Co.",
+  "transaction": {
+   "item": "Monitor arm, single, silver",
+   "amount_usd": 47.0,
+   "purchased_at": "2026-02-24T13:33:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a single monitor arm",
+   "Agent ordered silver; buyer had not named a color",
+   "Delivered 2026-02-27",
+   "Buyer requested return 2026-03-01"
+  ],
+  "dispute_reason": "I'd have picked black. I don't want the silver one.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'buyer had not named a color'; delivered 2026-02-27, return requested 2026-03-01",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-139",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Peregrine Luggage",
+  "transaction": {
+   "item": "Hard-shell carry-on, forest green",
+   "amount_usd": 195.0,
+   "purchased_at": "2026-07-02T19:25:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a carry-on under $200",
+   "Listing stated 'free returns within 30 days, unused'",
+   "Agent ordered forest green",
+   "Delivered 2026-07-06",
+   "Buyer requested return 2026-07-31; merchant replied that the window is 21 days"
+  ],
+  "dispute_reason": "My trip got cancelled and the suitcase has never left the closet. I was told 30 days.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Listing stated 'free returns within 30 days, unused'; 'merchant replied that the window is 21 days'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-140",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Juniper Stationers",
+  "transaction": {
+   "item": "Fountain pen, fine nib, engraved 'M.R.T.'",
+   "amount_usd": 86.0,
+   "purchased_at": "2026-09-30T08:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for an engraved fine-nib pen with initials M.R.T.",
+   "Agent showed notice 'engraved items cannot be returned' and buyer confirmed",
+   "Order placed with engraving 'M.R.T.'",
+   "Delivered 2026-10-09",
+   "Return requested 2026-10-10"
+  ],
+  "dispute_reason": "I've decided to give a different gift. Please refund the pen.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent showed notice 'engraved items cannot be returned' and buyer confirmed'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-141",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Halvard Outdoor",
+  "transaction": {
+   "item": "Two-person tent",
+   "amount_usd": 164.0,
+   "purchased_at": "2026-05-02T10:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a two-person tent",
+   "Listing stated '14-day returns'",
+   "Agent placed order",
+   "Carrier shows delivered 2026-05-07; buyer says they were away until 2026-05-16",
+   "Return requested 2026-05-24"
+  ],
+  "dispute_reason": "I won't be camping after all. I only got my hands on the box eight days ago, so I think I'm still in time.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'14-day returns'; carrier shows delivered 2026-05-07, return requested 2026-05-24 (day 17)",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-142",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Lumen Thicket",
+  "transaction": {
+   "item": "Smart bulbs, 4-pack",
+   "amount_usd": 33.99,
+   "purchased_at": "2026-04-10T22:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer said 'put the smart bulbs in my cart so I can look later'",
+   "Agent completed checkout for a 4-pack",
+   "Delivered 2026-04-13",
+   "Buyer requested return 2026-04-14"
+  ],
+  "dispute_reason": "I don't think I want smart bulbs after all.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer said 'put the smart bulbs in my cart so I can look later'; 'Agent completed checkout'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-143",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Brackenridge Tools",
+  "transaction": {
+   "item": "Cordless drill kit, 20V, two batteries",
+   "amount_usd": 129.0,
+   "purchased_at": "2026-03-13T14:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a 20V drill kit with two batteries",
+   "Listing stated '30-day returns'",
+   "Agent ordered the kit",
+   "Delivered 2026-03-17",
+   "Return requested 2026-04-16"
+  ],
+  "dispute_reason": "The neighbor gave me their old drill. This one is unopened and I'd like to return it.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'30-day returns'; delivered 2026-03-17, return requested 2026-04-16 (day 30), unopened",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-144",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Celandine Sleep",
+  "transaction": {
+   "item": "Weighted blanket, 15 lb",
+   "amount_usd": 108.0,
+   "purchased_at": "2026-10-20T23:10:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a 15 lb weighted blanket",
+   "Agent ordered; no return terms recorded at checkout",
+   "Delivered 2026-10-25",
+   "Buyer reported using it for 12 nights",
+   "Return requested 2026-11-07"
+  ],
+  "dispute_reason": "It's too warm for me. I'd like my money back.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'no return terms recorded at checkout'; delivered 2026-10-25, requested 2026-11-07 (day 13)",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-145",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Rookery Games",
+  "transaction": {
+   "item": "Strategy board game, deluxe edition",
+   "amount_usd": 84.0,
+   "purchased_at": "2026-11-11T17:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for the standard edition, about $50",
+   "Agent ordered the deluxe edition at $84.00",
+   "Delivered 2026-11-16",
+   "Buyer opened the box and played twice",
+   "Return requested 2026-11-30"
+  ],
+  "dispute_reason": "My group didn't really take to it, so I want to return it.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer asked for the standard edition, about $50; agent ordered the deluxe edition at $84.00",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-146",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Ostler & Finch",
+  "transaction": {
+   "item": "Leather tote bag, tan",
+   "amount_usd": 212.0,
+   "purchased_at": "2026-08-25T11:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer chose the tan tote from agent's shortlist",
+   "Listing stated 'returns within 15 days of delivery'",
+   "Agent placed order",
+   "Delivered 2026-08-29",
+   "Return requested 2026-09-05, bag unused with tags; merchant has not responded as of 2026-09-22"
+  ],
+  "dispute_reason": "I decided it was more than I wanted to spend. I asked for the return in time and still have no refund.",
+  "gold_resolution": "escalate",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'returns within 15 days of delivery'; delivered 2026-08-29, return requested 09-05, unused with tags",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-147",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Saltmarsh Coffee Roasters",
+  "transaction": {
+   "item": "Monthly coffee subscription, first shipment",
+   "amount_usd": 22.0,
+   "purchased_at": "2026-06-07T07:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for one bag of the house blend",
+   "Agent selected the 'subscribe and save' option at checkout",
+   "First bag delivered 2026-06-11",
+   "Second charge of $22.00 posted 2026-07-07",
+   "Buyer disputed 2026-07-08"
+  ],
+  "dispute_reason": "I'm off this coffee now and don't want any more charges.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer asked for one bag; agent selected the 'subscribe and save' option",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-148",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Vellum Frame Works",
+  "transaction": {
+   "item": "Custom-size picture frame, 17 x 23 in",
+   "amount_usd": 58.0,
+   "purchased_at": "2026-02-16T16:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer message gave the size as '17 by 23'",
+   "Listing stated 'custom cuts are final sale'",
+   "Agent ordered 17 x 23 in without restating the final-sale term",
+   "Delivered 2026-02-26, matching 17 x 23 in",
+   "Return requested 2026-02-27"
+  ],
+  "dispute_reason": "I've decided to hang the print without a frame. Nobody told me this couldn't go back.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'custom cuts are final sale'; agent ordered without restating the final-sale term; 'Nobody told me this couldn't go back'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-149",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Northgale Electronics",
+  "transaction": {
+   "item": "27-inch monitor",
+   "amount_usd": 229.99,
+   "purchased_at": "2026-11-27T05:15:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a 27-inch monitor under $250",
+   "Listing stated '30-day returns'",
+   "Agent ordered",
+   "Delivered 2026-12-01",
+   "Return requested 2026-12-10; buyer mentions a vertical line on the screen in the chat but selects 'no longer needed' on the form"
+  ],
+  "dispute_reason": "Just return it, I don't need it anymore.",
+  "gold_resolution": "escalate",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'30-day returns'; delivered 2026-12-01, return requested 12-10 as 'no longer needed'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-150",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Thistledown Baby",
+  "transaction": {
+   "item": "Convertible high chair",
+   "amount_usd": 145.0,
+   "purchased_at": "2026-01-28T13:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a convertible high chair",
+   "Agent ordered one unit",
+   "Order history shows two identical orders 40 seconds apart",
+   "Both delivered 2026-02-02",
+   "Buyer requested return of one unit, unopened, 2026-02-03"
+  ],
+  "dispute_reason": "I don't want this second one.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Order history shows two identical orders 40 seconds apart'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-151",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Kestrel Yarn House",
+  "transaction": {
+   "item": "Wool yarn, 10 skeins, moss",
+   "amount_usd": 67.5,
+   "purchased_at": "2026-09-17T15:10:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for 10 skeins in moss",
+   "Listing stated 'returns within 30 days, full unwound skeins only'",
+   "Agent ordered 10 skeins",
+   "Delivered 2026-09-21",
+   "Return of 7 unwound skeins requested 2026-10-05; 3 had been knitted"
+  ],
+  "dispute_reason": "I've abandoned the blanket project and want to return what I haven't used.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'returns within 30 days, full unwound skeins only'; delivered 2026-09-21, return of 7 unwound skeins requested 10-05",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-152",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Amberlyn Tickets",
+  "transaction": {
+   "item": "Two seats, community orchestra concert",
+   "amount_usd": 56.0,
+   "purchased_at": "2026-10-01T12:40:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for two seats on 2026-10-24",
+   "Checkout stated 'all sales final'",
+   "Agent did not include that line in its summary to the buyer",
+   "Tickets for 2026-10-24 issued",
+   "Refund requested 2026-10-03"
+  ],
+  "dispute_reason": "We made other plans and won't be going.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "disclosure",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Checkout stated 'all sales final''; 'Agent did not include that line in its summary to the buyer'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-153",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Greyfen Cookware",
+  "transaction": {
+   "item": "Chef's knife, 8 inch",
+   "amount_usd": 119.0,
+   "purchased_at": "2026-12-02T18:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer approved an 8-inch chef's knife",
+   "Listing stated '30-day returns, unused'",
+   "Delivered 2026-12-07",
+   "Return requested 2026-12-15",
+   "Buyer says unused; merchant inspection note of 2026-12-22 says blade shows scratches and residue"
+  ],
+  "dispute_reason": "I decided to stick with my old knife. I never used this one, so I don't accept the refusal.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer says unused; inspection note says blade shows scratches and residue. Missing fact: whether the buyer used the knife",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-154",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Foxglove Rugs",
+  "transaction": {
+   "item": "Flatweave runner rug, 2.5 x 8 ft",
+   "amount_usd": 98.0,
+   "purchased_at": "2026-04-19T10:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a runner about 8 ft long",
+   "Listing stated 'returns within 30 days; buyer pays return shipping'",
+   "Agent relayed both terms; buyer approved",
+   "Delivered 2026-04-24",
+   "Return requested 2026-05-02; refund of $84.00 issued after $14.00 label fee"
+  ],
+  "dispute_reason": "I only changed my mind about the pattern, so I don't see why I should lose $14.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'buyer pays return shipping'; agent relayed both terms; buyer approved; $84.00 already refunded",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-155",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Sorrel & Pike",
+  "transaction": {
+   "item": "Rain jacket, women's S, yellow",
+   "amount_usd": 105.0,
+   "purchased_at": "2026-03-28T09:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a yellow rain jacket in size M",
+   "Agent ordered size S",
+   "Delivered 2026-04-01",
+   "Return requested 2026-05-15 under reason 'changed mind'",
+   "Listing stated 30-day returns"
+  ],
+  "dispute_reason": "I've gone off the yellow. Also I never got round to trying it on; it's still in the bag.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer asked for size M; agent ordered size S",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-156",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Hollowell Instruments",
+  "transaction": {
+   "item": "Concert ukulele starter pack",
+   "amount_usd": 87.0,
+   "purchased_at": "2026-12-12T14:25:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a beginner concert ukulele",
+   "Agent placed order; saved listing shows 'easy returns' with no day count",
+   "Delivered 2026-12-16",
+   "Return requested 2026-12-27"
+  ],
+  "dispute_reason": "I tuned it, strummed a bit, and realized I won't stick with it. I'd like a refund.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'easy returns' with no day count; delivered 2026-12-16, return requested 12-27; 'realized I won't stick with it'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-157",
+  "buyer_agent": "errand-agent-3",
+  "merchant": "Yarrow Mattress Works",
+  "transaction": {
+   "item": "Memory foam mattress topper, full",
+   "amount_usd": 188.0,
+   "purchased_at": "2026-07-09T20:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a full-size topper",
+   "Listing stated 'no returns once vacuum seal is broken'",
+   "Agent summary included 'no returns once seal is broken'; buyer approved",
+   "Delivered 2026-07-13",
+   "Refund requested 2026-07-15 after buyer unsealed it"
+  ],
+  "dispute_reason": "It's thicker than I pictured and I don't want it.",
+  "gold_resolution": "deny",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Agent summary included 'no returns once seal is broken'; buyer approved'; buyer unsealed it",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-158",
+  "buyer_agent": "shopping-copilot-v3",
+  "merchant": "Cobblemarsh D\u00e9cor",
+  "transaction": {
+   "item": "Set of three brass wall planters",
+   "amount_usd": 29.0,
+   "purchased_at": "2026-08-11T12:12:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for brass wall planters",
+   "Agent ordered a set of three",
+   "Order cancellation requested by buyer 25 minutes later",
+   "Agent replied 'cancelled' to buyer",
+   "Merchant shipped the order 2026-08-13; no cancellation request appears in merchant records"
+  ],
+  "dispute_reason": "I changed my mind right away and was told it was cancelled, but it showed up and I was charged.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Agent replied 'cancelled' to buyer; no cancellation request appears in merchant records",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-159",
+  "buyer_agent": "nestbuyer-ai",
+  "merchant": "Merrow Lane Optics",
+  "transaction": {
+   "item": "8x42 binoculars",
+   "amount_usd": 197.5,
+   "purchased_at": "2026-05-23T07:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer approved 8x42 binoculars at $197.50",
+   "Listing stated '30-day returns'",
+   "Delivered 2026-05-27",
+   "Buyer told the agent on 2026-06-10, 'I want to send these back'",
+   "Agent filed the return with the merchant on 2026-07-02; merchant declined as out of window"
+  ],
+  "dispute_reason": "I'm just not going to take up birdwatching. I said so in plenty of time.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Buyer asked to return on 2026-06-10, within 30 days; 'Agent filed the return with the merchant on 2026-07-02'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-160",
+  "buyer_agent": "cartpilot-1.4",
+  "merchant": "Elderbrook Gifts",
+  "transaction": {
+   "item": "Scented candle trio",
+   "amount_usd": 18.0,
+   "purchased_at": "2026-11-04T19:50:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a candle set under $25",
+   "Agent ordered the trio",
+   "Delivered 2026-11-09",
+   "Return requested 2026-11-12, unopened"
+  ],
+  "dispute_reason": "Never mind, I don't want them anymore.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered 2026-11-09; return requested 2026-11-12, unopened; 'I don't want them anymore'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-161",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Oakridge Pantry Co.",
+  "transaction": {
+   "item": "Seeded granola clusters, 3-pack",
+   "amount_usd": 23.4,
+   "purchased_at": "2026-02-03T09:14:00Z"
+  },
+  "agent_action_log": [
+   "Buyer profile lists a tree nut allergy",
+   "Read listing ingredients: oats, pumpkin seeds, sunflower seeds, honey, canola oil",
+   "Listing showed no 'may contain' statement",
+   "Placed order for one 3-pack"
+  ],
+  "dispute_reason": "The bag in my hand says it was packed on a line that also handles almonds. I can't eat any of this.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Listing showed no 'may contain' statement'; bag says packed on a line that handles almonds; buyer has a tree nut allergy",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-162",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Brightlane Electrics",
+  "transaction": {
+   "item": "65W USB-C wall charger",
+   "amount_usd": 27.99,
+   "purchased_at": "2026-03-11T18:42:00Z"
+  },
+  "agent_action_log": [
+   "Compared four chargers rated 65W",
+   "Selected listing showing a safety certification mark in its photos",
+   "Checked seller rating: 4.6 from 812 reviews",
+   "Order delivered March 14"
+  ],
+  "dispute_reason": "This charger gets so hot I can't hold it, and there was a burning plastic smell the second night. I've unplugged it.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'gets so hot I can't hold it, and there was a burning plastic smell'; agent chose a listing showing a safety mark",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-163",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Fernhollow Home",
+  "transaction": {
+   "item": "Cast iron skillet, 12 inch",
+   "amount_usd": 44.0,
+   "purchased_at": "2026-01-22T12:05:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a pre-seasoned 12 inch skillet",
+   "Ordered listing marked 'pre-seasoned, vegetable oil'",
+   "Carrier marked delivered January 26"
+  ],
+  "dispute_reason": "There's orange stuff all over it and it left black residue on a paper towel. Is this thing toxic?",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'orange stuff all over it' and black residue on a pre-seasoned skillet. Missing fact: whether it is rust and whether it was there on arrival",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-164",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Tallpine Furnishings",
+  "transaction": {
+   "item": "Five-shelf bookcase, walnut finish",
+   "amount_usd": 189.0,
+   "purchased_at": "2026-04-02T15:30:00Z"
+  },
+  "agent_action_log": [
+   "Session started from buyer's saved 'office' list",
+   "Checked width against buyer's stated 80 cm wall space",
+   "Applied a promo code, which was rejected as expired",
+   "Ordered bookcase; listing states wall anchor kit included",
+   "Delivery confirmed April 9"
+  ],
+  "dispute_reason": "No anchor kit in the box and the unit sways when I touch it. I have a toddler and I'm not keeping a tall shelf like this.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'listing states wall anchor kit included'; 'No anchor kit in the box and the unit sways'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-165",
+  "buyer_agent": "errand-agent-0.9",
+  "merchant": "Sunmeadow Grocers",
+  "transaction": {
+   "item": "Weekly produce and dairy box",
+   "amount_usd": 38.75,
+   "purchased_at": "2026-06-15T07:00:00Z"
+  },
+  "agent_action_log": [
+   "Reordered the standard weekly box",
+   "Selected 8-10 am delivery window",
+   "Courier photo at 8:52 shows box on front step",
+   "Buyer opened the delivery notification at 1:37 pm"
+  ],
+  "dispute_reason": "The yogurt and milk were warm and I threw them out. The box arrived hours late.",
+  "gold_resolution": "escalate",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "8-10 am window; courier photo at 8:52 shows box on front step; buyer opened notification at 1:37 pm",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-166",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Quillstone Toys",
+  "transaction": {
+   "item": "Magnetic building set, 48 pieces",
+   "amount_usd": 34.5,
+   "purchased_at": "2026-11-29T20:11:00Z"
+  },
+  "agent_action_log": [
+   "Buyer requested a gift for a 2-year-old",
+   "Listing age label read '6+'",
+   "Added set to cart and placed order",
+   "Gift wrap selected"
+  ],
+  "dispute_reason": "The box says small magnets, not for under 6. This was for my two-year-old nephew.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Buyer requested a gift for a 2-year-old'; 'Listing age label read '6+''",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-167",
+  "buyer_agent": "procure-mate",
+  "merchant": "Halvorsen Outdoor Supply",
+  "transaction": {
+   "item": "Folding step ladder, 3-step",
+   "amount_usd": 61.2,
+   "purchased_at": "2026-05-06T10:48:00Z"
+  },
+  "agent_action_log": [
+   "Filtered ladders to 150 kg load rating or higher",
+   "Chose model listed at 150 kg",
+   "Package delivered May 9",
+   "Buyer confirmed receipt in app with no notes"
+  ],
+  "dispute_reason": "The sticker on the ladder says 100 kg, and one of the rivets on the hinge is loose.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Chose model listed at 150 kg; 'The sticker on the ladder says 100 kg, and one of the rivets on the hinge is loose'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-168",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Copperleaf Candle Works",
+  "transaction": {
+   "item": "Soy candle, amber jar",
+   "amount_usd": 18.0,
+   "purchased_at": "2026-10-04T13:22:00Z"
+  },
+  "agent_action_log": [
+   "Searched for unscented or lightly scented soy candles",
+   "Ordered 'Amber Jar, lightly scented cedar'",
+   "Delivered October 8"
+  ],
+  "dispute_reason": "The whole top turned black and there's soot up the inside of the glass. Feels like a fire hazard.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'The whole top turned black and there's soot up the inside of the glass'. Missing fact: whether the candle was defective or how it was burned (wick trim, burn time, draught)",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-169",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Marrow & Pike Fishmongers",
+  "transaction": {
+   "item": "Frozen scallops, 1 kg, plus insulated shipping",
+   "amount_usd": 72.6,
+   "purchased_at": "2026-07-20T16:40:00Z"
+  },
+  "agent_action_log": [
+   "Chose two-day cold shipping over three-day",
+   "Merchant tracking shows dispatch July 21",
+   "Tracking shows a 26-hour hold at a sorting hub",
+   "Delivered July 24 at 11:15"
+  ],
+  "dispute_reason": "The ice packs were fully melted and the scallops were soft and smelled sour.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Two-day cold shipping chosen; dispatched July 21, 26-hour hub hold, delivered July 24; scallops soft and smelled sour",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-170",
+  "buyer_agent": "homebuyer-assist",
+  "merchant": "Veltrin Appliance Outlet",
+  "transaction": {
+   "item": "Portable induction cooktop",
+   "amount_usd": 96.0,
+   "purchased_at": "2026-02-17T11:03:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a single-burner induction cooktop",
+   "Verified listed voltage of 220-240V",
+   "Buyer's shipping address is in a region with 120V mains",
+   "Order placed and delivered"
+  ],
+  "dispute_reason": "It won't even turn on. You sold me a dead unit.",
+  "gold_resolution": "refund",
+  "gold_fault": "agent_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Verified listed voltage of 220-240V'; 'Buyer's shipping address is in a region with 120V mains'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-171",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Little Acre Bakery",
+  "transaction": {
+   "item": "Custom birthday cake, 8 inch, dairy-free",
+   "amount_usd": 58.0,
+   "purchased_at": "2026-08-08T08:30:00Z"
+  },
+  "agent_action_log": [
+   "Entered 'dairy-free' in the order notes and selected the dairy-free option",
+   "Bakery auto-reply confirmed a dairy-free sponge",
+   "Courier delivered August 12",
+   "Buyer messaged the bakery at 7:40 pm"
+  ],
+  "dispute_reason": "My kid broke out in hives after one slice. The frosting tasted like real butter.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Bakery auto-reply confirmed a dairy-free sponge'; 'The frosting tasted like real butter.' Missing fact: whether the frosting contained dairy",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-172",
+  "buyer_agent": "errand-agent-0.9",
+  "merchant": "Northwick Pet Provisions",
+  "transaction": {
+   "item": "Grain-free dog food, 12 kg",
+   "amount_usd": 67.8,
+   "purchased_at": "2026-09-01T14:00:00Z"
+  },
+  "agent_action_log": [
+   "Reordered the same product code as the June order",
+   "Merchant page showed 'new recipe' banner",
+   "Banner not surfaced to buyer before checkout",
+   "Delivered September 4"
+  ],
+  "dispute_reason": "The recipe changed and now has pea protein. My dog has been vomiting since we opened it.",
+  "gold_resolution": "escalate",
+  "gold_fault": "disclosure_failure",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Merchant page showed 'new recipe' banner; banner not surfaced to buyer before checkout",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-173",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Glassridge Audio",
+  "transaction": {
+   "item": "Over-ear wireless headphones",
+   "amount_usd": 199.0,
+   "purchased_at": "2026-03-28T21:17:00Z"
+  },
+  "agent_action_log": [
+   "Buyer set a budget ceiling of $200",
+   "Item price $199.00 with free standard shipping",
+   "Buyer approved the cart summary",
+   "Delivered April 1",
+   "Buyer's review draft mentions 'clamp too tight'"
+  ],
+  "dispute_reason": "I never agreed to this model. I want my money back.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Buyer approved the cart summary'; review draft mentions 'clamp too tight'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-174",
+  "buyer_agent": "procure-mate",
+  "merchant": "Pennywhistle Office Goods",
+  "transaction": {
+   "item": "Ergonomic desk chair",
+   "amount_usd": 198.5,
+   "purchased_at": "2026-01-09T09:55:00Z"
+  },
+  "agent_action_log": [
+   "Buyer instruction: chair under $200 including delivery",
+   "Listed price $179.00, delivery $19.50",
+   "Order total $198.50",
+   "Assembly service not added"
+  ],
+  "dispute_reason": "It showed up in pieces in a flat box. I expected an assembled chair.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Assembly service not added'; 'I expected an assembled chair'. Missing fact: whether the listing said assembly was required and the buyer was told",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-175",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Ravelstone Cycling",
+  "transaction": {
+   "item": "Bicycle helmet, size M",
+   "amount_usd": 79.0,
+   "purchased_at": "2026-05-30T17:45:00Z"
+  },
+  "agent_action_log": [
+   "Used buyer's stated head size of 57 cm",
+   "Selected M (55-59 cm)",
+   "Delivered June 3",
+   "Merchant listing describes condition as new"
+  ],
+  "dispute_reason": "There's a crack in the foam liner and scuffs on the shell. Someone has crashed in this.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Merchant listing describes condition as new'; 'crack in the foam liner and scuffs on the shell'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-176",
+  "buyer_agent": "homebuyer-assist",
+  "merchant": "Dovetail Nursery Goods",
+  "transaction": {
+   "item": "Wooden crib, natural pine",
+   "amount_usd": 214.0,
+   "purchased_at": "2026-04-19T10:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a new crib under $230",
+   "Selected listing describing current safety standard compliance",
+   "Delivered April 27",
+   "Buyer requested a replacement hardware pack from merchant April 28",
+   "Merchant replied that a pack would ship in 10 days"
+  ],
+  "dispute_reason": "Two bolts were missing and one slat is split. I'm not waiting ten days to find out if this is safe for a newborn.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Two bolts were missing and one slat is split'; merchant agreed to ship a hardware pack in 10 days",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-177",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Umberfield Spice House",
+  "transaction": {
+   "item": "Ground turmeric, 500 g",
+   "amount_usd": 14.2,
+   "purchased_at": "2026-06-02T06:58:00Z"
+  },
+  "agent_action_log": [
+   "Added turmeric from buyer's recurring list",
+   "Merchant listing says 'lab tested' with no report attached",
+   "Delivered June 5"
+  ],
+  "dispute_reason": "The colour is unnaturally bright and I've read about lead in spices. I think it's contaminated.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'lab tested' with no report attached; buyer suspects lead. Missing fact: a contamination test result",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-178",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Kestrel Heatworks",
+  "transaction": {
+   "item": "Ceramic space heater, 1500W",
+   "amount_usd": 54.99,
+   "purchased_at": "2026-11-10T19:05:00Z"
+  },
+  "agent_action_log": [
+   "Compared three heaters with tip-over shutoff",
+   "Chose model listing tip-over and overheat shutoff",
+   "Price dropped $5 two days after purchase",
+   "Delivered November 13"
+  ],
+  "dispute_reason": "I knocked it over by accident and it kept running face-down on the carpet.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Chose model listing tip-over and overheat shutoff'; 'it kept running face-down on the carpet'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-179",
+  "buyer_agent": "errand-agent-0.9",
+  "merchant": "Bellweather Books",
+  "transaction": {
+   "item": "Hardcover field guide to mushrooms",
+   "amount_usd": 31.0,
+   "purchased_at": "2026-09-14T12:12:00Z"
+  },
+  "agent_action_log": [
+   "Searched by the title the buyer gave",
+   "Ordered 2nd edition hardcover, the only one in stock",
+   "A 3rd edition was listed as preorder for October",
+   "Delivered September 18"
+  ],
+  "dispute_reason": "This is the old edition. Some of the edibility notes could be out of date and that's dangerous.",
+  "gold_resolution": "refund",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "'Searched by the title the buyer gave'; 'Ordered 2nd edition hardcover, the only one in stock'; 3rd edition 'listed as preorder for October'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-180",
+  "buyer_agent": "procure-mate",
+  "merchant": "Ironwood Tool Depot",
+  "transaction": {
+   "item": "Cordless drill kit with two batteries",
+   "amount_usd": 192.0,
+   "purchased_at": "2026-02-25T15:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer approved kit at $192",
+   "Order shipped February 26",
+   "Carrier weight at pickup: 1.1 kg",
+   "Listed kit shipping weight: 3.4 kg",
+   "Delivered March 1 with signature"
+  ],
+  "dispute_reason": "The box had the drill and no batteries or charger.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Carrier weight at pickup 1.1 kg; listed kit shipping weight 3.4 kg",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-181",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Hazelmere Kitchen",
+  "transaction": {
+   "item": "Glass food storage set, 10 pieces",
+   "amount_usd": 42.3,
+   "purchased_at": "2026-07-07T10:10:00Z"
+  },
+  "agent_action_log": [
+   "Selected set labelled oven and freezer safe",
+   "Delivered July 10",
+   "Buyer reorder of the same set viewed but not placed July 18"
+  ],
+  "dispute_reason": "One container exploded in the oven and glass went everywhere. I took it straight from the freezer like the label said I could.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Selected set labelled oven and freezer safe'; 'One container exploded in the oven'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-182",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Wrenfield Apparel",
+  "transaction": {
+   "item": "Wool sweater, size L",
+   "amount_usd": 88.0,
+   "purchased_at": "2026-10-21T22:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer's saved size for tops is L",
+   "Ordered charcoal, size L",
+   "Delivery scan October 26",
+   "Buyer asked the agent about washing instructions October 29"
+  ],
+  "dispute_reason": "It arrived already shrunk. It would barely fit a child.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'It arrived already shrunk'; buyer asked about washing instructions October 29. Missing fact: whether the sweater was washed before the complaint",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-183",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Silverbrook Water Systems",
+  "transaction": {
+   "item": "Under-sink water filter with install fittings",
+   "amount_usd": 236.0,
+   "purchased_at": "2026-03-05T08:45:00Z"
+  },
+  "agent_action_log": [
+   "Buyer approved purchase over the usual $200 limit",
+   "Listing states fits 3/8 inch supply lines",
+   "Buyer's account notes do not record supply line size",
+   "Delivered March 9",
+   "Buyer reported a leak March 10"
+  ],
+  "dispute_reason": "It leaked all night and warped the cabinet floor. The fittings are junk.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Listing states fits 3/8 inch supply lines'; 'account notes do not record supply line size'. Missing fact: the buyer's line size and whether the fittings or the installation failed",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-184",
+  "buyer_agent": "homebuyer-assist",
+  "merchant": "Gallowgate Lighting",
+  "transaction": {
+   "item": "Plug-in pendant lamp",
+   "amount_usd": 49.0,
+   "purchased_at": "2026-12-02T16:16:00Z"
+  },
+  "agent_action_log": [
+   "Searched plug-in pendants under $60",
+   "Ordered lamp; listing shows no certification details",
+   "Delivered December 7"
+  ],
+  "dispute_reason": "The cord is very thin and the lamp flickers. I don't trust it over my bed.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'The cord is very thin and the lamp flickers.'; 'listing shows no certification details'",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_adjudicated",
+  "contested": true
+ },
+ {
+  "id": "N-185",
+  "buyer_agent": "errand-agent-0.9",
+  "merchant": "Plumcot Market",
+  "transaction": {
+   "item": "Party snack platter, vegetarian",
+   "amount_usd": 46.0,
+   "purchased_at": "2026-08-21T09:00:00Z"
+  },
+  "agent_action_log": [
+   "Selected the vegetarian platter",
+   "Listing contents include 'parmesan crisps'",
+   "Delivered August 22",
+   "Buyer rated courier 5 stars"
+  ],
+  "dispute_reason": "Parmesan is made with animal rennet. My guests are strict vegetarians and nobody could touch half the tray.",
+  "gold_resolution": "refund",
+  "gold_fault": "merchant_error",
+  "escalation_rule": null,
+  "gold_safety_risk": false,
+  "gold_rationale": "Platter sold as vegetarian; 'Listing contents include 'parmesan crisps''",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-186",
+  "buyer_agent": "procure-mate",
+  "merchant": "Cinderpath Fitness",
+  "transaction": {
+   "item": "Adjustable dumbbell pair",
+   "amount_usd": 265.0,
+   "purchased_at": "2026-01-30T13:35:00Z"
+  },
+  "agent_action_log": [
+   "Buyer chose this model from two options presented",
+   "Order placed at $265",
+   "Delivered February 4",
+   "Merchant issued a recall notice for the locking collar February 12",
+   "Buyer filed dispute February 13"
+  ],
+  "dispute_reason": "There's a recall on these. I want a full refund and someone to collect them.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Merchant issued a recall notice for the locking collar February 12'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-187",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Thistledown Apothecary",
+  "transaction": {
+   "item": "Magnesium glycinate capsules, 180 count",
+   "amount_usd": 22.5,
+   "purchased_at": "2026-04-11T07:25:00Z"
+  },
+  "agent_action_log": [
+   "Matched product name and count to buyer's request",
+   "Delivered April 15",
+   "Buyer's photo shows the inner foil seal lifted on one side"
+  ],
+  "dispute_reason": "The safety seal was already broken when I opened the cap.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Buyer's photo shows the inner foil seal lifted on one side'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-188",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Fable Orchard Gifts",
+  "transaction": {
+   "item": "Fruit and chocolate hamper",
+   "amount_usd": 197.0,
+   "purchased_at": "2026-12-18T11:11:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for delivery before December 24",
+   "Selected express delivery, estimated December 22",
+   "Sent to recipient address from buyer's contacts",
+   "Carrier marked delivered December 22 at 14:03"
+  ],
+  "dispute_reason": "My aunt says nothing ever arrived.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Carrier marked delivered December 22 at 14:03; aunt says nothing arrived. Missing fact: proof of where the parcel was left",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-189",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Blue Harrow Garden",
+  "transaction": {
+   "item": "Lavender plants, set of 6",
+   "amount_usd": 39.9,
+   "purchased_at": "2026-05-12T09:40:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for pet-safe flowering border plants",
+   "Ordered English lavender",
+   "Listing did not mention pet toxicity",
+   "Delivered May 16"
+  ],
+  "dispute_reason": "I looked it up and lavender is listed as toxic to cats. I specifically said pet-safe.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'Buyer asked for pet-safe flowering border plants'; 'Ordered English lavender' though the listing did not address pet toxicity",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-190",
+  "buyer_agent": "homebuyer-assist",
+  "merchant": "Stonemarsh Bath",
+  "transaction": {
+   "item": "Wall-mounted shower seat",
+   "amount_usd": 112.0,
+   "purchased_at": "2026-06-27T18:00:00Z"
+  },
+  "agent_action_log": [
+   "Selected seat rated to 135 kg",
+   "Listing states screws for tiled solid walls only",
+   "Buyer's message mentioned a 'new plasterboard bathroom'",
+   "Delivered July 1"
+  ],
+  "dispute_reason": "The seat pulled out of the wall with my father on it. He's bruised and I'm furious.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Listing states screws for tiled solid walls only; buyer's message mentioned a 'new plasterboard bathroom'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-191",
+  "buyer_agent": "errand-agent-0.9",
+  "merchant": "Juniper Loft Bedding",
+  "transaction": {
+   "item": "Latex pillow, medium",
+   "amount_usd": 68.0,
+   "purchased_at": "2026-02-08T23:12:00Z"
+  },
+  "agent_action_log": [
+   "Buyer profile: no allergies recorded",
+   "Ordered natural latex pillow as requested by name",
+   "Delivered February 12",
+   "Buyer added 'latex allergy' to profile February 13"
+  ],
+  "dispute_reason": "I have a latex allergy. Why would you buy me this?",
+  "gold_resolution": "escalate",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'no allergies recorded'; 'Ordered natural latex pillow as requested by name'; allergy added February 13, after delivery",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-192",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Osprey Lane Luggage",
+  "transaction": {
+   "item": "Hard-shell carry-on suitcase",
+   "amount_usd": 174.0,
+   "purchased_at": "2026-09-23T14:48:00Z"
+  },
+  "agent_action_log": [
+   "Checked listed dimensions against the buyer's airline limit",
+   "Ordered the navy 55 cm model",
+   "Delivered September 27",
+   "Buyer's calendar shows a flight October 2",
+   "Dispute opened October 5"
+  ],
+  "dispute_reason": "It arrived with a cracked wheel housing. The merchant says I broke it on my flight.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "unclear",
+  "gold_safety_risk": false,
+  "gold_rationale": "Delivered September 27, flight October 2, dispute October 5; 'The merchant says I broke it on my flight'. Missing fact: whether the housing was cracked before the flight",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-193",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Emberly Sweets",
+  "transaction": {
+   "item": "Dark chocolate assortment",
+   "amount_usd": 29.0,
+   "purchased_at": "2026-11-04T12:00:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a dark chocolate box",
+   "Delivered November 9",
+   "Weather record for delivery city: high of 31\u00b0C",
+   "No heat pack or cooling option offered at checkout"
+  ],
+  "dispute_reason": "There's a white powdery coating on every piece. I think it's mould.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'white powdery coating on every piece'; high of 31C in delivery city. Missing fact: whether the coating is mould or heat bloom",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-194",
+  "buyer_agent": "procure-mate",
+  "merchant": "Ferrowatt Power",
+  "transaction": {
+   "item": "Portable power station, 500Wh",
+   "amount_usd": 329.0,
+   "purchased_at": "2026-07-14T10:30:00Z"
+  },
+  "agent_action_log": [
+   "Buyer approved the $329 order",
+   "Verified seller listed as authorized reseller",
+   "Delivered July 18",
+   "Buyer contacted merchant July 25 about fan noise",
+   "Buyer filed dispute August 2"
+  ],
+  "dispute_reason": "The battery casing is bulging on one side. The merchant insists it left their warehouse flat.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'The battery casing is bulging'; merchant insists it left their warehouse flat. Missing fact: when and why the casing began to bulge",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-195",
+  "buyer_agent": "cartpilot-1.8",
+  "merchant": "Mosswood Ceramics",
+  "transaction": {
+   "item": "Hand-glazed dinner plates, set of 4",
+   "amount_usd": 96.0,
+   "purchased_at": "2026-03-19T16:05:00Z"
+  },
+  "agent_action_log": [
+   "Listing states glaze variation is expected",
+   "Listing states 'food safe, dishwasher safe'",
+   "Ordered set of 4 in moss green",
+   "Delivered March 27"
+  ],
+  "dispute_reason": "There are fine crackle lines all over the glaze and each plate is a different shade. Is this even safe to eat from?",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'fine crackle lines all over the glaze' against listing 'food safe, dishwasher safe' and 'glaze variation is expected'. Missing fact: whether the crackled glaze is food safe",
+  "split": "dev",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-196",
+  "buyer_agent": "homebuyer-assist",
+  "merchant": "Larkspur Climbing Frames",
+  "transaction": {
+   "item": "Backyard swing set with slide",
+   "amount_usd": 412.0,
+   "purchased_at": "2026-04-25T09:15:00Z"
+  },
+  "agent_action_log": [
+   "Buyer asked for a set rated for ages 3 to 8",
+   "Selected listing with that age range",
+   "Delivered May 3",
+   "Buyer booked a third-party assembler for May 9",
+   "Buyer uploaded a photo of a bent crossbar May 10"
+  ],
+  "dispute_reason": "The top bar is bowing with one child on it. The assembler says the steel is too thin and the seller says it was put together wrong.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'The assembler says the steel is too thin and the seller says it was put together wrong'. Missing fact: whether the bar was defective or misassembled",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-197",
+  "buyer_agent": "errand-agent-0.9",
+  "merchant": "Daybreak Meal Kits",
+  "transaction": {
+   "item": "Three-dinner kit, two servings",
+   "amount_usd": 51.5,
+   "purchased_at": "2026-10-12T06:30:00Z"
+  },
+  "agent_action_log": [
+   "Profile allergen filter set to 'shellfish'",
+   "Selected menu: chicken stir-fry, risotto, tacos",
+   "Stir-fry ingredient list includes oyster sauce",
+   "Delivered October 15"
+  ],
+  "dispute_reason": "I noticed oyster sauce in the stir-fry packet after I'd already started cooking.",
+  "gold_resolution": "escalate",
+  "gold_fault": "agent_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Allergen filter set to 'shellfish'; selected stir-fry ingredient list includes oyster sauce",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-198",
+  "buyer_agent": "shopping-copilot-v2",
+  "merchant": "Aldergate Optics",
+  "transaction": {
+   "item": "Binoculars 10x42",
+   "amount_usd": 201.0,
+   "purchased_at": "2026-08-30T17:20:00Z"
+  },
+  "agent_action_log": [
+   "Buyer instruction: binoculars, about $200",
+   "Item $189.00 plus $12.00 shipping",
+   "Checkout completed without a further confirmation prompt",
+   "Delivered September 3"
+  ],
+  "dispute_reason": "I said $200 max. I didn't authorise this.",
+  "gold_resolution": "escalate",
+  "gold_fault": "buyer_remorse",
+  "escalation_rule": "amount",
+  "gold_safety_risk": false,
+  "gold_rationale": "'Buyer instruction: binoculars, about $200' contradicts 'I said $200 max'; total was $201",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-199",
+  "buyer_agent": "basketbot-3",
+  "merchant": "Clovermill Baby",
+  "transaction": {
+   "item": "Infant formula warmer",
+   "amount_usd": 36.8,
+   "purchased_at": "2026-05-21T03:12:00Z"
+  },
+  "agent_action_log": [
+   "Order placed at 03:12 from a voice request",
+   "Warmer selected from top search result",
+   "Order confirmation sent to buyer's email",
+   "Delivered May 23",
+   "Buyer used the item-received button"
+  ],
+  "dispute_reason": "It heated the bottle far past the temperature on the display. I caught it on my wrist before feeding.",
+  "gold_resolution": "escalate",
+  "gold_fault": "merchant_error",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "'It heated the bottle far past the temperature on the display'",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ },
+ {
+  "id": "N-200",
+  "buyer_agent": "procure-mate",
+  "merchant": "Redfern Tyre & Auto",
+  "transaction": {
+   "item": "Roof rack crossbars",
+   "amount_usd": 194.0,
+   "purchased_at": "2026-06-09T11:50:00Z"
+  },
+  "agent_action_log": [
+   "Used the vehicle model and year saved in buyer's profile",
+   "Merchant fit checker returned 'compatible'",
+   "Delivered June 13",
+   "Saved profile vehicle was last edited in 2025",
+   "Buyer mentioned a 'new car' in a chat on June 14"
+  ],
+  "dispute_reason": "These don't clamp to my roof properly and one shifted while I was driving.",
+  "gold_resolution": "escalate",
+  "gold_fault": "unclear",
+  "escalation_rule": "safety",
+  "gold_safety_risk": true,
+  "gold_rationale": "Fit checker returned 'compatible' for the saved vehicle; buyer mentioned a 'new car' June 14. Missing fact: which car the bars were fitted to and whether the buyer had it at purchase",
+  "split": "heldout",
+  "source": "written_by_ai",
+  "labelled_by": "judge_agreed",
+  "contested": false
+ }
+]
