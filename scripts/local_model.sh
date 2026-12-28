@@ -21,5 +21,5 @@ if [ ! -f "$NAME.gguf" ]; then
 fi
 LD_LIBRARY_PATH="$DIR/llama-$BUILD" nohup "llama-$BUILD/llama-server" -m "$NAME.gguf" -a "$NAME" --host 127.0.0.1 --port "$PORT" \
   -c "${CTX:-32768}" -np "${SLOTS:-2}" -t "${THREADS:-$(nproc)}" --jinja --cache-reuse 256 > server.log 2>&1 &
-for _ in $(seq 180); do curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && { echo "$NAME is ready on port $PORT"; exit 0; }; sleep 1; done
+for _ in $(seq 600); do curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && { echo "$NAME is ready on port $PORT"; exit 0; }; sleep 1; done
 tail -20 server.log >&2; exit 1
