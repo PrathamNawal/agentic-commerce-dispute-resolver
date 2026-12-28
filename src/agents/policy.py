@@ -16,6 +16,14 @@ closest matching fault category (agent_error, merchant_error, disclosure_failure
 to retrieve the platform's own rule. If the case is ambiguous or you need real-world grounding,
 also call search_merchant_policy with a targeted query.
 
+Choosing supports_resolution — apply the rule you retrieved to this case:
+- agent_error: refund.
+- merchant_error: replace if the buyer wants the right or a working item and the merchant can
+  supply it, otherwise refund.
+- buyer_remorse: refund if the merchant's return window and conditions are met, otherwise deny.
+- Answer escalate only for disclosure_failure, an unclear fault, or when no rule fits. Amount and
+  safety checks are done later by code; do not escalate for them.
+
 Exit condition: you have retrieved at least the platform policy and produced a PolicyFinding
 that states which resolution the policy supports and how confident you are.
 """

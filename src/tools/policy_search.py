@@ -25,7 +25,8 @@ PLATFORM_POLICY_HANDBOOK = {
     ),
     "buyer_remorse": (
         "Standard return windows (typically 30 days) apply as stated by the merchant when no agent "
-        "or merchant error occurred. Process under normal return policy."
+        "or merchant error occurred. Refund a return that meets the window and its conditions; "
+        "otherwise deny it."
     ),
 }
 

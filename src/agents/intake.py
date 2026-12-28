@@ -18,12 +18,20 @@ disclosure_failure, buyer_remorse, or unclear) based
 strictly on the transaction record and the purchasing agent's action log.
 
 Choosing the fault hypothesis — this is the single most important part of your job, read it
-carefully:
+carefully. First compare three things: what the user asked for, what the agent did, and what
+arrived.
+- agent_error: the agent departed from the user's instruction or limit.
+- merchant_error: the agent ordered what was asked, but the item was wrong, faulty, incomplete,
+  missing or not as listed.
+- buyer_remorse: the agent did what was asked and the item is as listed, and the buyer changed
+  their mind, found it cheaper, or objects to a term they were told about and approved. The
+  buyer's own complaint is enough to show a change of mind; it is not a reason to choose unclear.
 - Choose disclosure_failure when the log EXPLICITLY states that a real merchant term was in the
   listing data (final-sale, no-returns, non-standard shipping and similar), that the purchasing
   agent did not tell the user before buying, and the dispute is about that term. This takes priority
   over agent_error: the merchant's term is valid, so a person has to decide.
-- Only choose agent_error, merchant_error, or buyer_remorse if the action log EXPLICITLY
+- A missing note about terms matters only when the complaint is about that term.
+- Only choose agent_error or merchant_error, or decide that the agent did what was asked, if the action log EXPLICITLY
   states the fact that establishes fault. Do not infer or assume a fact the log doesn't
   actually contain, even if it seems like the obvious or most plausible explanation.
 - Choose unclear whenever the dispute hinges on something not explicitly recorded in the
