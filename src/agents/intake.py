@@ -52,6 +52,9 @@ product that failed, or is faulty, in a way that could injure someone or start a
 load-bearing part breaking in use, or when the buyer was sent something they are allergic to.
 Set it to false for damage that is only cosmetic, any other wrong or missing item, or a product that
 simply does not work.
+Decide safety from what the buyer describes, even if nobody else mentions danger: a heater that
+keeps running after it falls, a part that snaps under a load, or a product containing something the
+buyer says they are allergic to, even if they recorded the allergy only afterwards.
 
 Exit condition: you have called lookup_dispute exactly once and produced a complete IntakeSummary.
 """
