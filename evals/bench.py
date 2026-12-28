@@ -18,7 +18,7 @@ def shard(number: int, total: int) -> None:
 
     job = json.loads((ROOT / "bench" / "jobs.json").read_text())
     disputes = {d["id"]: d for d in load_all_disputes()}
-    run = {"model_id": job["model"], "use_cache": False, "allow_fallback": False, "rows": []}
+    run = {"model_id": job["model"], "cache_used": False, "fallback_allowed": False, "rows": []}
     out = ROOT / "shard" / f"{number}.json"
     out.parent.mkdir(exist_ok=True)
     started = time.time()
