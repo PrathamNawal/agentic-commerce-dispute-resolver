@@ -155,6 +155,24 @@ pre-fix run — that run's decision accuracy (Python-computed, unaffected by the
 was consistent (50%), but its reviewer scores were meaningless. This run's 60%/74.0 is the
 first fully trustworthy baseline.
 
+### Held-out score (28–29 December 2026)
+
+The first and only held-out run: `openai/gpt-oss-120b`, 24 of 24 cases, one run split over two days
+by the free daily limit ([raw outputs](runs/eval_planned_heldout_run1.json),
+[comparison](runs/comparison.md)). No earlier held-out score exists for the agents.
+
+| Measure | Word-count classifier | Agents | Difference |
+|---|---|---|---|
+| Right decision | 15 of 24 (62.5%) | 20 of 24 (83.3%) | +20.8 points |
+| Must-escalate cases caught | 7 of 11 (63.6%) | 10 of 11 (90.9%) | +27.3 points |
+| Clear cases escalated needlessly | — | 2 of 13 (15.4%) | — |
+| Fault identified correctly | — | 20 of 24 (83.3%) | — |
+| Avg reviewer score | — | 82.8/100 | — |
+
+95% intervals on accuracy: agents 64% to 93%, classifier 43% to 79%. Only the agents were right on 9
+cases and only the classifier on 4 (exact McNemar p = 0.27). **Too small to call a winner.** D-031
+changed a rule, so it is not an independent test of it.
+
 ## Section 6 — PM Reflection
 
 - **Most common failure mode:** fault-hypothesis misclassification remains the biggest driver

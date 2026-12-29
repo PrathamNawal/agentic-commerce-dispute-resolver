@@ -123,9 +123,19 @@ answer, D-031 (an allergy), and widened the safety rule to match, so D-031 is no
 test of that rule.
 
 `evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 15 of
-24 held-out decisions right for free. The
-agents score 50% (5 of 10) on the original cases with the current model, in one run. They have not
-been scored on held-out yet, so the two numbers cannot be compared.
+24 held-out decisions right for free.
+
+**Held-out score (one run over 28 and 29 December 2026, `gpt-oss-120b`):**
+
+| 24 held-out cases | Word-count classifier | Agents | Difference |
+|---|---|---|---|
+| Right decision | 15 of 24 (62.5%) | 20 of 24 (83.3%) | +20.8 points |
+| Cases needing a person that were caught | 7 of 11 | 10 of 11 | +3 cases |
+
+The agents are ahead, but 24 cases are too few to call a winner (p = 0.27), and this does not show the
+two are equal either. The agents had no held-out score before this; on the 10 original cases they
+scored 5 of 10, which is a different set. D-031 is in the set and is not an independent test of the allergy rule. See
+[the comparison](evals/runs/comparison.md).
 
 ### Bigger test with an AI judge
 
