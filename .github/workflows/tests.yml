@@ -4,6 +4,7 @@ name: Tests
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -11,11 +12,75 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://app:app@localhost:5432/app
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - run: uv sync --locked --extra dev
+      - run: uv sync --locked --extra dev --extra platform
       # Scripted model answers: no key, no quota, same result every time.
-      - run: uv run --locked --extra dev pytest -q
+      - run: uv run --locked --extra dev --extra platform pytest -q
+      - name: Risk model release gate (against the model on main)
+        if: hashFiles('service/risk_model.json') != ''
+        run: |
+          args=()
+          git fetch -q --depth=1 origin main
+          if git show FETCH_HEAD:service/risk_model.json > "$RUNNER_TEMP/saved.json"; then args=(--saved "$RUNNER_TEMP/saved.json"); fi
+          uv run --locked --extra dev --extra platform python ops/drift.py gate "${args[@]}"
+
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      console: ${{ steps.find.outputs.console }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: find
+        run: if [ -f console/package.json ]; then echo console=true >> "$GITHUB_OUTPUT"; fi
+
+  console:
+    needs: detect
+    if: needs.detect.outputs.console == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 2s --health-retries 30
+    defaults:
+      run:
+        working-directory: console
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: console/package-lock.json
+      - run: npm ci
+      - run: npm run test:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      # The same console against the real API, worker and database.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra platform
+        working-directory: .
+      - run: npm run test:real
+        env:
+          DATABASE_URL: postgresql://app:app@localhost:5432/app

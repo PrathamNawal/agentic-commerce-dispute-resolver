@@ -1,0 +1,120 @@
+{
+  "id": "c_01",
+  "external_id": "D-030",
+  "source": "demo",
+  "state": "awaiting_review",
+  "merchant": "Summit Cycle Supply",
+  "item": "Bike rack",
+  "amount_usd": 200.0,
+  "suggested_decision": "replace",
+  "rules_fired": [
+    "safety"
+  ],
+  "reason": "The product may be dangerous",
+  "created_at": "2026-12-26T09:00:00Z",
+  "updated_at": "2026-12-26T09:00:07Z",
+  "version": 3,
+  "record": {
+    "id": "D-030",
+    "buyer_agent": "shopping-copilot-v2",
+    "merchant": "Summit Cycle Supply",
+    "transaction": {
+      "item": "Bike rack",
+      "amount_usd": 200.0,
+      "purchased_at": "2026-08-16T12:00:00Z"
+    },
+    "agent_action_log": [
+      "User instructed: 'buy the two-bike rack'",
+      "Agent bought the two-bike rack",
+      "Merchant's returns desk confirmed a weld failure and has stock of the same rack"
+    ],
+    "dispute_reason": "A weld snapped on first use; buyer wants a working rack"
+  },
+  "suggestion": {
+    "decision": "replace",
+    "amount_usd": null,
+    "rationale": "The merchant confirmed the fault and has stock.",
+    "buyer_response_draft": "We are sorry the rack failed. Please stop using it.",
+    "hidden": false
+  },
+  "risk": {
+    "score": 0.12,
+    "note": "Trained on made-up data. Advice only."
+  },
+  "human_decision": null,
+  "refund": null,
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-26T09:00:00Z",
+      "type": "queued",
+      "data": {}
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-26T09:00:01Z",
+      "type": "step_started",
+      "data": {
+        "step": "intake"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-26T09:00:03Z",
+      "type": "step_finished",
+      "data": {
+        "step": "intake",
+        "output": {
+          "fault_hypothesis": "merchant_error",
+          "safety_risk": true,
+          "summary": "The rack was fitted as described and a weld failed on first use.",
+          "key_facts": [
+            "The merchant confirmed the weld failure",
+            "The same rack is in stock"
+          ]
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-26T09:00:05Z",
+      "type": "step_finished",
+      "data": {
+        "step": "policy",
+        "output": {
+          "applicable_policy": "Merchant error: replace or refund at no cost to the buyer",
+          "policy_source": "Platform handbook",
+          "supports_resolution": "replace",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-26T09:00:07Z",
+      "type": "step_finished",
+      "data": {
+        "step": "resolution",
+        "output": {
+          "decision": "replace",
+          "amount_usd": null,
+          "rationale": "The merchant confirmed the fault and has stock.",
+          "buyer_response_draft": "We are sorry the rack failed. Please stop using it."
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-26T09:00:07Z",
+      "type": "escalated",
+      "data": {
+        "rules_fired": [
+          "safety"
+        ],
+        "reason": "The product may be dangerous"
+      }
+    }
+  ],
+  "agent_mode": "scripted",
+  "order": null
+}

@@ -1,0 +1,27 @@
+{
+  "name": "dispute-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mock": "node mock/server.mjs",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --trace off",
+    "test:real": "NEXT_PUBLIC_API_URL=http://localhost:8090 next build && playwright test -c playwright.real.config.ts --trace off",
+    "test:build": "NEXT_PUBLIC_API_URL=http://localhost:8030 next build"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

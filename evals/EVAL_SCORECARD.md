@@ -132,6 +132,10 @@ out. It answered `disclosure_failure` for D-003 and D-007 and `unclear` for D-00
 the prompt were reworded after that check. The D-007 relabel does not change the v1.2 score of 5
 of 10, but it lowers its must-escalate result from 2 of 3 to 2 of 4.
 
+**Safety rule widened (26 December 2026):** it now covers a buyer who was sent something they are
+allergic to. The case behind it is D-031, a held-out case, so any held-out score should say that D-031
+is not an independent test of this rule. Not checked live yet.
+
 **v1.0 can no longer be reproduced** because its model was retired and its raw outputs were not
 committed. Treat 60% as history and v1.2 as the baseline.
 
@@ -150,6 +154,24 @@ v1.0 here supersedes the earlier, bug-affected 50%/100.0 numbers from the Review
 pre-fix run — that run's decision accuracy (Python-computed, unaffected by the reviewer bug)
 was consistent (50%), but its reviewer scores were meaningless. This run's 60%/74.0 is the
 first fully trustworthy baseline.
+
+### Held-out score (28–29 December 2026)
+
+The first and only held-out run: `openai/gpt-oss-120b`, 24 of 24 cases, one run split over two days
+by the free daily limit ([raw outputs](runs/eval_planned_heldout_run1.json),
+[comparison](runs/comparison.md)). No earlier held-out score exists for the agents.
+
+| Measure | Word-count classifier | Agents | Difference |
+|---|---|---|---|
+| Right decision | 15 of 24 (62.5%) | 20 of 24 (83.3%) | +20.8 points |
+| Must-escalate cases caught | 7 of 11 (63.6%) | 10 of 11 (90.9%) | +27.3 points |
+| Clear cases escalated needlessly | — | 2 of 13 (15.4%) | — |
+| Fault identified correctly | — | 20 of 24 (83.3%) | — |
+| Avg reviewer score | — | 82.8/100 | — |
+
+95% intervals on accuracy: agents 64% to 93%, classifier 43% to 79%. Only the agents were right on 9
+cases and only the classifier on 4 (exact McNemar p = 0.27). **Too small to call a winner.** D-031
+changed a rule, so it is not an independent test of it.
 
 ## Section 6 — PM Reflection
 

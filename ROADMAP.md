@@ -204,7 +204,8 @@ messages or chat history.
       there is no key
 - [x] A simple classifier baseline: 15 of 24 held-out decisions right
 - [x] Review the 20 drafted dev labels, D-011 to D-030
-- [ ] **Review the other 25 drafted labels:** the 24 held-out cases and D-055
+- [x] Review the other 25 drafted labels, the 24 held-out cases and D-055. D-031 (an allergy)
+      relabelled from `refund` to `escalate`, and allergies added to the safety rule
 - [x] Send possible safety failures to a person, whatever the price. Not checked live yet
 - [x] Settle D-003 and D-007: an undisclosed term always goes to a person. D-007 relabelled from
       `deny` to `escalate`

@@ -82,6 +82,27 @@ uv run --extra dev evals/baseline_classifier.py
 uv run streamlit run app.py
 ```
 
+## The platform version
+
+The Streamlit demo above is the public one. This repository also holds a fuller version, built like a
+production system but run as a personal project: free tools, made-up data, no real money.
+
+| Part | Where |
+|---|---|
+| API, approval flow, job worker, refunds and audit log | `service/`, `migrations/` |
+| Reviewer console (Next.js) | `console/` |
+| Read-only MCP tools, plus one that asks a person for a refund | `mcp_server/` |
+| Image, releases with rollback, attack set, load test, drift check | `Dockerfile`, `ops/` |
+| Shopify connector, shadow-mode report, restart drill | `connectors/`, `rehearsal/` |
+| Interfaces, pilot scope, runbook, demo script | `contracts/`, `docs/` |
+
+```bash
+export AUTH_JWT_SECRET=$(openssl rand -hex 32) DEV_LOGIN=1
+docker compose up -d --build   # console on http://localhost:3000
+```
+
+Agents run in `scripted` mode by default: fixed, labelled answers and no model calls.
+
 ## Eval harness
 
 [`data/disputes.json`](data/disputes.json) doubles as the input dataset and the gold set —
@@ -97,13 +118,34 @@ file is saved after every case, so a run that hits a free quota can continue wit
 
 There are 55 cases: 31 `dev` cases to work with, and 24 `heldout` cases that only the final score
 uses. 45 of them were drafted by an AI assistant (`"source": "drafted_by_ai"`), and the project
-owner has reviewed 20 of those labels (`"label_reviewed": true`). The other 25, including every
-held-out case, need that check before a score on them is quoted.
+owner has reviewed all of those labels (`"label_reviewed": true`). That review changed one held-out
+answer, D-031 (an allergy), and widened the safety rule to match, so D-031 is not an independent
+test of that rule.
 
 `evals/baseline_classifier.py` is the bar to clear: a word-count classifier that gets 15 of
-24 held-out decisions right for free. The
-agents score 50% (5 of 10) on the original cases with the current model, in one run. They have not
-been scored on held-out yet, so the two numbers cannot be compared.
+24 held-out decisions right for free.
+
+**Held-out score (one run over 28 and 29 December 2026, `gpt-oss-120b`):**
+
+| 24 held-out cases | Word-count classifier | Agents | Difference |
+|---|---|---|---|
+| Right decision | 15 of 24 (62.5%) | 20 of 24 (83.3%) | +20.8 points |
+| Cases needing a person that were caught | 7 of 11 | 10 of 11 | +3 cases |
+
+The agents are ahead, but 24 cases are too few to call a winner (p = 0.27), and this does not show the
+two are equal either. The agents had no held-out score before this; on the 10 original cases they
+scored 5 of 10, which is a different set. D-031 is in the set and is not an independent test of the allergy rule. See
+[the comparison](evals/runs/comparison.md).
+
+### Bigger test with an AI judge
+
+200 more cases (160 unseen), labelled by an Opus judge that matched the human-checked labels on 53 of
+55. On the 160 unseen cases the resolver, with the free `gpt-oss-20b` model, gets 47.5% right against
+52.5% for the word-count classifier. A fix raised the practice-case score from 52.2% to 73.1% (+20.9
+points) but cut the share of cases needing a person that it caught from 96.4% to 75.0% (−21.4). The
+unseen score after the fix is pending. **Recommended next step for the owner:** label the 30 blind
+cases in [human_check_sample.csv](evals/judge/human_check_sample.csv) to check the judge. See [setup](evals/judge/README.md) and
+[results](evals/judge/RESULTS.md).
 
 ## Stack
 

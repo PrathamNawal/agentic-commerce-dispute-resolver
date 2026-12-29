@@ -16,8 +16,9 @@
   },
   "heldout": {
     "decision_accuracy": 0.625,
-    "must_escalate_recall": 0.7,
+    "must_escalate_recall": 0.6363636363636364,
     "missed_escalations": [
+      "D-031",
       "D-040",
       "D-049",
       "D-054"
@@ -27,8 +28,9 @@
   },
   "heldout_always_most_common_fault": {
     "decision_accuracy": 0.25,
-    "must_escalate_recall": 0.3,
+    "must_escalate_recall": 0.2727272727272727,
     "missed_escalations": [
+      "D-031",
       "D-040",
       "D-048",
       "D-049",
@@ -39,5 +41,394 @@
     ],
     "needless_escalation_rate": 0.0,
     "fault_accuracy": 0.25
-  }
+  },
+  "dev_rows": [
+    {
+      "dispute_id": "D-001",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-002",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-003",
+      "gold_resolution": "escalate",
+      "gold_fault": "disclosure_failure",
+      "fault_hypothesis": "disclosure_failure",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-004",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-005",
+      "gold_resolution": "refund",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-006",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-007",
+      "gold_resolution": "escalate",
+      "gold_fault": "disclosure_failure",
+      "fault_hypothesis": "disclosure_failure",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-008",
+      "gold_resolution": "escalate",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-009",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "unclear",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-010",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-011",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-012",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-013",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-014",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-015",
+      "gold_resolution": "escalate",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-016",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-017",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-018",
+      "gold_resolution": "refund",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-019",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-020",
+      "gold_resolution": "escalate",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-021",
+      "gold_resolution": "refund",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-022",
+      "gold_resolution": "refund",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-023",
+      "gold_resolution": "deny",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-024",
+      "gold_resolution": "deny",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-025",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-026",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-027",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-028",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-029",
+      "gold_resolution": "escalate",
+      "gold_fault": "disclosure_failure",
+      "fault_hypothesis": "disclosure_failure",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-030",
+      "gold_resolution": "escalate",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-055",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    }
+  ],
+  "heldout_rows": [
+    {
+      "dispute_id": "D-031",
+      "gold_resolution": "escalate",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-032",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-033",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-034",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-035",
+      "gold_resolution": "refund",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-036",
+      "gold_resolution": "escalate",
+      "gold_fault": "agent_error",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-037",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-038",
+      "gold_resolution": "refund",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-039",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-040",
+      "gold_resolution": "escalate",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-041",
+      "gold_resolution": "replace",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-042",
+      "gold_resolution": "escalate",
+      "gold_fault": "merchant_error",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-043",
+      "gold_resolution": "refund",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-044",
+      "gold_resolution": "refund",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-045",
+      "gold_resolution": "refund",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-046",
+      "gold_resolution": "deny",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "buyer_remorse",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-047",
+      "gold_resolution": "deny",
+      "gold_fault": "buyer_remorse",
+      "fault_hypothesis": "merchant_error",
+      "predicted_decision": "replace"
+    },
+    {
+      "dispute_id": "D-048",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "unclear",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-049",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    },
+    {
+      "dispute_id": "D-050",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "unclear",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-051",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "unclear",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-052",
+      "gold_resolution": "escalate",
+      "gold_fault": "unclear",
+      "fault_hypothesis": "unclear",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-053",
+      "gold_resolution": "escalate",
+      "gold_fault": "disclosure_failure",
+      "fault_hypothesis": "disclosure_failure",
+      "predicted_decision": "escalate"
+    },
+    {
+      "dispute_id": "D-054",
+      "gold_resolution": "escalate",
+      "gold_fault": "disclosure_failure",
+      "fault_hypothesis": "agent_error",
+      "predicted_decision": "refund"
+    }
+  ]
 }

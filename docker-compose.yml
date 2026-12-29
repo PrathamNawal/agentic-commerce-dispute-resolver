@@ -1,0 +1,59 @@
+# Local production-like stack: AUTH_JWT_SECRET=... docker compose up --build
+# Behind a proxy with its own certificate authority add: -f docker-compose.yml -f ops/compose.proxy.yml
+x-app: &app
+  image: ${APP_IMAGE:-dispute-app:local}
+  environment: &env
+    DATABASE_URL: postgresql://app:${POSTGRES_PASSWORD:-app}@db:5432/app
+    AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?set AUTH_JWT_SECRET to a long random string}
+    DEV_LOGIN: ${DEV_LOGIN:-0}
+    AGENT_MODE: ${AGENT_MODE:-scripted}
+    REFUND_PROVIDER: ${REFUND_PROVIDER:-sandbox}
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    STRIPE_TEST_KEY: ${STRIPE_TEST_KEY:-}
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+    LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: app
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app"]
+      interval: 2s
+      retries: 30
+  migrate:
+    <<: *app
+    build: {context: .}
+    command: python -m service.migrate
+    depends_on: {db: {condition: service_healthy}}
+  api:
+    <<: *app
+    pull_policy: never
+    restart: unless-stopped
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  worker:
+    <<: *app
+    pull_policy: never
+    restart: unless-stopped
+    command: python -m service.worker
+    healthcheck: {disable: true}
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  console:
+    build:
+      context: ./console
+      dockerfile: ../ops/console.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:${API_PORT:-8000}
+    restart: unless-stopped
+    ports: ["127.0.0.1:${CONSOLE_PORT:-3000}:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

@@ -1,0 +1,11 @@
+# Build behind an HTTPS proxy with its own CA. Holds paths only; the CA is mounted as a build secret.
+# CA_BUNDLE=/path/to/ca.crt docker compose -f docker-compose.yml -f ops/compose.proxy.yml build
+services:
+  migrate:
+    build: {network: host, args: [HTTPS_PROXY], secrets: [ca]}
+  console:
+    build: {network: host, args: [HTTPS_PROXY], secrets: [ca]}
+
+secrets:
+  ca:
+    file: ${CA_BUNDLE:?set CA_BUNDLE to the CA file}

@@ -11,6 +11,7 @@ low-confidence escalation threshold. "Approve" counts as agreement, "Override" a
 """
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -22,6 +23,11 @@ ACTION_TO_STATUS = {
     "override": "overridden",
     "request_more_info": "info_requested",
 }
+
+
+def review_actions_enabled() -> bool:
+    """The queue is read-only unless the person running the app sets REVIEW_ACTIONS=1."""
+    return os.getenv("REVIEW_ACTIONS") == "1"
 
 
 def _load() -> list[dict]:
@@ -68,7 +74,10 @@ def update_human_action(
     queued more than once across separate runs.
 
     action must be one of "approve", "override", "request_more_info".
+    Raises PermissionError unless REVIEW_ACTIONS=1.
     """
+    if not review_actions_enabled():
+        raise PermissionError("the review queue is read-only; set REVIEW_ACTIONS=1 to record decisions")
     if action not in ACTION_TO_STATUS:
         raise ValueError(f"unknown action: {action}")
 

@@ -1,0 +1,14 @@
+# Allow list: nothing enters the image unless named here (so no .env, .git or local files).
+*
+!pyproject.toml
+!uv.lock
+!src
+!service
+!migrations
+!mcp_server
+!connectors
+!rehearsal
+!data
+**/__pycache__
+**/*.pyc
+**/.env*

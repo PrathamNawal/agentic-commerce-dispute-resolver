@@ -18,7 +18,12 @@ import streamlit as st
 
 from src.exceptions import CapacityExhaustedError
 from src.orchestrator import resolve_dispute_stream
-from src.tools.escalation_queue import compute_agreement_stats, load_queue, update_human_action
+from src.tools.escalation_queue import (
+    compute_agreement_stats,
+    load_queue,
+    review_actions_enabled,
+    update_human_action,
+)
 from src.tools.transaction_log import load_all_disputes
 
 st.set_page_config(page_title="Agentic Commerce Dispute Resolver", layout="centered")
@@ -171,6 +176,9 @@ def review_queue_view() -> None:
         "Cases the guardrail flagged for human review. Approve the agent's suggestion, "
         "override it with your own decision, or flag that more information is needed."
     )
+    can_act = review_actions_enabled()
+    if not can_act:
+        st.info("This public demo is read-only: visitors can see the queue but cannot approve or override.")
     queue = load_queue()
     if not queue:
         st.info("Queue is empty. Resolve a dispute that escalates (e.g. \"Conflicting instructions\") to populate it.")
@@ -205,6 +213,9 @@ def review_queue_view() -> None:
                 st.success(summary)
                 if ha.get("override_reason"):
                     st.caption(ha["override_reason"])
+                continue
+
+            if not can_act:
                 continue
 
             col1, col2, col3 = st.columns(3)
