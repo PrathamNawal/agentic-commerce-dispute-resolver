@@ -1,0 +1,60 @@
+name: bench
+
+# Scores the dispute resolver on a large labelled set with a free open model. No keys.
+on:
+  push:
+    branches: ["claude/bench-*"]
+
+permissions:
+  contents: read
+
+env:
+  SHARDS: 20
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-extras
+      - run: scripts/local_model.sh gpt-oss-20b
+        env:
+          SLOTS: "1"
+          CTX: "16384"
+      - run: uv run python -m evals.bench shard ${{ matrix.shard }} $SHARDS
+        env:
+          LOCAL_MODEL_URL: http://127.0.0.1:8099/v1
+          DISPUTES_PATH: data/disputes_v2_eval.json
+          AGNO_TELEMETRY: "false"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard/*.json
+          retention-days: 3
+
+  join:
+    needs: score
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: shards
+          pattern: shard-*
+      - run: python3 -m evals.bench join shards
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bench/results.json
+          git commit -qm "Bench results"
+          git push -q origin "HEAD:$GITHUB_REF"

@@ -1,9 +1,11 @@
 """Reads synthetic dispute/transaction records. Stands in for a real ACP transaction-log API."""
 
 import json
+import os
 from pathlib import Path
 
-DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "disputes.json"
+# DISPUTES_PATH points an eval at another labelled set, such as data/disputes_v2.json.
+DATA_PATH = Path(os.getenv("DISPUTES_PATH") or Path(__file__).resolve().parent.parent.parent / "data" / "disputes.json")
 
 
 def lookup_dispute(dispute_id: str) -> dict:

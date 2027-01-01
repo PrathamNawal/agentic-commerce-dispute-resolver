@@ -48,6 +48,7 @@ from typing import List
 from agno.models.base import Model
 from agno.models.google import Gemini
 from agno.models.groq import Groq
+from agno.models.openai.like import OpenAILike
 from agno.models.openrouter import OpenRouter
 
 # Llama 3.3 70B, used for the v1.0 baseline, was shut down for free Groq accounts on 2026-08-16.
@@ -75,6 +76,13 @@ def build_model(
     use_cache: bool = True,
 ) -> Groq:
     model_id = model_id or default_groq_model()
+    local_url = os.getenv("LOCAL_MODEL_URL")
+    if local_url:  # a free open model on this machine (scripts/local_model.sh), for large eval runs
+        return OpenAILike(
+            id=model_id, base_url=local_url, api_key="local", temperature=temperature, max_tokens=max_tokens,
+            timeout=1800, cache_response=use_cache, cache_ttl=CACHE_TTL_SECONDS,
+            extra_body={"chat_template_kwargs": {"reasoning_effort": "low"}},
+        )
     # gpt-oss models reason before answering and that counts against max_tokens, so the old 1024
     # cap could cut an answer off. Low effort keeps the free daily token budget usable.
     request_params = {"reasoning_effort": "low"} if "gpt-oss" in model_id else None
