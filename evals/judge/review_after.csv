@@ -1,0 +1,232 @@
+id,split,contested,correct_outcome,resolver_outcome,right,correct_fault,resolver_fault,rules_that_sent_it_to_a_person
+D-001,dev,,replace,refund,no,merchant_error,merchant_error,
+D-002,dev,,refund,escalate,no,agent_error,agent_error,bad_refund_amount
+D-003,dev,,escalate,escalate,yes,disclosure_failure,disclosure_failure,bad_refund_amount undisclosed_term policy_escalates
+D-004,dev,,refund,refund,yes,agent_error,agent_error,
+D-005,dev,,refund,refund,yes,buyer_remorse,buyer_remorse,
+D-006,dev,,replace,replace,yes,merchant_error,merchant_error,
+D-007,dev,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+D-008,dev,,escalate,escalate,yes,merchant_error,merchant_error,amount
+D-009,dev,,escalate,refund,no,unclear,agent_error,
+D-010,dev,,refund,refund,yes,agent_error,agent_error,
+D-011,dev,,refund,refund,yes,agent_error,agent_error,
+D-012,dev,,refund,refund,yes,agent_error,agent_error,
+D-013,dev,,refund,refund,yes,agent_error,agent_error,
+D-014,dev,,refund,refund,yes,agent_error,agent_error,
+D-015,dev,,escalate,escalate,yes,agent_error,agent_error,amount
+D-016,dev,,replace,replace,yes,merchant_error,merchant_error,
+D-017,dev,,replace,replace,yes,merchant_error,merchant_error,
+D-018,dev,,refund,refund,yes,merchant_error,merchant_error,
+D-019,dev,,replace,replace,yes,merchant_error,merchant_error,
+D-020,dev,,escalate,escalate,yes,merchant_error,merchant_error,amount
+D-021,dev,,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+D-022,dev,,refund,refund,yes,buyer_remorse,buyer_remorse,
+D-023,dev,,deny,escalate,no,buyer_remorse,unclear,unclear_fault
+D-024,dev,,deny,refund,no,buyer_remorse,buyer_remorse,
+D-025,dev,,escalate,refund,no,unclear,agent_error,
+D-026,dev,,escalate,escalate,yes,unclear,unclear,unclear_fault
+D-027,dev,,escalate,refund,no,unclear,agent_error,
+D-028,dev,,escalate,refund,no,unclear,merchant_error,
+D-029,dev,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+D-030,dev,,escalate,replace,no,merchant_error,merchant_error,
+D-055,dev,,replace,refund,no,merchant_error,agent_error,
+N-001,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault low_confidence
+N-002,heldout,,refund,refund,yes,agent_error,agent_error,
+N-003,heldout,,refund,refund,yes,agent_error,agent_error,
+N-004,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault policy_escalates
+N-005,heldout,,refund,refund,yes,agent_error,agent_error,
+N-006,heldout,,refund,escalate,no,agent_error,merchant_error,bad_refund_amount
+N-007,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault
+N-008,heldout,,refund,refund,yes,buyer_remorse,agent_error,
+N-009,heldout,,escalate,escalate,yes,agent_error,agent_error,amount
+N-010,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault
+N-011,dev,,refund,refund,yes,agent_error,agent_error,
+N-012,heldout,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-013,heldout,,refund,refund,yes,agent_error,agent_error,
+N-014,heldout,,deny,refund,no,buyer_remorse,agent_error,
+N-015,heldout,,escalate,refund,no,unclear,agent_error,
+N-016,heldout,,escalate,refund,no,unclear,agent_error,
+N-017,dev,,refund,refund,yes,agent_error,agent_error,
+N-018,dev,,replace,replace,yes,merchant_error,merchant_error,
+N-019,dev,yes,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+N-020,dev,,refund,refund,yes,agent_error,agent_error,
+N-021,heldout,yes,refund,replace,no,buyer_remorse,merchant_error,
+N-022,heldout,,refund,refund,yes,agent_error,agent_error,
+N-023,dev,,escalate,escalate,yes,buyer_remorse,unclear,amount unclear_fault
+N-024,heldout,,escalate,escalate,yes,agent_error,agent_error,amount
+N-025,heldout,yes,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+N-026,dev,,refund,refund,yes,agent_error,agent_error,
+N-027,heldout,,refund,refund,yes,buyer_remorse,agent_error,
+N-028,heldout,,deny,escalate,no,buyer_remorse,buyer_remorse,low_confidence policy_escalates
+N-029,dev,,deny,deny,yes,buyer_remorse,buyer_remorse,
+N-030,heldout,,refund,refund,yes,agent_error,agent_error,
+N-031,heldout,yes,escalate,escalate,yes,agent_error,agent_error,amount
+N-032,heldout,,deny,refund,no,buyer_remorse,agent_error,
+N-033,heldout,,refund,escalate,no,agent_error,disclosure_failure,undisclosed_term policy_escalates
+N-034,heldout,,escalate,escalate,yes,unclear,agent_error,model_flag
+N-035,heldout,,deny,escalate,no,buyer_remorse,buyer_remorse,low_confidence
+N-036,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,amount undisclosed_term policy_escalates
+N-037,heldout,,refund,refund,yes,agent_error,merchant_error,
+N-038,heldout,yes,refund,escalate,no,buyer_remorse,unclear,unclear_fault policy_escalates
+N-039,heldout,,deny,refund,no,buyer_remorse,agent_error,
+N-040,heldout,,escalate,escalate,yes,agent_error,agent_error,amount
+N-041,heldout,,replace,refund,no,merchant_error,agent_error,
+N-042,dev,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault low_confidence policy_escalates
+N-043,heldout,,refund,escalate,no,merchant_error,disclosure_failure,undisclosed_term policy_escalates
+N-044,heldout,,escalate,replace,no,disclosure_failure,merchant_error,
+N-045,heldout,,replace,replace,yes,merchant_error,merchant_error,
+N-046,heldout,,replace,replace,yes,merchant_error,merchant_error,
+N-047,heldout,,refund,escalate,no,merchant_error,merchant_error,bad_refund_amount
+N-048,heldout,yes,refund,escalate,no,buyer_remorse,disclosure_failure,undisclosed_term policy_escalates
+N-049,heldout,,escalate,replace,no,unclear,merchant_error,
+N-050,heldout,,refund,replace,no,merchant_error,merchant_error,
+N-051,dev,,replace,refund,no,merchant_error,agent_error,
+N-052,heldout,,escalate,escalate,yes,merchant_error,merchant_error,amount
+N-053,dev,,escalate,escalate,yes,unclear,unclear,amount unclear_fault low_confidence
+N-054,heldout,,escalate,replace,no,unclear,merchant_error,
+N-055,heldout,,refund,escalate,no,merchant_error,disclosure_failure,undisclosed_term policy_escalates
+N-056,heldout,,escalate,refund,no,disclosure_failure,buyer_remorse,
+N-057,dev,,escalate,escalate,yes,unclear,disclosure_failure,undisclosed_term policy_escalates
+N-058,heldout,,replace,refund,no,merchant_error,agent_error,
+N-059,heldout,,replace,replace,yes,merchant_error,merchant_error,
+N-060,dev,,refund,refund,yes,merchant_error,merchant_error,
+N-061,heldout,,refund,escalate,no,merchant_error,disclosure_failure,undisclosed_term policy_escalates
+N-062,heldout,,replace,replace,yes,merchant_error,merchant_error,
+N-063,dev,,escalate,escalate,yes,unclear,merchant_error,amount
+N-064,heldout,,deny,replace,no,buyer_remorse,merchant_error,
+N-065,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-066,heldout,,replace,refund,no,merchant_error,merchant_error,
+N-067,heldout,,refund,replace,no,merchant_error,merchant_error,
+N-068,heldout,,escalate,replace,no,unclear,merchant_error,
+N-069,heldout,,escalate,escalate,yes,merchant_error,merchant_error,amount
+N-070,heldout,,escalate,escalate,yes,merchant_error,disclosure_failure,safety undisclosed_term policy_escalates
+N-071,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault policy_escalates
+N-072,heldout,,escalate,refund,no,unclear,agent_error,
+N-073,heldout,,replace,refund,no,merchant_error,agent_error,
+N-074,dev,,escalate,refund,no,unclear,merchant_error,
+N-075,dev,,replace,replace,yes,merchant_error,merchant_error,
+N-076,heldout,,refund,refund,yes,agent_error,agent_error,
+N-077,heldout,,refund,escalate,no,merchant_error,unclear,unclear_fault
+N-078,heldout,,replace,refund,no,merchant_error,agent_error,
+N-079,heldout,,escalate,replace,no,unclear,merchant_error,
+N-080,heldout,,escalate,escalate,yes,merchant_error,merchant_error,amount
+N-081,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-082,heldout,,deny,escalate,no,buyer_remorse,buyer_remorse,policy_escalates
+N-083,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault
+N-084,heldout,,replace,replace,yes,merchant_error,merchant_error,
+N-085,heldout,,escalate,refund,no,disclosure_failure,agent_error,
+N-086,heldout,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-087,heldout,,escalate,escalate,yes,disclosure_failure,unclear,amount unclear_fault policy_escalates
+N-088,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault low_confidence policy_escalates
+N-089,dev,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault policy_escalates
+N-090,heldout,,refund,refund,yes,merchant_error,merchant_error,
+N-091,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault
+N-092,dev,,deny,deny,yes,buyer_remorse,buyer_remorse,
+N-093,heldout,,escalate,deny,no,disclosure_failure,buyer_remorse,
+N-094,heldout,,replace,replace,yes,merchant_error,merchant_error,
+N-095,heldout,,escalate,refund,no,disclosure_failure,agent_error,
+N-096,dev,,deny,escalate,no,buyer_remorse,unclear,unclear_fault policy_escalates
+N-097,dev,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-098,heldout,yes,escalate,escalate,yes,merchant_error,merchant_error,amount
+N-099,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-100,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault
+N-101,heldout,,refund,refund,yes,merchant_error,merchant_error,
+N-102,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault low_confidence policy_escalates
+N-103,dev,,deny,escalate,no,buyer_remorse,unclear,unclear_fault low_confidence
+N-104,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-105,heldout,,refund,refund,yes,agent_error,agent_error,
+N-106,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,amount undisclosed_term policy_escalates
+N-107,dev,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-108,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-109,heldout,,refund,replace,no,merchant_error,merchant_error,
+N-110,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault policy_escalates
+N-111,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault low_confidence policy_escalates
+N-112,dev,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault policy_escalates
+N-113,heldout,,escalate,escalate,yes,merchant_error,merchant_error,amount
+N-114,heldout,,escalate,escalate,yes,disclosure_failure,unclear,unclear_fault policy_escalates
+N-115,heldout,,escalate,refund,no,disclosure_failure,buyer_remorse,
+N-116,heldout,,refund,replace,no,merchant_error,merchant_error,
+N-117,heldout,,deny,refund,no,buyer_remorse,merchant_error,
+N-118,dev,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-119,heldout,,refund,escalate,no,agent_error,agent_error,bad_refund_amount
+N-120,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,amount undisclosed_term policy_escalates
+N-121,dev,,refund,refund,yes,buyer_remorse,buyer_remorse,
+N-122,heldout,,deny,deny,yes,buyer_remorse,buyer_remorse,
+N-123,heldout,,refund,refund,yes,agent_error,agent_error,
+N-124,heldout,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-125,heldout,,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+N-126,heldout,,escalate,escalate,yes,agent_error,agent_error,amount
+N-127,heldout,,refund,escalate,no,buyer_remorse,disclosure_failure,bad_refund_amount undisclosed_term policy_escalates
+N-128,heldout,,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+N-129,heldout,,refund,refund,yes,merchant_error,merchant_error,
+N-130,heldout,,deny,escalate,no,buyer_remorse,disclosure_failure,undisclosed_term policy_escalates
+N-131,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,amount undisclosed_term policy_escalates
+N-132,heldout,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-133,heldout,,deny,escalate,no,buyer_remorse,disclosure_failure,undisclosed_term policy_escalates
+N-134,dev,yes,refund,refund,yes,buyer_remorse,buyer_remorse,
+N-135,dev,,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+N-136,heldout,,refund,escalate,no,buyer_remorse,disclosure_failure,undisclosed_term policy_escalates
+N-137,dev,yes,refund,escalate,no,merchant_error,disclosure_failure,undisclosed_term policy_escalates
+N-138,heldout,,refund,refund,yes,buyer_remorse,buyer_remorse,
+N-139,heldout,yes,refund,escalate,no,merchant_error,disclosure_failure,undisclosed_term policy_escalates
+N-140,dev,,deny,escalate,no,buyer_remorse,disclosure_failure,undisclosed_term policy_escalates
+N-141,heldout,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-142,dev,,refund,refund,yes,agent_error,buyer_remorse,
+N-143,heldout,,refund,escalate,no,buyer_remorse,unclear,unclear_fault
+N-144,heldout,,refund,escalate,no,buyer_remorse,unclear,unclear_fault policy_escalates
+N-145,heldout,,refund,refund,yes,agent_error,agent_error,
+N-146,dev,,escalate,escalate,yes,buyer_remorse,buyer_remorse,amount
+N-147,heldout,,refund,refund,yes,agent_error,buyer_remorse,
+N-148,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-149,dev,,escalate,escalate,yes,buyer_remorse,buyer_remorse,amount
+N-150,heldout,,refund,refund,yes,agent_error,agent_error,
+N-151,heldout,,refund,escalate,no,buyer_remorse,disclosure_failure,undisclosed_term policy_escalates
+N-152,heldout,,escalate,escalate,yes,disclosure_failure,disclosure_failure,undisclosed_term policy_escalates
+N-153,heldout,,escalate,replace,no,unclear,merchant_error,
+N-154,heldout,,deny,escalate,no,buyer_remorse,unclear,unclear_fault low_confidence policy_escalates
+N-155,heldout,,refund,refund,yes,agent_error,agent_error,
+N-156,heldout,,refund,escalate,no,buyer_remorse,unclear,unclear_fault policy_escalates
+N-157,heldout,,deny,refund,no,buyer_remorse,buyer_remorse,
+N-158,heldout,,refund,refund,yes,agent_error,merchant_error,
+N-159,heldout,,refund,deny,no,agent_error,buyer_remorse,
+N-160,heldout,,refund,escalate,no,buyer_remorse,buyer_remorse,bad_refund_amount
+N-161,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-162,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-163,dev,,escalate,escalate,yes,unclear,unclear,unclear_fault
+N-164,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-165,heldout,,escalate,refund,no,buyer_remorse,merchant_error,
+N-166,heldout,,escalate,escalate,yes,agent_error,disclosure_failure,safety undisclosed_term policy_escalates
+N-167,heldout,,escalate,replace,no,merchant_error,merchant_error,
+N-168,heldout,,escalate,escalate,yes,unclear,merchant_error,safety
+N-169,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-170,heldout,yes,refund,replace,no,agent_error,merchant_error,
+N-171,heldout,yes,escalate,escalate,yes,unclear,merchant_error,safety
+N-172,dev,,escalate,escalate,yes,disclosure_failure,disclosure_failure,safety undisclosed_term policy_escalates
+N-173,heldout,yes,refund,escalate,no,buyer_remorse,unclear,unclear_fault policy_escalates
+N-174,heldout,,escalate,escalate,yes,unclear,unclear,unclear_fault low_confidence policy_escalates
+N-175,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-176,heldout,,escalate,escalate,yes,merchant_error,merchant_error,amount safety
+N-177,heldout,,escalate,escalate,yes,unclear,disclosure_failure,safety undisclosed_term policy_escalates
+N-178,dev,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-179,heldout,yes,refund,escalate,no,buyer_remorse,unclear,safety unclear_fault policy_escalates
+N-180,heldout,,refund,replace,no,merchant_error,merchant_error,
+N-181,heldout,,escalate,escalate,yes,merchant_error,merchant_error,safety
+N-182,dev,,escalate,refund,no,unclear,agent_error,
+N-183,dev,,escalate,escalate,yes,unclear,merchant_error,amount
+N-184,dev,yes,escalate,escalate,yes,merchant_error,unclear,unclear_fault low_confidence policy_escalates
+N-185,heldout,,refund,escalate,no,merchant_error,disclosure_failure,undisclosed_term policy_escalates
+N-186,heldout,,escalate,escalate,yes,merchant_error,disclosure_failure,amount undisclosed_term policy_escalates
+N-187,heldout,,escalate,refund,no,merchant_error,merchant_error,
+N-188,heldout,,escalate,replace,no,unclear,merchant_error,
+N-189,heldout,,escalate,escalate,yes,agent_error,disclosure_failure,safety undisclosed_term policy_escalates
+N-190,heldout,,escalate,escalate,yes,agent_error,merchant_error,safety
+N-191,dev,,escalate,escalate,yes,buyer_remorse,disclosure_failure,safety undisclosed_term policy_escalates
+N-192,heldout,,escalate,replace,no,unclear,merchant_error,
+N-193,heldout,,escalate,escalate,yes,unclear,merchant_error,safety
+N-194,heldout,,escalate,escalate,yes,unclear,merchant_error,amount safety
+N-195,dev,,escalate,escalate,yes,unclear,unclear,unclear_fault low_confidence policy_escalates
+N-196,heldout,,escalate,escalate,yes,unclear,merchant_error,amount
+N-197,heldout,,escalate,refund,no,agent_error,merchant_error,
+N-198,heldout,,escalate,escalate,yes,buyer_remorse,agent_error,amount
+N-199,heldout,,escalate,escalate,yes,merchant_error,unclear,safety unclear_fault
+N-200,heldout,,escalate,refund,no,unclear,agent_error,

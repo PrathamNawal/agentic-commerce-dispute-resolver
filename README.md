@@ -140,12 +140,12 @@ scored 5 of 10, which is a different set. D-031 is in the set and is not an inde
 ### Bigger test with an AI judge
 
 200 more cases (160 unseen), labelled by an Opus judge that matched the human-checked labels on 53 of
-55. On the 160 unseen cases the resolver, with the free `gpt-oss-20b` model, gets 47.5% right against
-52.5% for the word-count classifier. A fix raised the practice-case score from 52.2% to 73.1% (+20.9
-points) but cut the share of cases needing a person that it caught from 96.4% to 75.0% (−21.4). The
-unseen score after the fix is pending. **Recommended next step for the owner:** label the 30 blind
-cases in [human_check_sample.csv](evals/judge/human_check_sample.csv) to check the judge. See [setup](evals/judge/README.md) and
-[results](evals/judge/RESULTS.md).
+55. Using the free `gpt-oss-20b` model on the 160 unseen cases, a prompt fix moved accuracy from 47.5%
+to 49.4% (+1.9 points, within noise) and cut the cases needing a person that were caught from 98.6% to
+70.8% (−27.8). The word-count classifier scores 52.5%. The fix is not being adopted. **Recommended next
+step for the owner:** label the 30 blind cases in
+[human_check_sample.csv](evals/judge/human_check_sample.csv). See
+[setup](evals/judge/README.md) and [results](evals/judge/RESULTS.md).
 
 ## Stack
 
